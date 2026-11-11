@@ -3,10 +3,6 @@
 #include <string.h>
 #include "print.c"
 
-#define DIRECTION_LEFT (-1)
-#define DIRECTION_RIGHT (-2)
-#define DIRECTION_UP (-3)
-#define DIRECTION_DOWN (-4)
 
 
 /*
@@ -88,6 +84,7 @@ static void print_intersection(const struct CAR cars[], int carsCount, int lanes
     print_intersection_vertical(carsUp, up, TRUE, lanes);
     print_intersection_horizontal(carsRight, right, TRUE, lanes);
     print_intersection_horizontal(carsLeft, left, FALSE, lanes);
+    print_horizontal_line_curb(lanes);
     print_intersection_vertical(carsDown, down, FALSE,lanes);
 }
 
@@ -97,6 +94,9 @@ int main(void) {
     struct CAR car3;
     struct CAR car4;
     struct CAR car5;
+    struct CAR car6;
+    struct CAR car7;
+    struct CAR car8;
 
     car1.direction = DIRECTION_UP;
     car1.lane = 0;
@@ -110,17 +110,30 @@ int main(void) {
     car3.lane = 0;
     strcpy(car3.car, "[o#o]");
 
-    car4.direction = DIRECTION_RIGHT;
-    car4.lane = 0;
-    strcpy(car4.car, "[o#o]");
-
     car5.direction = DIRECTION_RIGHT;
-    car5.lane = 1;
+    car5.lane = 0;
     strcpy(car5.car, "[o#o]");
 
-    struct CAR cars[5] = {car1, car2, car3, car4, car5};
+    car4.direction = DIRECTION_UP;
+    car4.lane = 1;
+    strcpy(car4.car, "[o#o]");
 
-    print_intersection(cars, 5, 2);
+    car6.direction = DIRECTION_DOWN;
+    car6.lane = 1;
+    strcpy(car6.car, "[o#o]");
+
+    car7.direction = DIRECTION_LEFT;
+    car7.lane = 1;
+    strcpy(car7.car, "[o#o]");
+
+    car8.direction = DIRECTION_RIGHT;
+    car8.lane = 1;
+    strcpy(car8.car, "[o#o]");
+
+
+    struct CAR cars[8] = {car1, car2, car3, car4, car5, car6, car7, car8};
+
+    print_intersection(cars, 8, 3);
 
     return 0;
 }

@@ -1,7 +1,13 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 #define TRUE 1
 #define FALSE 0
+
+#define DIRECTION_LEFT (-1)
+#define DIRECTION_RIGHT (-2)
+#define DIRECTION_UP (-3)
+#define DIRECTION_DOWN (-4)
 
 #define CARS_SHOWN 3
 #define CARS_STRING_SIZE 7
@@ -219,6 +225,27 @@ static void print_intersection_vertical(struct CAR cars[], int num_cars, int top
 
 
 static void print_intersection_horizontal(struct CAR cars[], int num_cars, int top, int lanes) {
+    int* lines_spacings = malloc(sizeof(int) * lanes);
+
+    if (lanes > 0 && lines_spacings == NULL) {
+        printf("Not enough memory for determining which lanes are occupied (print.c) -> print_intersection_horizontal()\n");
+        exit(1);
+    }
+
+    for (int i = 0; i < lanes; i++) {
+        lines_spacings[i] = 0;
+    }
+
+    for (int i = 0; i < num_cars; i++) {
+        for (int j = 0; j < lanes; j++) {
+            if (cars[i].lane == j) {
+                lines_spacings[j] += 1;
+            }
+        }
+    }
+
+
+
     // prints the horizontal curb
     print_horizontal_line_curb(lanes);
 
@@ -241,6 +268,24 @@ static void print_intersection_horizontal(struct CAR cars[], int num_cars, int t
             }
         }
     } else {
+        for (int i = 0; i < lanes; i++) {
+
+            for (int k = 0; k < CARS_SHOWN - lines_spacings[i]; k++) {
+                print_empty_car();
+            }
+
+            for (int j = 0; j < num_cars; j++) {
+                if (cars[j].lane == i) {
+                    printf("%c%s%c", ' ', cars[j].car, ' ');
+                }
+            }
+
+            printf("%c", '\n');
+            if (i < lanes - 1) {
+                print_horizontal_line_separator(lanes);
+            }
+        }
+
 
     }
 }
