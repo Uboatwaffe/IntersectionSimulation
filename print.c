@@ -1,80 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-
-#define TRUE 1
-#define FALSE 0
-
-#define DIRECTION_LEFT (-1)
-#define DIRECTION_RIGHT (-2)
-#define DIRECTION_UP (-3)
-#define DIRECTION_DOWN (-4)
-
-#define CARS_SHOWN 3
-#define CARS_STRING_SIZE 7
-
-#define VERTICAL_CURB 'I'
-#define VERTICAL_LINE ':'
-
-#define HORIZONTAL_CURB '~'
-#define HORIZONTAL_SEPARATOR '-'
-
-#define INTERSECTION_SIZE ((CARS_STRING_SIZE * 2) + 3)
-
-struct CAR {
-    int direction;
-    int lane;
-    char car[5];
-};
-
-static void print_empty_car(void) {
-    for (int i = 0; i < CARS_STRING_SIZE; i++) {
-        printf("%c", ' ');
-    }
-}
-
-
-static void print_spacing(void) {
-    // prints the spacing from the left side of the screen
-    for (int j = 0; j < CARS_SHOWN; j++) {
-        print_empty_car();
-    }
-}
-
-
-static void print_horizontal_curb(void) {
-    for (int i = 0; i < CARS_SHOWN * CARS_STRING_SIZE; i++) {
-        printf("%c", HORIZONTAL_CURB);
-    }
-}
-
-
-static void print_horizontal_separator(void) {
-    for (int i = 0; i < CARS_SHOWN * CARS_STRING_SIZE; i++) {
-        printf("%c", HORIZONTAL_SEPARATOR);
-    }
-}
-
-
-static void print_intersection_empty(int lanes) {
-    for (int i = 0; i < INTERSECTION_SIZE * lanes; i++) {
-        printf("%c", ' ');
-    }
-}
-
-
-static void print_horizontal_line_curb(int lanes) {
-    print_horizontal_curb();
-    print_intersection_empty(lanes);
-    print_horizontal_curb();
-    printf("%c", '\n');
-}
-
-static void print_horizontal_line_separator(int lanes) {
-    print_horizontal_separator();
-    print_intersection_empty(lanes);
-    print_horizontal_separator();
-    printf("%c", '\n');
-}
+#include "small_print.c"
 
 
 /*
@@ -85,7 +11,15 @@ static void print_horizontal_line_separator(int lanes) {
 static void print_intersection_vertical(struct CAR cars[], int num_cars, int top, int lanes) {
     int* cars_in_lanes = malloc(sizeof(int) * lanes);
     int lanes_shown = 0;
-    int index = 0;
+    int index;
+
+    // TODO: make an array for each lane that tracks the indexes that are yet to be used
+
+    if (top == TRUE) {
+        index = num_cars - 1;
+    } else {
+        index = 0;
+    }
 
     if (lanes > 0 && cars_in_lanes == NULL) {
         printf("There was a problem allocating memory for different lines in vertical (print.c) -> print_intersection_vertical()\n");
@@ -161,7 +95,7 @@ static void print_intersection_vertical(struct CAR cars[], int num_cars, int top
 
                 } else if (cars_in_lanes[j] > 0) {
 
-                    printf("%c%s%c", ' ', cars[index++].car, ' ');
+                    printf("%c%s%c", ' ', cars[index--].car, ' ');
                     cars_in_lanes[j] -= 1;
                 }
 
@@ -183,6 +117,7 @@ static void print_intersection_vertical(struct CAR cars[], int num_cars, int top
             }
 
         } else {
+
             for (int j = 0; j < lanes; j++) {
                 print_empty_car();
                 if (j < lanes - 1) {
@@ -199,13 +134,6 @@ static void print_intersection_vertical(struct CAR cars[], int num_cars, int top
                     print_empty_car();
                 }
 
-                /*
-                if (cars[index].lane == lanes - j - 1) {
-                    printf("%c%s%c", ' ', cars[index++].car, ' ');
-                } else {
-                    print_empty_car();
-                }
-                */
                 if (j < lanes - 1) {
                     printf("%c", VERTICAL_LINE);
                 }
@@ -263,6 +191,7 @@ static void print_intersection_vertical(struct CAR cars[], int num_cars, int top
 
 static void print_intersection_horizontal(struct CAR cars[], int num_cars, int top, int lanes) {
     int* lanes_spacings = malloc(sizeof(int) * lanes);
+    int already_shown = 0;
 
     if (lanes > 0 && lanes_spacings == NULL) {
         printf("Not enough memory for determining which lanes are occupied (print.c) -> print_intersection_horizontal()\n");
@@ -289,11 +218,13 @@ static void print_intersection_horizontal(struct CAR cars[], int num_cars, int t
     if (top == TRUE) {
 
         for (int i = 0; i < lanes; i++) {
+            already_shown = 0;
             print_spacing();
             print_intersection_empty(lanes);
 
             for (int j = 0; j < num_cars; j++) {
-                if (cars[j].lane == i) {
+                if (cars[j].lane == i && already_shown < CARS_SHOWN) {
+                    already_shown += 1;
                     printf("%c%s%c", ' ', cars[j].car, ' ');
                 }
             }
@@ -306,13 +237,15 @@ static void print_intersection_horizontal(struct CAR cars[], int num_cars, int t
         }
     } else {
         for (int i = 0; i < lanes; i++) {
+            int already_shown = 0;
 
             for (int k = 0; k < CARS_SHOWN - lanes_spacings[i]; k++) {
                 print_empty_car();
             }
 
             for (int j = 0; j < num_cars; j++) {
-                if (cars[j].lane == i) {
+                if (cars[j].lane == i && already_shown < CARS_SHOWN) {
+                    already_shown += 1;
                     printf("%c%s%c", ' ', cars[j].car, ' ');
                 }
             }
