@@ -136,16 +136,27 @@ static void print_intersection_vertical(struct CAR cars[], int num_cars, int top
             }
 
         } else {
-            // prints the other side of the road
-            // TODO: be able to display oncoming traffic
-            for (int j = 0; j < CARS_STRING_SIZE; j++) {
-                printf("%c", ' ');
+            for (int j = 0; j < lanes; j++) {
+                print_empty_car();
+                if (j < lanes - 1) {
+                    printf("%c", VERTICAL_LINE);
+                }
+            }
+            printf("%c", VERTICAL_CURB);
+
+            for (int j = 0; j < lanes; j++) {
+                if (cars[i].lane == lanes - j - 1) {
+                    printf("%c%s%c", ' ', cars[i].car, ' ');
+                } else {
+                    print_empty_car();
+                }
+                if (j < lanes - 1) {
+                    printf("%c", VERTICAL_LINE);
+                }
             }
 
-            printf("%c", VERTICAL_LINE);
 
-            printf("%c%s%c", ' ', cars[i].car, ' ');
-
+            // TODO: be able to display oncoming traffic
         }
 
         // prints the right curb
@@ -161,25 +172,37 @@ static void print_intersection_vertical(struct CAR cars[], int num_cars, int top
 
             printf("%c", VERTICAL_CURB);
 
-            // puts spaces in the place of a car
-            for (int j = 0; j < CARS_STRING_SIZE; j++) {
-                printf("%c", ' ');
+
+            for (int k = 0; k < lanes; k++) {
+                print_empty_car();
+                if (k < lanes - 1) {
+                    printf("%c", VERTICAL_LINE);
+                }
             }
 
-            printf("%c", VERTICAL_LINE);
+            printf("%c", VERTICAL_CURB);
 
-            // puts spaces in the right lane
-            // TODO: be able to display oncoming traffic here
-            for (int j = 0; j < CARS_STRING_SIZE; j++) {
-                printf("%c", ' ');
+
+            for (int k = 0; k < lanes; k++) {
+                // puts spaces in the right lane
+                // TODO: be able to display oncoming traffic here
+                print_empty_car();
+
+                if (k < lanes - 1) {
+                    printf("%c", VERTICAL_LINE);
+                }
             }
 
             printf("%c", VERTICAL_CURB);
             printf("%c", '\n');
         }
+
     }
 
+
 }
+
+
 
 static void print_intersection_horizontal(struct CAR cars[], int num_cars, int top, int lanes) {
     // prints the horizontal curb
