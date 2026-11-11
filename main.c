@@ -88,7 +88,6 @@ static void print_intersection(const struct CAR cars[], int carsCount, int lanes
     print_intersection_vertical(carsUp, up, TRUE, lanes);
     print_intersection_horizontal(carsRight, right, TRUE, lanes);
     print_intersection_horizontal(carsLeft, left, FALSE, lanes);
-    print_horizontal_line(lanes);
     print_intersection_vertical(carsDown, down, FALSE,lanes);
 }
 
@@ -115,8 +114,8 @@ int main(void) {
     car4.lane = 0;
     strcpy(car4.car, "[o#o]");
 
-    car5.direction = DIRECTION_UP;
-    car5.lane = 0;
+    car5.direction = DIRECTION_RIGHT;
+    car5.lane = 1;
     strcpy(car5.car, "[o#o]");
 
     struct CAR cars[5] = {car1, car2, car3, car4, car5};
