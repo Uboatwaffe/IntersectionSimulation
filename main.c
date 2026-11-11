@@ -100,35 +100,35 @@ int main(void) {
 
     car1.direction = DIRECTION_UP;
     car1.lane = 0;
-    strcpy(car1.car, "[o#o]");
+    strcpy(car1.car, "[o1o]");
 
-    car2.direction = DIRECTION_DOWN;
+    car2.direction = DIRECTION_RIGHT;
     car2.lane = 0;
-    strcpy(car2.car, "[o#o]");
+    strcpy(car2.car, "[o2o]");
 
-    car3.direction = DIRECTION_LEFT;
+    car3.direction = DIRECTION_DOWN;
     car3.lane = 0;
-    strcpy(car3.car, "[o#o]");
+    strcpy(car3.car, "[o3o]");
 
-    car5.direction = DIRECTION_RIGHT;
-    car5.lane = 0;
-    strcpy(car5.car, "[o#o]");
+    car4.direction = DIRECTION_LEFT;
+    car4.lane = 0;
+    strcpy(car4.car, "[o4o]");
 
-    car4.direction = DIRECTION_UP;
-    car4.lane = 1;
-    strcpy(car4.car, "[o#o]");
+    car5.direction = DIRECTION_UP;
+    car5.lane = 1;
+    strcpy(car5.car, "[o5o]");
 
-    car6.direction = DIRECTION_DOWN;
+    car6.direction = DIRECTION_RIGHT;
     car6.lane = 1;
-    strcpy(car6.car, "[o#o]");
+    strcpy(car6.car, "[o6o]");
 
-    car7.direction = DIRECTION_LEFT;
+    car7.direction = DIRECTION_DOWN;
     car7.lane = 1;
-    strcpy(car7.car, "[o#o]");
+    strcpy(car7.car, "[o7o]");
 
-    car8.direction = DIRECTION_UP;
-    car8.lane = 0;
-    strcpy(car8.car, "[o#o]");
+    car8.direction = DIRECTION_LEFT;
+    car8.lane = 1;
+    strcpy(car8.car, "[o8o]");
 
 
     struct CAR cars[8] = {car1, car2, car3, car4, car5, car6, car7, car8};

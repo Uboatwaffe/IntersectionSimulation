@@ -40,11 +40,13 @@ static void print_spacing(void) {
     }
 }
 
+
 static void print_horizontal_curb(void) {
     for (int i = 0; i < CARS_SHOWN * CARS_STRING_SIZE; i++) {
         printf("%c", HORIZONTAL_CURB);
     }
 }
+
 
 static void print_horizontal_separator(void) {
     for (int i = 0; i < CARS_SHOWN * CARS_STRING_SIZE; i++) {
@@ -52,11 +54,13 @@ static void print_horizontal_separator(void) {
     }
 }
 
+
 static void print_intersection_empty(int lanes) {
     for (int i = 0; i < INTERSECTION_SIZE * lanes; i++) {
         printf("%c", ' ');
     }
 }
+
 
 static void print_horizontal_line_curb(int lanes) {
     print_horizontal_curb();
@@ -81,6 +85,7 @@ static void print_horizontal_line_separator(int lanes) {
 static void print_intersection_vertical(struct CAR cars[], int num_cars, int top, int lanes) {
     int* cars_in_lanes = malloc(sizeof(int) * lanes);
     int lanes_shown = 0;
+    int index = 0;
 
     if (lanes > 0 && cars_in_lanes == NULL) {
         printf("There was a problem allocating memory for different lines in vertical (print.c) -> print_intersection_vertical()\n");
@@ -91,6 +96,7 @@ static void print_intersection_vertical(struct CAR cars[], int num_cars, int top
         cars_in_lanes[i] = 0;
     }
 
+    // counting how many cars are in each lane to determine how many spacings to add
     for (int i = 0; i < num_cars; i++) {
         for (int j = 0; j < lanes; j++) {
             if (cars[i].lane == j) {
@@ -98,8 +104,6 @@ static void print_intersection_vertical(struct CAR cars[], int num_cars, int top
             }
         }
     }
-
-
 
 
     if (top == TRUE) {
@@ -157,7 +161,7 @@ static void print_intersection_vertical(struct CAR cars[], int num_cars, int top
 
                 } else if (cars_in_lanes[j] > 0) {
 
-                    printf("%c%s%c", ' ', cars[i].car, ' ');
+                    printf("%c%s%c", ' ', cars[index++].car, ' ');
                     cars_in_lanes[j] -= 1;
                 }
 
@@ -188,11 +192,20 @@ static void print_intersection_vertical(struct CAR cars[], int num_cars, int top
             printf("%c", VERTICAL_CURB);
 
             for (int j = 0; j < lanes; j++) {
-                if (cars[i].lane == lanes - j - 1) {
-                    printf("%c%s%c", ' ', cars[i].car, ' ');
+                if (cars_in_lanes[j] > 0) {
+                    printf("%c%s%c", ' ', cars[index++].car, ' ');
+                    cars_in_lanes[j] -= 1;
                 } else {
                     print_empty_car();
                 }
+
+                /*
+                if (cars[index].lane == lanes - j - 1) {
+                    printf("%c%s%c", ' ', cars[index++].car, ' ');
+                } else {
+                    print_empty_car();
+                }
+                */
                 if (j < lanes - 1) {
                     printf("%c", VERTICAL_LINE);
                 }
