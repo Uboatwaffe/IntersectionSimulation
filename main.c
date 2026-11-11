@@ -1,8 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
+
 #include "print.c"
 
+#define INTERVAL 2
 
 
 /*
@@ -86,6 +89,10 @@ static void print_intersection(const struct CAR cars[], int carsCount, int lanes
     print_intersection_horizontal(carsLeft, left, FALSE, lanes);
     print_horizontal_line_curb(lanes);
     print_intersection_vertical(carsDown, down, FALSE,lanes);
+
+    sleep(INTERVAL);
+
+    system("clear");
 }
 
 int main(void) {
