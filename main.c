@@ -126,14 +126,14 @@ int main(void) {
     car7.lane = 1;
     strcpy(car7.car, "[o#o]");
 
-    car8.direction = DIRECTION_RIGHT;
-    car8.lane = 1;
+    car8.direction = DIRECTION_UP;
+    car8.lane = 0;
     strcpy(car8.car, "[o#o]");
 
 
     struct CAR cars[8] = {car1, car2, car3, car4, car5, car6, car7, car8};
 
-    print_intersection(cars, 8, 3);
+    print_intersection(cars, 8, 2);
 
     return 0;
 }
