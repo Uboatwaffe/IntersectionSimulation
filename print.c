@@ -3,23 +3,70 @@
 #include "small_print.c"
 
 
+static void print_intersection_vertical_2(struct CAR cars[], int num_cars, int top, int lanes) {
+    int lines_shown = 0;
+    int* last_shown = malloc(sizeof(int) * lanes);
+
+    if (last_shown == NULL) {
+        printf("Not enought memory for last shown index print.c");
+        exit(1);
+    }
+
+    for (int i = 0; i < lanes; i++) {
+        last_shown[i] = 99999;
+    }
+
+
+    for (int i = 0; i < CARS_SHOWN; i++) {
+
+        print_spacing();
+        printf("%c", VERTICAL_CURB);
+
+        for (int lane = 0; lane < lanes; lane++) {
+            int cars_in_current_lane = 0;
+
+            for (int j = 0; j < num_cars; j++) {
+                if (cars[j].lane == lane) {
+                    cars_in_current_lane += 1;
+                }
+            }
+
+            if (cars_in_current_lane < CARS_SHOWN - lines_shown) {
+                print_empty_car();
+
+            } else {
+
+                for (int k = num_cars - 1; k >= 0; k--) {
+                    if (cars[k].lane == lane && k < last_shown[lane]) {
+                        last_shown[lane] = k;
+                        printf("%c%s%c", ' ', cars[k].car, ' ');
+                        break;
+                    }
+                }
+            }
+
+            if (lane < lanes - 1) {
+                printf("%c", VERTICAL_LINE);
+            }
+        }
+        lines_shown += 1;
+        printf("%c", VERTICAL_CURB);
+        printf("%c", '\n');
+    }
+}
+
 /*
  * @param cars - array with the cars (only the top ones)
  * @param num_cars - number of cars in this array
  * @param top - 1=drawn for the top of the intersection ; 0=drawn for the bottom of the intersection
- */
+
 static void print_intersection_vertical(struct CAR cars[], int num_cars, int top, int lanes) {
     int* cars_in_lanes = malloc(sizeof(int) * lanes);
     int lanes_shown = 0;
-    int index;
+    int index = 0;
 
     // TODO: make an array for each lane that tracks the indexes that are yet to be used
 
-    if (top == TRUE) {
-        index = num_cars - 1;
-    } else {
-        index = 0;
-    }
 
     if (lanes > 0 && cars_in_lanes == NULL) {
         printf("There was a problem allocating memory for different lines in vertical (print.c) -> print_intersection_vertical()\n");
@@ -95,7 +142,14 @@ static void print_intersection_vertical(struct CAR cars[], int num_cars, int top
 
                 } else if (cars_in_lanes[j] > 0) {
 
-                    printf("%c%s%c", ' ', cars[index--].car, ' ');
+                    for (int k = 0; k < num_cars; k++) {
+                        if (cars[k].lane == j && k > index) {
+                            index = k;
+                            printf("%c%s%c", ' ', cars[k].car, ' ');
+                            break;
+                        }
+                    }
+
                     cars_in_lanes[j] -= 1;
                 }
 
@@ -186,7 +240,7 @@ static void print_intersection_vertical(struct CAR cars[], int num_cars, int top
 
 
 }
-
+*/
 
 
 static void print_intersection_horizontal(struct CAR cars[], int num_cars, int top, int lanes) {

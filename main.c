@@ -84,11 +84,11 @@ static void print_intersection(const struct CAR cars[], int carsCount, int lanes
     }
 
 
-    print_intersection_vertical(carsUp, up, TRUE, lanes);
+    print_intersection_vertical_2(carsUp, up, TRUE, lanes);
     print_intersection_horizontal(carsRight, right, TRUE, lanes);
     print_intersection_horizontal(carsLeft, left, FALSE, lanes);
     print_horizontal_line_curb(lanes);
-    print_intersection_vertical(carsDown, down, FALSE,lanes);
+    print_intersection_vertical_2(carsDown, down, FALSE,lanes);
 
     sleep(INTERVAL);
 
@@ -118,7 +118,7 @@ int main(void) {
     strcpy(car2.car, "[o2o]");
 
     car3.direction = DIRECTION_UP;
-    car3.lane = 0;
+    car3.lane = 1;
     strcpy(car3.car, "[o3o]");
 
     car4.direction = DIRECTION_RIGHT;
@@ -129,7 +129,7 @@ int main(void) {
     car5.lane = 1;
     strcpy(car5.car, "[o5o]");
 
-    car6.direction = DIRECTION_UP;
+    car6.direction = DIRECTION_RIGHT;
     car6.lane = 1;
     strcpy(car6.car, "[o6o]");
 
@@ -137,7 +137,7 @@ int main(void) {
     car7.lane = 1;
     strcpy(car7.car, "[o7o]");
 
-    car8.direction = DIRECTION_UP;
+    car8.direction = DIRECTION_RIGHT;
     car8.lane = 0;
     strcpy(car8.car, "[o8o]");
 
@@ -146,9 +146,9 @@ int main(void) {
     strcpy(car9.car, "[o9o]");
 
 
-    struct CAR cars[] = {car3, car2, car1, car4, car5, car6, car7, car8, car9};
+    struct CAR cars[] = {car1, car2, car3};
 
-    print_intersection(cars, sizeof(cars) / sizeof(cars[0]), 2);
+    print_intersection(cars, sizeof(cars) / sizeof(cars[0]), 3);
 
     return 0;
 }
