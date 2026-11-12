@@ -21,6 +21,12 @@
  *         I       : [o#o] I
  *         I       : [o#o] I
  */
+/*
+ * This function sorts the cars by direction they are coming from and calls the corresponding functions for them
+ * @param cars - every car in the intersection
+ * @param carsCount - amount fo cars in the intersection
+ * @param lanes - amount of lanes to be generated
+ */
 static void print_intersection(const struct CAR cars[], int carsCount, int lanes) {
     int up = 0, down = 0, left = 0, right = 0;
 
@@ -95,7 +101,29 @@ static void print_intersection(const struct CAR cars[], int carsCount, int lanes
     system("clear");
 }
 
+/*
+ * IDEA:
+ * 1a pokazuje skrzyżowanie
+ *
+ * pętla {
+ *      2a zmiana syganłu
+ *
+ *      pętla {
+ *          3a pokazuje środek skrzyżowania dla jednej lini samochodów
+ *             boki skrzyżownia zaktualizowane bo bez pierwszych samochodów
+ *          3b powtarzam tak długo jak w ustawieniach
+ *      }
+ *
+ *      2b powtarzam aż do przerwania
+ * }
+ *
+ * 1b wyświetlam statystyki
+ *  KONIEC
+ */
+
 int main(void) {
+
+    // TODO: generate the cars position randomly
     struct CAR car1;
     struct CAR car2;
     struct CAR car3;

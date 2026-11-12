@@ -2,7 +2,13 @@
 #include <stdlib.h>
 #include "small_print.c"
 
-
+/*
+ * This function draws the top of the intersection
+ * @param cars - array of cars that are placed on the top
+ * @param num_cars - number of cars
+ * @param lanes - how many lanes there are
+ * TODO: add an array[lanes] of CAR that will be displayed as oncoming traffic
+ */
 static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes) {
     int lines_shown = 0;
     int* last_shown = malloc(sizeof(int) * lanes);
@@ -81,6 +87,14 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
     }
 }
 
+
+/*
+ * This function draws the bottom of the intersection
+ * @param cars - cars that are queuing
+ * @param num_cars - amount of cars waiting
+ * @param lanes - amount of lanes to be generated
+ * TODO: add an array[lanes] of CAR to display oncoming traffic
+ */
 static void intersection_vertical_bottom(struct CAR cars[], int num_cars, int lanes) {
     int lines_shown = 0;
     int* last_shown = malloc(sizeof(int) * lanes);
@@ -149,6 +163,14 @@ static void intersection_vertical_bottom(struct CAR cars[], int num_cars, int la
 }
 
 
+/*
+ * This function draws the top of the sides of intersection
+ * Cars are shown on the right
+ * @param cars - queuing cars
+ * @param num_cars - amount of cars waiting
+ * @param lanes - amount of lanes to be generated
+ * TODO: add an array[lanes] of CAR that displays oncoming traffic
+ */
 static void print_intersection_horizontal_top(struct CAR cars[], int num_cars, int lanes) {
     int* lanes_spacings = malloc(sizeof(int) * lanes);
     int already_shown = 0;
@@ -198,7 +220,14 @@ static void print_intersection_horizontal_top(struct CAR cars[], int num_cars, i
 }
 
 
-
+/*
+ * This function draws the bottom of the sides of the intersection
+ * Cars are shown on the left
+ * @param cars - queuing cars
+ * @param num_cars - amount of cars waiting
+ * @param lanes - amount of lanes to be generated
+ * TODO: add an array[lanes] of CAR to display oncoming traffic
+ */
 static void print_intersection_horizontal_bottom(struct CAR cars[], int num_cars, int lanes) {
     int* lanes_spacings = malloc(sizeof(int) * lanes);
     int* last_shown = malloc(sizeof(int) * lanes);
@@ -276,10 +305,28 @@ static void print_intersection_horizontal_bottom(struct CAR cars[], int num_cars
     }
 }
 
+
+/*
+ * This function decides whether to paint the top or the bottom of the sides of the intersection
+ * @param cars - queuing cars
+ * @param num_cars - amount of cars waiting
+ * @param top - if TRUE calls the (...)_horizontal_top function, if not calls the (...)_horizontal_bottom function
+ * @param lanes - amount of lanes to be generated
+ * TODO: add an array[lanes] of CAR to display oncoming traffic
+ */
 static void print_intersection_horizontal(struct CAR cars[], int num_cars, int top, int lanes) {
     top ? print_intersection_horizontal_top(cars, num_cars, lanes) : print_intersection_horizontal_bottom(cars, num_cars, lanes);
 }
 
+
+/*
+ * This function decides whether to paint the top or the bottom of the intersection
+ * @param cars - queuing cars
+ * @param num_cars - amount of cars waiting
+ * @param top - if TRUE calls the (...)_vertical_top function, if not calls the (...)_vertical_bottom function
+ * @param lanes - amount of lanes to be generated
+ * TODO: add an array[lanes] of CAR to display oncoming traffic
+ */
 static void print_intersection_vertical(struct CAR cars[], int num_cars, int top, int lanes) {
     top ? intersection_vertical_top(cars, num_cars, lanes) : intersection_vertical_bottom(cars, num_cars, lanes);
 }
