@@ -48,11 +48,11 @@ int main(void) {
     struct CAR car11;
     struct CAR car12;
 
-    car1.direction = DIRECTION_UP;
+    car1.direction = DIRECTION_DOWN;
     car1.lane = 0;
     strcpy(car1.car, "[o1o]");
 
-    car2.direction = DIRECTION_UP;
+    car2.direction = DIRECTION_DOWN;
     car2.lane = 0;
     strcpy(car2.car, "[o2o]");
 
@@ -69,23 +69,23 @@ int main(void) {
     strcpy(car5.car, "[o5o]");
 
     car6.direction = DIRECTION_RIGHT;
-    car6.lane = 1;
+    car6.lane = 0;
     strcpy(car6.car, "[o6o]");
 
-    car7.direction = DIRECTION_LEFT;
-    car7.lane = 1;
+    car7.direction = DIRECTION_RIGHT;
+    car7.lane = 0;
     strcpy(car7.car, "[o7o]");
 
-    car8.direction = DIRECTION_RIGHT;
+    car8.direction = DIRECTION_LEFT;
     car8.lane = 0;
     strcpy(car8.car, "[o8o]");
 
     car9.direction = DIRECTION_LEFT;
-    car9.lane = 1;
+    car9.lane = 0;
     strcpy(car9.car, "[o9o]");
 
 
-    struct CAR cars[] = {car1, car2, car3, car4, car5};
+    struct CAR cars[] = {car1, car2, car3, car4, car5, car6, car7, car8, car9};
 
     int i = 0;
     int command = DIRECTION_UP;
@@ -110,6 +110,7 @@ int main(void) {
         printf("\n");
 
         sleep(INTERVAL);
+        system("clear");
 
         print_intersection_mid_phase(cars, sizeof(cars) / sizeof(cars[0]), LANES, command);
         printf("\n");

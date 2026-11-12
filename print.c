@@ -514,20 +514,135 @@ static void print_intersection_mid_phase(const struct CAR cars[], int carsCount,
         }
     }
 
-    int direction = DIRECTION_UP;
+    int direction = command;
 
-    struct CAR* carsUpUpdated = malloc( (up * sizeof(struct CAR)) - 1);
+    struct CAR* carsUpUpdated = malloc( (up * sizeof(struct CAR)));
+    struct CAR* carsDownUpdated = malloc( (up * sizeof(struct CAR)));
+    struct CAR* carsLeftUpdated = malloc( (up * sizeof(struct CAR)));
+    struct CAR* carsRightUpdated = malloc( (up * sizeof(struct CAR)));
+
     int indexUP = 0;
+    int indexDOWN = 0;
+    int indexLEFT = 0;
+    int indexRIGHT = 0;
 
     int deleted = 0;
 
-    for (int i = 0; i < lanes; i++) {
-        deleted = 0;
-        for (int j = 0; j < carsCount; j++) {
-            if (cars[j].lane == i && !deleted) {
-                deleted = 1;
-            } else if (cars[j].lane == i){
-                carsUpUpdated[indexUP++] = cars[j];
+    if (direction == DIRECTION_UP) {
+        for (int i = 0; i < lanes; i++) {
+            deleted = 0;
+            for (int j = 0; j < carsCount; j++) {
+                if (cars[j].lane == i && !deleted && cars[j].direction == DIRECTION_UP) {
+                    deleted = 1;
+                } else if (cars[j].lane == i && cars[j].direction == DIRECTION_UP) {
+                    carsUpUpdated[indexUP++] = cars[j];
+                }
+            }
+        }
+
+        for (int i = 0; i < carsCount; i++) {
+            if (cars[i].direction == DIRECTION_DOWN) {
+                carsDownUpdated[indexDOWN++] = cars[i];
+            }
+        }
+
+        for (int i = 0; i < carsCount; i++) {
+            if (cars[i].direction == DIRECTION_LEFT) {
+                carsLeftUpdated[indexLEFT++] = cars[i];
+            }
+        }
+
+        for (int i = 0; i < carsCount; i++) {
+            if (cars[i].direction == DIRECTION_RIGHT) {
+                carsRightUpdated[indexRIGHT++] = cars[i];
+            }
+        }
+    } else if (direction == DIRECTION_DOWN) {
+
+        for (int i = 0; i < lanes; i++) {
+            deleted = 0;
+            for (int j = 0; j < carsCount; j++) {
+                if (cars[j].lane == i && !deleted && cars[j].direction == DIRECTION_DOWN) {
+                    deleted = 1;
+                } else if (cars[j].lane == i && cars[j].direction == DIRECTION_DOWN) {
+                    carsDownUpdated[indexDOWN++] = cars[j];
+                }
+            }
+        }
+
+        for (int i = 0; i < carsCount; i++) {
+            if (cars[i].direction == DIRECTION_UP) {
+                carsUpUpdated[indexUP++] = cars[i];
+            }
+        }
+
+        for (int i = 0; i < carsCount; i++) {
+            if (cars[i].direction == DIRECTION_LEFT) {
+                carsLeftUpdated[indexLEFT++] = cars[i];
+            }
+        }
+
+        for (int i = 0; i < carsCount; i++) {
+            if (cars[i].direction == DIRECTION_RIGHT) {
+                carsRightUpdated[indexRIGHT++] = cars[i];
+            }
+        }
+    } else if (direction == DIRECTION_LEFT) {
+        for (int i = 0; i < lanes; i++) {
+            deleted = 0;
+            for (int j = 0; j < carsCount; j++) {
+                if (cars[j].lane == i && !deleted && cars[j].direction == DIRECTION_LEFT) {
+                    deleted = 1;
+                } else if (cars[j].lane == i && cars[j].direction == DIRECTION_LEFT) {
+                    carsLeftUpdated[indexLEFT++] = cars[j];
+                }
+            }
+        }
+
+        for (int i = 0; i < carsCount; i++) {
+            if (cars[i].direction == DIRECTION_UP) {
+                carsUpUpdated[indexUP++] = cars[i];
+            }
+        }
+
+        for (int i = 0; i < carsCount; i++) {
+            if (cars[i].direction == DIRECTION_DOWN) {
+                carsDownUpdated[indexDOWN++] = cars[i];
+            }
+        }
+
+        for (int i = 0; i < carsCount; i++) {
+            if (cars[i].direction == DIRECTION_RIGHT) {
+                carsRightUpdated[indexRIGHT++] = cars[i];
+            }
+        }
+    } else if (direction == DIRECTION_RIGHT) {
+        for (int i = 0; i < lanes; i++) {
+            deleted = 0;
+            for (int j = 0; j < carsCount; j++) {
+                if (cars[j].lane == i && !deleted && cars[j].direction == DIRECTION_RIGHT) {
+                    deleted = 1;
+                } else if (cars[j].lane == i && cars[j].direction == DIRECTION_RIGHT) {
+                    carsRightUpdated[indexRIGHT++] = cars[j];
+                }
+            }
+        }
+
+        for (int i = 0; i < carsCount; i++) {
+            if (cars[i].direction == DIRECTION_UP) {
+                carsUpUpdated[indexUP++] = cars[i];
+            }
+        }
+
+        for (int i = 0; i < carsCount; i++) {
+            if (cars[i].direction == DIRECTION_LEFT) {
+                carsLeftUpdated[indexLEFT++] = cars[i];
+            }
+        }
+
+        for (int i = 0; i < carsCount; i++) {
+            if (cars[i].direction == DIRECTION_DOWN) {
+                carsDownUpdated[indexDOWN++] = cars[i];
             }
         }
     }
@@ -535,9 +650,9 @@ static void print_intersection_mid_phase(const struct CAR cars[], int carsCount,
 
 
     print_intersection_vertical(carsUpUpdated, indexUP, TRUE, lanes);
-    print_intersection_horizontal(carsRight, right, TRUE, lanes);
-    print_intersection_horizontal(carsLeft, left, FALSE, lanes);
+    print_intersection_horizontal(carsRightUpdated, indexRIGHT, TRUE, lanes);
+    print_intersection_horizontal(carsLeftUpdated, indexLEFT, FALSE, lanes);
     print_horizontal_line_curb(lanes);
-    print_intersection_vertical(carsDown, down, FALSE,lanes);
+    print_intersection_vertical(carsDownUpdated, indexDOWN, FALSE,lanes);
 }
 
