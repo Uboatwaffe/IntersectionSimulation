@@ -7,7 +7,7 @@
 
 #define LANES 2
 #define INTERVAL 4
-#define CARS_PER_INTERVAL 1
+#define CARS_PER_INTERVAL 2
 
 
 
@@ -80,7 +80,7 @@ int main(void) {
     car8.lane = 0;
     strcpy(car8.car, "[o8o]");
 
-    car9.direction = DIRECTION_LEFT;
+    car9.direction = DIRECTION_DOWN;
     car9.lane = 0;
     strcpy(car9.car, "[o9o]");
 
@@ -88,9 +88,18 @@ int main(void) {
     struct CAR cars[9] = {car1, car2, car3, car4, car5, car6, car7, car8, car9};
 
     int carsCount = 9;
-
     int i = 0;
     int command = DIRECTION_UP;
+
+    system("clear");
+
+    print_intersection(cars, &carsCount, LANES);
+    printf("\n");
+    display_signal(command);
+    printf("\n");
+
+    sleep(INTERVAL);
+
     while (TRUE) {
 
         switch (i) {
@@ -104,23 +113,27 @@ int main(void) {
 
         system("clear");
 
-
         print_intersection(cars, &carsCount, LANES);
         printf("\n");
         display_signal(command);
         printf("\n");
 
         sleep(INTERVAL);
-        system("clear");
 
-        print_intersection_mid_phase(cars, &carsCount, LANES, command);
-        printf("\n");
-        display_signal(command);
-        printf("\n");
+        for (int j = 0; j < CARS_PER_INTERVAL; j++) {
+            system("clear");
 
-        sleep(INTERVAL);
+            print_intersection_mid_phase(cars, &carsCount, LANES, command);
+            printf("\n");
+            display_signal(command);
+            printf("\n");
 
-        system("clear");
+            sleep(INTERVAL);
+        }
+
+
+
+
 
         i++;
         i %= 2;
