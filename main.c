@@ -109,23 +109,23 @@ int main(void) {
     struct CAR car11;
     struct CAR car12;
 
-    car1.direction = DIRECTION_UP;
+    car1.direction = DIRECTION_LEFT;
     car1.lane = 0;
     strcpy(car1.car, "[o1o]");
 
-    car2.direction = DIRECTION_UP;
+    car2.direction = DIRECTION_LEFT;
     car2.lane = 0;
     strcpy(car2.car, "[o2o]");
 
-    car3.direction = DIRECTION_UP;
+    car3.direction = DIRECTION_LEFT;
     car3.lane = 1;
     strcpy(car3.car, "[o3o]");
 
-    car4.direction = DIRECTION_RIGHT;
-    car4.lane = 0;
+    car4.direction = DIRECTION_LEFT;
+    car4.lane = 2;
     strcpy(car4.car, "[o4o]");
 
-    car5.direction = DIRECTION_RIGHT;
+    car5.direction = DIRECTION_LEFT;
     car5.lane = 1;
     strcpy(car5.car, "[o5o]");
 
@@ -146,7 +146,7 @@ int main(void) {
     strcpy(car9.car, "[o9o]");
 
 
-    struct CAR cars[] = {car1, car2, car3};
+    struct CAR cars[] = {car1, car2, car3, car4, car5};
 
     print_intersection(cars, sizeof(cars) / sizeof(cars[0]), 3);
 
