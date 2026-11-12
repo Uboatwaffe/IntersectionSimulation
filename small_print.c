@@ -8,7 +8,7 @@
 #define DIRECTION_UP (-3)
 #define DIRECTION_DOWN (-4)
 
-#define CARS_SHOWN 2
+#define CARS_SHOWN 5
 #define CARS_STRING_SIZE 7
 
 #define VERTICAL_CURB 'I'
