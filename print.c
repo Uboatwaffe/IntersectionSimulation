@@ -335,16 +335,12 @@ static void display_signal(int signal) {
     char *direction;
     switch (signal) {
         case DIRECTION_UP:
-            direction = "UP";
-            break;
         case DIRECTION_DOWN:
-            direction = "DOWN";
+            direction = "UP and DOWN";
             break;
         case DIRECTION_LEFT:
-            direction = "LEFT";
-            break;
         case DIRECTION_RIGHT:
-            direction = "RIGHT";
+            direction = "LEFT and RIGHT";
             break;
         default:
             direction = "NONE";
@@ -380,10 +376,10 @@ static void sort_cars(struct CAR cars[], int num_cars, struct CAR* carsUp[], str
  * @param carsCount - amount fo cars in the intersection
  * @param lanes - amount of lanes to be generated
  */
-static void print_intersection(const struct CAR cars[], int carsCount, int lanes) {
+static void print_intersection(const struct CAR cars[], int *carsCount, int lanes) {
     int up = 0, down = 0, left = 0, right = 0;
 
-    for (int i = 0; i < carsCount; i++) {
+    for (int i = 0; i < *carsCount; i++) {
         switch (cars[i].direction) {
             case DIRECTION_UP:
                 up += 1;
@@ -423,7 +419,7 @@ static void print_intersection(const struct CAR cars[], int carsCount, int lanes
 
     int upI = 0, downI = 0, leftI = 0, rightI = 0;
 
-    for (int i = 0; i < carsCount; i++) {
+    for (int i = 0; i < *carsCount; i++) {
         switch (cars[i].direction) {
             case DIRECTION_UP:
                 carsUp[upI++] = cars[i];
@@ -450,11 +446,60 @@ static void print_intersection(const struct CAR cars[], int carsCount, int lanes
     print_intersection_vertical(carsDown, down, FALSE,lanes);
 }
 
+int remove_first_cars(struct CAR cars[], int carsCount, int direction, int lanes) {
+    int *deleted = calloc(lanes, sizeof(int));
 
-static void print_intersection_mid_phase(const struct CAR cars[], int carsCount, int lanes, int command) {
-    int up = 0, down = 0, left = 0, right = 0;
+    if (deleted == NULL && lanes > 0) {
+        printf("Memory allocation error\n");
+        exit(1);
+    }
+
+    int newCount = 0;
 
     for (int i = 0; i < carsCount; i++) {
+        int lane = cars[i].lane;
+
+        if (cars[i].direction == direction && lane >= 0 && lane < lanes && !deleted[lane]) {
+
+            deleted[lane] = 1;
+            } else {
+                cars[newCount++] = cars[i];
+            }
+    }
+
+    free(deleted);
+
+    return newCount;
+}
+
+
+static int update_main_array(struct CAR cars[], int oldCount, int up, int down, int left, int right, struct CAR carsUp[], struct CAR carsDown[], struct CAR carsLeft[], struct CAR carsRight[]) {
+    int total = 0;
+
+    for (int i = 0; i < up; i++)
+        cars[total++] = carsUp[i];
+
+    for (int i = 0; i < down; i++)
+        cars[total++] = carsDown[i];
+
+    for (int i = 0; i < left; i++)
+        cars[total++] = carsLeft[i];
+
+    for (int i = 0; i < right; i++)
+        cars[total++] = carsRight[i];
+
+    for (int i = total; i < oldCount; i++) {
+        cars[i] = (struct CAR){0};
+    }
+
+    return total;
+}
+
+
+static void print_intersection_mid_phase(const struct CAR cars[], int *carsCount, int lanes, int command) {
+    int up = 0, down = 0, left = 0, right = 0;
+
+    for (int i = 0; i < *carsCount; i++) {
         switch (cars[i].direction) {
             case DIRECTION_UP:
                 up += 1;
@@ -493,9 +538,8 @@ static void print_intersection_mid_phase(const struct CAR cars[], int carsCount,
     }
 
     int upI = 0, downI = 0, leftI = 0, rightI = 0;
-    int upFirst = 1, downFirst = 1, leftFirst = 1, rightFirst = 1;
 
-    for (int i = 0; i < carsCount; i++) {
+    for (int i = 0; i < *carsCount; i++) {
         switch (cars[i].direction) {
             case DIRECTION_UP:
                 carsUp[upI++] = cars[i];
@@ -516,143 +560,28 @@ static void print_intersection_mid_phase(const struct CAR cars[], int carsCount,
 
     int direction = command;
 
-    struct CAR* carsUpUpdated = malloc( (up * sizeof(struct CAR)));
-    struct CAR* carsDownUpdated = malloc( (up * sizeof(struct CAR)));
-    struct CAR* carsLeftUpdated = malloc( (up * sizeof(struct CAR)));
-    struct CAR* carsRightUpdated = malloc( (up * sizeof(struct CAR)));
+    int indexUP = up;
+    int indexDOWN = down;
+    int indexLEFT = left;
+    int indexRIGHT = right;
 
-    int indexUP = 0;
-    int indexDOWN = 0;
-    int indexLEFT = 0;
-    int indexRIGHT = 0;
 
-    int deleted = 0;
-
-    if (direction == DIRECTION_UP) {
-        for (int i = 0; i < lanes; i++) {
-            deleted = 0;
-            for (int j = 0; j < carsCount; j++) {
-                if (cars[j].lane == i && !deleted && cars[j].direction == DIRECTION_UP) {
-                    deleted = 1;
-                } else if (cars[j].lane == i && cars[j].direction == DIRECTION_UP) {
-                    carsUpUpdated[indexUP++] = cars[j];
-                }
-            }
-        }
-
-        for (int i = 0; i < carsCount; i++) {
-            if (cars[i].direction == DIRECTION_DOWN) {
-                carsDownUpdated[indexDOWN++] = cars[i];
-            }
-        }
-
-        for (int i = 0; i < carsCount; i++) {
-            if (cars[i].direction == DIRECTION_LEFT) {
-                carsLeftUpdated[indexLEFT++] = cars[i];
-            }
-        }
-
-        for (int i = 0; i < carsCount; i++) {
-            if (cars[i].direction == DIRECTION_RIGHT) {
-                carsRightUpdated[indexRIGHT++] = cars[i];
-            }
-        }
-    } else if (direction == DIRECTION_DOWN) {
-
-        for (int i = 0; i < lanes; i++) {
-            deleted = 0;
-            for (int j = 0; j < carsCount; j++) {
-                if (cars[j].lane == i && !deleted && cars[j].direction == DIRECTION_DOWN) {
-                    deleted = 1;
-                } else if (cars[j].lane == i && cars[j].direction == DIRECTION_DOWN) {
-                    carsDownUpdated[indexDOWN++] = cars[j];
-                }
-            }
-        }
-
-        for (int i = 0; i < carsCount; i++) {
-            if (cars[i].direction == DIRECTION_UP) {
-                carsUpUpdated[indexUP++] = cars[i];
-            }
-        }
-
-        for (int i = 0; i < carsCount; i++) {
-            if (cars[i].direction == DIRECTION_LEFT) {
-                carsLeftUpdated[indexLEFT++] = cars[i];
-            }
-        }
-
-        for (int i = 0; i < carsCount; i++) {
-            if (cars[i].direction == DIRECTION_RIGHT) {
-                carsRightUpdated[indexRIGHT++] = cars[i];
-            }
-        }
-    } else if (direction == DIRECTION_LEFT) {
-        for (int i = 0; i < lanes; i++) {
-            deleted = 0;
-            for (int j = 0; j < carsCount; j++) {
-                if (cars[j].lane == i && !deleted && cars[j].direction == DIRECTION_LEFT) {
-                    deleted = 1;
-                } else if (cars[j].lane == i && cars[j].direction == DIRECTION_LEFT) {
-                    carsLeftUpdated[indexLEFT++] = cars[j];
-                }
-            }
-        }
-
-        for (int i = 0; i < carsCount; i++) {
-            if (cars[i].direction == DIRECTION_UP) {
-                carsUpUpdated[indexUP++] = cars[i];
-            }
-        }
-
-        for (int i = 0; i < carsCount; i++) {
-            if (cars[i].direction == DIRECTION_DOWN) {
-                carsDownUpdated[indexDOWN++] = cars[i];
-            }
-        }
-
-        for (int i = 0; i < carsCount; i++) {
-            if (cars[i].direction == DIRECTION_RIGHT) {
-                carsRightUpdated[indexRIGHT++] = cars[i];
-            }
-        }
-    } else if (direction == DIRECTION_RIGHT) {
-        for (int i = 0; i < lanes; i++) {
-            deleted = 0;
-            for (int j = 0; j < carsCount; j++) {
-                if (cars[j].lane == i && !deleted && cars[j].direction == DIRECTION_RIGHT) {
-                    deleted = 1;
-                } else if (cars[j].lane == i && cars[j].direction == DIRECTION_RIGHT) {
-                    carsRightUpdated[indexRIGHT++] = cars[j];
-                }
-            }
-        }
-
-        for (int i = 0; i < carsCount; i++) {
-            if (cars[i].direction == DIRECTION_UP) {
-                carsUpUpdated[indexUP++] = cars[i];
-            }
-        }
-
-        for (int i = 0; i < carsCount; i++) {
-            if (cars[i].direction == DIRECTION_LEFT) {
-                carsLeftUpdated[indexLEFT++] = cars[i];
-            }
-        }
-
-        for (int i = 0; i < carsCount; i++) {
-            if (cars[i].direction == DIRECTION_DOWN) {
-                carsDownUpdated[indexDOWN++] = cars[i];
-            }
-        }
+    if (direction == DIRECTION_UP || direction == DIRECTION_DOWN) {
+        indexUP = remove_first_cars(carsUp, up, DIRECTION_UP, lanes);
+        indexDOWN = remove_first_cars(carsDown, down, DIRECTION_DOWN, lanes);
+    }
+    else if (direction == DIRECTION_LEFT || direction == DIRECTION_RIGHT) {
+        indexLEFT = remove_first_cars(carsLeft, left, DIRECTION_LEFT, lanes);
+        indexRIGHT = remove_first_cars(carsRight, right, DIRECTION_RIGHT, lanes);
     }
 
+    *carsCount = update_main_array(cars, *carsCount, indexUP, indexDOWN, indexLEFT, indexRIGHT, carsUp, carsDown, carsLeft, carsRight);
 
 
-    print_intersection_vertical(carsUpUpdated, indexUP, TRUE, lanes);
-    print_intersection_horizontal(carsRightUpdated, indexRIGHT, TRUE, lanes);
-    print_intersection_horizontal(carsLeftUpdated, indexLEFT, FALSE, lanes);
+    print_intersection_vertical(carsUp, indexUP, TRUE, lanes);
+    print_intersection_horizontal(carsRight, indexRIGHT, TRUE, lanes);
+    print_intersection_horizontal(carsLeft, indexLEFT, FALSE, lanes);
     print_horizontal_line_curb(lanes);
-    print_intersection_vertical(carsDownUpdated, indexDOWN, FALSE,lanes);
+    print_intersection_vertical(carsDown, indexDOWN, FALSE,lanes);
 }
 

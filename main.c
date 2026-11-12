@@ -85,7 +85,9 @@ int main(void) {
     strcpy(car9.car, "[o9o]");
 
 
-    struct CAR cars[] = {car1, car2, car3, car4, car5, car6, car7, car8, car9};
+    struct CAR cars[9] = {car1, car2, car3, car4, car5, car6, car7, car8, car9};
+
+    int carsCount = 9;
 
     int i = 0;
     int command = DIRECTION_UP;
@@ -96,15 +98,14 @@ int main(void) {
                 command = DIRECTION_UP;
                 break;
             case 1:
-                command = DIRECTION_DOWN;
-                break;
-            case 2:
                 command = DIRECTION_LEFT;
                 break;
-            case 3:
-                command = DIRECTION_RIGHT;
         }
-        print_intersection(cars, sizeof(cars) / sizeof(cars[0]), LANES);
+
+        system("clear");
+
+
+        print_intersection(cars, &carsCount, LANES);
         printf("\n");
         display_signal(command);
         printf("\n");
@@ -112,7 +113,7 @@ int main(void) {
         sleep(INTERVAL);
         system("clear");
 
-        print_intersection_mid_phase(cars, sizeof(cars) / sizeof(cars[0]), LANES, command);
+        print_intersection_mid_phase(cars, &carsCount, LANES, command);
         printf("\n");
         display_signal(command);
         printf("\n");
@@ -122,7 +123,7 @@ int main(void) {
         system("clear");
 
         i++;
-        i %= 4;
+        i %= 2;
     }
 
 
