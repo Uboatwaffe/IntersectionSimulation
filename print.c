@@ -330,3 +330,214 @@ static void print_intersection_horizontal(struct CAR cars[], int num_cars, int t
 static void print_intersection_vertical(struct CAR cars[], int num_cars, int top, int lanes) {
     top ? intersection_vertical_top(cars, num_cars, lanes) : intersection_vertical_bottom(cars, num_cars, lanes);
 }
+
+static void display_signal(int signal) {
+    char *direction;
+    switch (signal) {
+        case DIRECTION_UP:
+            direction = "UP";
+            break;
+        case DIRECTION_DOWN:
+            direction = "DOWN";
+            break;
+        case DIRECTION_LEFT:
+            direction = "LEFT";
+            break;
+        case DIRECTION_RIGHT:
+            direction = "RIGHT";
+            break;
+        default:
+            direction = "NONE";
+    }
+
+    print_spacing();
+    printf("Currently going: %s", direction);
+}
+
+static void sort_cars(struct CAR cars[], int num_cars, struct CAR* carsUp[], struct CAR* carsDown[], struct CAR* carsLeft[], struct CAR* carsRight[]) {
+
+
+
+}
+
+
+/*
+*           I [o#o] :       I
+*           I [o#o] :       I
+ *          I [o#o] :       I
+ *  -------                  -----------
+ *                           [o#o]
+ *  -------                  -----------
+ *    [o#o]
+ *  -------                  -----------
+*          I       : [o#o] I
+ *         I       : [o#o] I
+ *         I       : [o#o] I
+ */
+/*
+ * This function sorts the cars by direction they are coming from and calls the corresponding functions for them
+ * @param cars - every car in the intersection
+ * @param carsCount - amount fo cars in the intersection
+ * @param lanes - amount of lanes to be generated
+ */
+static void print_intersection(const struct CAR cars[], int carsCount, int lanes) {
+    int up = 0, down = 0, left = 0, right = 0;
+
+    for (int i = 0; i < carsCount; i++) {
+        switch (cars[i].direction) {
+            case DIRECTION_UP:
+                up += 1;
+                break;
+            case DIRECTION_DOWN:
+                down += 1;
+                break;
+            case DIRECTION_LEFT:
+                left += 1;
+                break;
+            case DIRECTION_RIGHT:
+                right += 1;
+                break;
+            default:
+                break;
+        }
+    }
+
+    struct CAR* carsUp = malloc( up * sizeof(struct CAR) );
+    struct CAR* carsDown = malloc( down * sizeof(struct CAR) );
+    struct CAR* carsLeft = malloc( left * sizeof(struct CAR) );
+    struct CAR* carsRight = malloc( right * sizeof(struct CAR) );
+
+    if (carsUp == NULL && up > 0) {
+        printf("Dont have memory for top cars (main.c) -> print_intersection()\n");
+        exit(1);
+    } else if (left > 0 && carsLeft == NULL ) {
+        printf("Dont have memory for left cars (main.c) -> print_intersection()\n");
+        exit(1);
+    } else if (right > 0 && carsRight == NULL) {
+        printf("Dont have memory for right cars (main.c) -> print_intersection()\n");
+        exit(1);
+    } else if (down > 0 && carsDown == NULL) {
+        printf("Dont have memory for down cars (main.c) -> print_intersection()\n");
+        exit(1);
+    }
+
+    int upI = 0, downI = 0, leftI = 0, rightI = 0;
+
+    for (int i = 0; i < carsCount; i++) {
+        switch (cars[i].direction) {
+            case DIRECTION_UP:
+                carsUp[upI++] = cars[i];
+                break;
+            case DIRECTION_DOWN:
+                carsDown[downI++] = cars[i];
+                break;
+            case DIRECTION_LEFT:
+                carsLeft[leftI++] = cars[i];
+                break;
+            case DIRECTION_RIGHT:
+                carsRight[rightI++] = cars[i];
+                break;
+            default:
+                break;
+        }
+    }
+
+
+    print_intersection_vertical(carsUp, up, TRUE, lanes);
+    print_intersection_horizontal(carsRight, right, TRUE, lanes);
+    print_intersection_horizontal(carsLeft, left, FALSE, lanes);
+    print_horizontal_line_curb(lanes);
+    print_intersection_vertical(carsDown, down, FALSE,lanes);
+}
+
+
+static void print_intersection_mid_phase(const struct CAR cars[], int carsCount, int lanes, int command) {
+    int up = 0, down = 0, left = 0, right = 0;
+
+    for (int i = 0; i < carsCount; i++) {
+        switch (cars[i].direction) {
+            case DIRECTION_UP:
+                up += 1;
+                break;
+            case DIRECTION_DOWN:
+                down += 1;
+                break;
+            case DIRECTION_LEFT:
+                left += 1;
+                break;
+            case DIRECTION_RIGHT:
+                right += 1;
+                break;
+            default:
+                break;
+        }
+    }
+
+    struct CAR* carsUp = malloc( up * sizeof(struct CAR) );
+    struct CAR* carsDown = malloc( down * sizeof(struct CAR) );
+    struct CAR* carsLeft = malloc( left * sizeof(struct CAR) );
+    struct CAR* carsRight = malloc( right * sizeof(struct CAR) );
+
+    if (carsUp == NULL && up > 0) {
+        printf("Dont have memory for top cars (main.c) -> print_intersection()\n");
+        exit(1);
+    } else if (left > 0 && carsLeft == NULL ) {
+        printf("Dont have memory for left cars (main.c) -> print_intersection()\n");
+        exit(1);
+    } else if (right > 0 && carsRight == NULL) {
+        printf("Dont have memory for right cars (main.c) -> print_intersection()\n");
+        exit(1);
+    } else if (down > 0 && carsDown == NULL) {
+        printf("Dont have memory for down cars (main.c) -> print_intersection()\n");
+        exit(1);
+    }
+
+    int upI = 0, downI = 0, leftI = 0, rightI = 0;
+    int upFirst = 1, downFirst = 1, leftFirst = 1, rightFirst = 1;
+
+    for (int i = 0; i < carsCount; i++) {
+        switch (cars[i].direction) {
+            case DIRECTION_UP:
+                carsUp[upI++] = cars[i];
+                break;
+            case DIRECTION_DOWN:
+                carsDown[downI++] = cars[i];
+                break;
+            case DIRECTION_LEFT:
+                carsLeft[leftI++] = cars[i];
+                break;
+            case DIRECTION_RIGHT:
+                carsRight[rightI++] = cars[i];
+                break;
+            default:
+                break;
+        }
+    }
+
+    int direction = DIRECTION_UP;
+
+    struct CAR* carsUpUpdated = malloc( (up * sizeof(struct CAR)) - 1);
+    int indexUP = 0;
+
+    int deleted = 0;
+
+    for (int i = 0; i < lanes; i++) {
+        deleted = 0;
+        for (int j = 0; j < carsCount; j++) {
+            if (cars[j].lane == i && !deleted) {
+                deleted = 1;
+            } else if (cars[j].lane == i){
+                carsUpUpdated[indexUP++] = cars[j];
+            }
+        }
+    }
+
+
+
+    print_intersection_vertical(carsUpUpdated, indexUP, TRUE, lanes);
+    print_intersection_horizontal(carsRight, right, TRUE, lanes);
+    print_intersection_horizontal(carsLeft, left, FALSE, lanes);
+    print_horizontal_line_curb(lanes);
+    print_intersection_vertical(carsDown, down, FALSE,lanes);
+}
+
