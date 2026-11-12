@@ -3,7 +3,7 @@
 #include "small_print.c"
 
 
-static void print_intersection_vertical_2(struct CAR cars[], int num_cars, int top, int lanes) {
+static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes) {
     int lines_shown = 0;
     int* last_shown = malloc(sizeof(int) * lanes);
 
@@ -67,6 +67,74 @@ static void print_intersection_vertical_2(struct CAR cars[], int num_cars, int t
 
     }
 }
+
+static void intersection_vertical_bottom(struct CAR cars[], int num_cars, int lanes) {
+    int lines_shown = 0;
+    int* last_shown = malloc(sizeof(int) * lanes);
+
+    if (last_shown == NULL) {
+        printf("Not enought memory for last shown index print.c");
+        exit(1);
+    }
+
+    for (int i = 0; i < lanes; i++) {
+        last_shown[i] = -1;
+    }
+
+
+
+    for (int i = 0; i < CARS_SHOWN; i++) {
+
+        print_spacing();
+        printf("%c", VERTICAL_CURB);
+
+
+        for (int lane = 0; lane < lanes; lane++) {
+            print_empty_car();
+
+            if (lane < lanes - 1) {
+                printf("%c", VERTICAL_LINE);
+
+            }
+        }
+
+        printf("%c", VERTICAL_CURB);
+
+        for (int lane = 0; lane < lanes; lane++) {
+            int cars_in_current_lane = 0;
+
+            for (int j = 0; j < num_cars; j++) {
+                if (cars[j].lane == lane) {
+                    cars_in_current_lane += 1;
+                }
+            }
+
+            if (lines_shown >= cars_in_current_lane) {
+                print_empty_car();
+            } else {
+                for (int k = 0; k < num_cars; k++) {
+                    if (cars[k].lane == lane && k > last_shown[lane]) {
+                        last_shown[lane] = k;
+                        printf("%c%s%c", ' ', cars[k].car, ' ');
+                        break;
+                    }
+                }
+            }
+
+            if (lane < lanes - 1) {
+                printf("%c", VERTICAL_LINE);
+            }
+        }
+        lines_shown += 1;
+
+
+
+        printf("%c", VERTICAL_CURB);
+        printf("%c", '\n');
+
+    }
+}
+
 
 
 
@@ -139,4 +207,8 @@ static void print_intersection_horizontal(struct CAR cars[], int num_cars, int t
 
 
     }
+}
+
+static void print_intersection_vertical(struct CAR cars[], int num_cars, int top, int lanes) {
+    top ? intersection_vertical_top(cars, num_cars, lanes) : intersection_vertical_bottom(cars, num_cars, lanes);
 }
