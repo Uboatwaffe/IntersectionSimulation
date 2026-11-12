@@ -6,6 +6,7 @@
 static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes) {
     int lines_shown = 0;
     int* last_shown = malloc(sizeof(int) * lanes);
+    int done = FALSE;
 
     if (last_shown == NULL) {
         printf("Not enought memory for last shown index print.c");
@@ -35,8 +36,19 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
                 print_empty_car();
 
             } else {
+                if (!done) {
+                    for (int k = 0; k < cars_in_current_lane - CARS_SHOWN; k++) {
+                        for (int j = num_cars - 1; j >= 0; j--) {
+                            if (cars[j].lane == lane && last_shown[lane] > j) {
+                                last_shown[lane] = j;
+                                break;
+                            }
+                        }
+                    }
+                }
 
                 for (int k = num_cars - 1; k >= 0; k--) {
+                    //printf("%d", last_shown[lane]);
                     if (cars[k].lane == lane && k < last_shown[lane]) {
                         last_shown[lane] = k;
                         printf("%c%s%c", ' ', cars[k].car, ' ');
@@ -49,7 +61,6 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
                 printf("%c", VERTICAL_LINE);
             }
         }
-        lines_shown += 1;
         printf("%c", VERTICAL_CURB);
 
         for (int lane = 0; lane < lanes; lane++) {
@@ -62,6 +73,8 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
         }
 
 
+        lines_shown += 1;
+        done = TRUE;
         printf("%c", VERTICAL_CURB);
         printf("%c", '\n');
 
