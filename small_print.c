@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <time.h>
 
 #define TRUE 1
 #define FALSE 0
@@ -22,7 +23,8 @@
 struct CAR {
     int direction;
     int lane;
-    char car[5];
+    time_t start;
+    char car[6];
 };
 
 static void print_empty_car(void) {

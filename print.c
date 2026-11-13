@@ -461,8 +461,26 @@ int remove_first_cars(struct CAR cars[], int carsCount, int direction, int lanes
         int lane = cars[i].lane;
 
         if (cars[i].direction == direction && lane >= 0 && lane < lanes && !deleted[lane]) {
-
             deleted[lane] = 1;
+
+            switch (direction) {
+                case DIRECTION_UP:
+                    calculate_average_wait_top(ADD, time(NULL) - cars[i].start);
+                    break;
+                case DIRECTION_DOWN:
+                    calculate_average_wait_bottom(ADD, time(NULL) - cars[i].start);
+                    break;
+                case DIRECTION_LEFT:
+                    calculate_average_wait_left(ADD, time(NULL) - cars[i].start);
+                    break;
+                case DIRECTION_RIGHT:
+                    calculate_average_wait_right(ADD, time(NULL) - cars[i].start);
+                    break;
+                default:
+                    break;
+            }
+
+
             } else {
                 cars[newCount++] = cars[i];
             }

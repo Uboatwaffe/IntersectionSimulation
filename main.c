@@ -2,12 +2,14 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <time.h>
+
 
 #include "print.c"
 
 #define LANES 2
-#define INTERVAL 1
-#define CARS_PER_INTERVAL 2
+#define INTERVAL 2
+#define CARS_PER_INTERVAL 1
 
 
 
@@ -44,44 +46,50 @@ int main(void) {
     struct CAR car7;
     struct CAR car8;
     struct CAR car9;
-    struct CAR car10;
-    struct CAR car11;
-    struct CAR car12;
 
     car1.direction = DIRECTION_DOWN;
     car1.lane = 0;
+    car1.start = time(NULL);
     strcpy(car1.car, "[o1o]");
 
     car2.direction = DIRECTION_DOWN;
     car2.lane = 0;
+    car2.start = time(NULL);
     strcpy(car2.car, "[o2o]");
 
     car3.direction = DIRECTION_UP;
     car3.lane = 1;
+    car3.start = time(NULL);
     strcpy(car3.car, "[o3o]");
 
     car4.direction = DIRECTION_UP;
     car4.lane = 0;
+    car4.start = time(NULL);
     strcpy(car4.car, "[o4o]");
 
     car5.direction = DIRECTION_UP;
     car5.lane = 1;
+    car5.start = time(NULL);
     strcpy(car5.car, "[o5o]");
 
     car6.direction = DIRECTION_RIGHT;
     car6.lane = 0;
+    car6.start = time(NULL);
     strcpy(car6.car, "[o6o]");
 
     car7.direction = DIRECTION_RIGHT;
     car7.lane = 0;
+    car7.start = time(NULL);
     strcpy(car7.car, "[o7o]");
 
     car8.direction = DIRECTION_LEFT;
     car8.lane = 0;
+    car8.start = time(NULL);
     strcpy(car8.car, "[o8o]");
 
     car9.direction = DIRECTION_DOWN;
     car9.lane = 0;
+    car9.start = time(NULL);
     strcpy(car9.car, "[o9o]");
 
 
@@ -149,7 +157,7 @@ int main(void) {
             i %= 2;
         }
         system("clear");
-        print_statistics();
+        print_statistics(TRUE);
 
     } else {
         while (carsCount > 0) {
@@ -197,7 +205,7 @@ int main(void) {
         system("clear");
 
 
-        print_statistics();
+        print_statistics(FALSE);
     }
 
 
