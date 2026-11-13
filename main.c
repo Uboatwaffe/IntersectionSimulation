@@ -1,10 +1,9 @@
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 #include <time.h>
-
-
 #include "print.c"
 
 #define LANES 2
@@ -33,8 +32,15 @@
  * 1b wyświetlam statystyki
  *  KONIEC
  */
+volatile sig_atomic_t stop = FALSE;
+
+void stop_simulation() {
+    stop = TRUE;
+}
 
 int main(void) {
+    signal(SIGINT, stop_simulation);
+
 
     // TODO: generate the cars position randomly
     struct CAR car1;
@@ -98,6 +104,9 @@ int main(void) {
     int carsCount = sizeof(cars) / sizeof(cars[0]);
     int i = 0;
     int command = DIRECTION_UP;
+    int stop_every_iteration = FALSE;
+
+
 
     char response;
 
@@ -106,112 +115,85 @@ int main(void) {
     scanf(" %c", &response);
 
     if (response == 'y' || response == 'Y') {
+        stop_every_iteration = TRUE;
+    }
 
-        while (response != 'n' && response != 'N') {
 
+    while (carsCount > 0) {
 
-            switch (i) {
-                case 0:
-                    command = DIRECTION_UP;
-                    break;
-                case 1:
-                    command = DIRECTION_LEFT;
-                    break;
+        if (stop == TRUE) {
+            printf("\n\nYou have stopped the program, what do you want to do?\n");
+            printf("\ts - save the simulation\n\te - exit the program\n\tr - resume\n\tm - control the program manually\n");
+
+            scanf(" %c", &response);
+            if (response == 's' || response == 'S') {
+                // saving logic
+            } else if (response == 'e' || response == 'E') {
+                break;
+            } else if (response == 'r' || response == 'R') {
+                stop_every_iteration = FALSE;
+                stop = FALSE;
+            } else if (response == 'm' || response == 'M') {
+                stop_every_iteration = TRUE;
+                stop = FALSE;
+            } else {
+                exit(2);
             }
 
-            system("clear");
+        }
 
-            print_intersection(cars, &carsCount, LANES);
-            printf("\n");
-            display_signal(command);
-            printf("\n");
-            print_spacing();
-            printf("Amount of cars in the intersection: %d", carsCount);
-            printf("\n");
-
-
-            sleep(INTERVAL);
-
-            for (int j = 0; j < CARS_PER_INTERVAL; j++) {
-                system("clear");
-
-                print_intersection_mid_phase(cars, &carsCount, LANES, command);
-                printf("\n");
-                display_signal(command);
-                printf("\n");
-                print_spacing();
-                printf("Amount of cars in the intersection: %d", carsCount);
-                printf("\n");
-
-
-                sleep(INTERVAL);
-            }
-
+        if (stop_every_iteration == TRUE) {
             printf("\n");
             printf("Do you want to continue? [y/n] ");
             scanf(" %c", &response);
             printf("\n");
 
-
-            i++;
-            i %= 2;
-        }
-        system("clear");
-        print_statistics(TRUE);
-
-    } else {
-        while (carsCount > 0) {
-
-            switch (i) {
-                case 0:
-                    command = DIRECTION_UP;
-                    break;
-                case 1:
-                    command = DIRECTION_LEFT;
-                    break;
+            if (response == 'n' || response == 'N') {
+                break;
             }
+        }
 
+        switch (i) {
+            case 0:
+                command = DIRECTION_UP;
+                break;
+            case 1:
+                command = DIRECTION_LEFT;
+                break;
+        }
+
+        system("clear");
+
+        print_intersection(cars, &carsCount, LANES);
+        printf("\n");
+        display_signal(command);
+        printf("\n");
+        print_small_statistics(carsCount, INTERVAL, CARS_PER_INTERVAL);
+
+
+        sleep(INTERVAL);
+
+        for (int j = 0; j < CARS_PER_INTERVAL; j++) {
             system("clear");
 
-            print_intersection(cars, &carsCount, LANES);
+            print_intersection_mid_phase(cars, &carsCount, LANES, command);
             printf("\n");
             display_signal(command);
             printf("\n");
-            print_spacing();
-            printf("Amount of cars in the intersection: %d", carsCount);
-            printf("\n");
+            print_small_statistics(carsCount, INTERVAL, CARS_PER_INTERVAL);
 
 
             sleep(INTERVAL);
-
-            for (int j = 0; j < CARS_PER_INTERVAL; j++) {
-                system("clear");
-
-                print_intersection_mid_phase(cars, &carsCount, LANES, command);
-                printf("\n");
-                display_signal(command);
-                printf("\n");
-                print_spacing();
-                printf("Amount of cars in the intersection: %d", carsCount);
-                printf("\n");
-
-                sleep(INTERVAL);
-            }
-
-            i++;
-            i %= 2;
         }
 
-        system("clear");
-
-
-        print_statistics(FALSE);
+        i++;
+        i %= 2;
     }
 
+    system("clear");
 
 
-
-
+    print_statistics(FALSE);
 
     return 0;
 }

@@ -609,3 +609,12 @@ static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int 
     print_intersection_vertical(carsDown, indexDOWN, FALSE,lanes);
 }
 
+void print_small_statistics(int carsCount, int interval, int cars_per_interval) {
+    print_spacing();
+    printf("Amount of cars in the intersection: %d\n", carsCount);
+    print_spacing();
+    printf("Current interval: %ds\n", interval);
+    print_spacing();
+    printf("Amount of cars that are coming through the intersection per interval: %d\n", cars_per_interval);
+}
+
