@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "small_print.c"
+#include "statistics.c"
 
 /*
  * This function draws the top of the intersection
@@ -15,7 +16,7 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
     int done = FALSE;
 
     if (last_shown == NULL) {
-        printf("Not enought memory for last shown index print.c");
+        printf("Not enough memory for last shown index print.c");
         exit(1);
     }
 
@@ -100,7 +101,7 @@ static void intersection_vertical_bottom(struct CAR cars[], int num_cars, int la
     int* last_shown = malloc(sizeof(int) * lanes);
 
     if (last_shown == NULL) {
-        printf("Not enought memory for last shown index print.c");
+        printf("Not enough memory for last shown index print.c");
         exit(1);
     }
 
@@ -314,7 +315,7 @@ static void print_intersection_horizontal_bottom(struct CAR cars[], int num_cars
  * @param lanes - amount of lanes to be generated
  * TODO: add an array[lanes] of CAR to display oncoming traffic
  */
-static void print_intersection_horizontal(struct CAR cars[], int num_cars, int top, int lanes) {
+void print_intersection_horizontal(struct CAR cars[], int num_cars, int top, int lanes) {
     top ? print_intersection_horizontal_top(cars, num_cars, lanes) : print_intersection_horizontal_bottom(cars, num_cars, lanes);
 }
 
@@ -327,7 +328,7 @@ static void print_intersection_horizontal(struct CAR cars[], int num_cars, int t
  * @param lanes - amount of lanes to be generated
  * TODO: add an array[lanes] of CAR to display oncoming traffic
  */
-static void print_intersection_vertical(struct CAR cars[], int num_cars, int top, int lanes) {
+void print_intersection_vertical(struct CAR cars[], int num_cars, int top, int lanes) {
     top ? intersection_vertical_top(cars, num_cars, lanes) : intersection_vertical_bottom(cars, num_cars, lanes);
 }
 
@@ -350,11 +351,6 @@ static void display_signal(int signal) {
     printf("Currently going: %s", direction);
 }
 
-static void sort_cars(struct CAR cars[], int num_cars, struct CAR* carsUp[], struct CAR* carsDown[], struct CAR* carsLeft[], struct CAR* carsRight[]) {
-
-
-
-}
 
 
 /*
@@ -376,7 +372,7 @@ static void sort_cars(struct CAR cars[], int num_cars, struct CAR* carsUp[], str
  * @param carsCount - amount fo cars in the intersection
  * @param lanes - amount of lanes to be generated
  */
-static void print_intersection(const struct CAR cars[], int *carsCount, int lanes) {
+static void print_intersection(const struct CAR cars[], const int *carsCount, int lanes) {
     int up = 0, down = 0, left = 0, right = 0;
 
     for (int i = 0; i < *carsCount; i++) {
@@ -397,6 +393,11 @@ static void print_intersection(const struct CAR cars[], int *carsCount, int lane
                 break;
         }
     }
+
+    max_queue_right(ADD, right);
+    max_queue_left(ADD, left);
+    max_queue_bottom(ADD, down);
+    max_queue_top(ADD, up);
 
     struct CAR* carsUp = malloc( up * sizeof(struct CAR) );
     struct CAR* carsDown = malloc( down * sizeof(struct CAR) );
@@ -496,7 +497,7 @@ static int update_main_array(struct CAR cars[], int oldCount, int up, int down, 
 }
 
 
-static void print_intersection_mid_phase(const struct CAR cars[], int *carsCount, int lanes, int command) {
+static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int lanes, int command) {
     int up = 0, down = 0, left = 0, right = 0;
 
     for (int i = 0; i < *carsCount; i++) {
@@ -574,6 +575,11 @@ static void print_intersection_mid_phase(const struct CAR cars[], int *carsCount
         indexLEFT = remove_first_cars(carsLeft, left, DIRECTION_LEFT, lanes);
         indexRIGHT = remove_first_cars(carsRight, right, DIRECTION_RIGHT, lanes);
     }
+
+    add_car_top(ADD, up - indexUP);
+    add_car_bottom(ADD, down - indexDOWN);
+    add_car_left(ADD, left - indexLEFT);
+    add_car_right(ADD, right - indexRIGHT);
 
     *carsCount = update_main_array(cars, *carsCount, indexUP, indexDOWN, indexLEFT, indexRIGHT, carsUp, carsDown, carsLeft, carsRight);
 

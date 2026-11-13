@@ -6,8 +6,8 @@
 #include "print.c"
 
 #define LANES 2
-#define INTERVAL 3
-#define CARS_PER_INTERVAL 3
+#define INTERVAL 1
+#define CARS_PER_INTERVAL 2
 
 
 
@@ -135,6 +135,7 @@ int main(void) {
                 printf("Amount of cars in the intersection: %d", carsCount);
                 printf("\n");
 
+
                 sleep(INTERVAL);
             }
 
@@ -147,7 +148,9 @@ int main(void) {
             i++;
             i %= 2;
         }
-        printf("\nStatistics: ");
+        system("clear");
+        print_statistics();
+
     } else {
         while (carsCount > 0) {
 
@@ -192,7 +195,9 @@ int main(void) {
         }
 
         system("clear");
-        printf("Statictics: ");
+
+
+        print_statistics();
     }
 
 
