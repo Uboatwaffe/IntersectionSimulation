@@ -20,7 +20,7 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
     }
 
     for (int i = 0; i < lanes; i++) {
-        last_shown[i] = 99999;
+        last_shown[i] = num_cars + 1;
     }
 
 
