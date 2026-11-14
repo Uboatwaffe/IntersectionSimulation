@@ -19,7 +19,7 @@
 /**
  * Amount of cars that are permitted to cross the intersection during a direction change
  */
-#define CARS_PER_INTERVAL 1
+#define CARS_PER_INTERVAL 2
 
 /**
  * Amount of cars that are generated on the beginning of the simulation
@@ -74,7 +74,7 @@ int main(void) {
 
     get_user_decisions(&stop_every_iteration, &seed, &top, &down, &left, &right);
 
-
+    // TODO: make cars not repeat ids
     for (int i = 0; i < MAX_CARS_ON_START; i++) {
         generate_car(cars, &carsCount, top, down, left, right, LANES);
     }

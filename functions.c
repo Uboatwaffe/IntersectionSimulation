@@ -145,9 +145,10 @@ static void print_horizontal_separator(void) {
  * This function prints empty space long as (cars width + 2 spaces) times amount of lanes
  * @param lanes amount of lanes in the current simulation
  */
-static void print_intersection_empty(int lanes) {
+static void print_intersection_empty(int lanes, int line) {
     for (int i = 0; i < INTERSECTION_SIZE * lanes; i++) {
-        printf("%c", ' ');
+        if (line) printf("%c", VERTICAL_LINE);
+        else printf("%c", ' ');
     }
 }
 
@@ -170,7 +171,7 @@ static void print_horizontal_line_curb(int lanes) {
  */
 static void print_horizontal_line_separator(int lanes) {
     print_horizontal_separator();
-    print_intersection_empty(lanes);
+    print_intersection_empty(lanes, FALSE);
     print_horizontal_separator();
     printf("%c", '\n');
 }

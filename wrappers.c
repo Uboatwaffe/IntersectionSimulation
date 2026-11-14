@@ -25,6 +25,8 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
         last_shown[i] = num_cars + 1;
     }
 
+    printf("\n");
+
 
     for (int i = 0; i < CARS_SHOWN; i++) {
 
@@ -312,7 +314,17 @@ static void print_intersection_horizontal_bottom(struct CAR cars[], int num_cars
             }
         }
 
+        print_intersection_empty(lanes);
+
+
+        if (num_oncoming > 0) {
+            printf("%c%s%c", ' ', oncomingCars[lane].car, ' ');
+        } else {
+            print_empty_car();
+        }
+
         printf("%c", '\n');
+
         if (lane < lanes - 1) {
             print_horizontal_line_separator(lanes);
         }
