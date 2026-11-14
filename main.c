@@ -52,16 +52,28 @@ int main(void) {
     scanf(" %c", &response);
 
     int top = 25, down = 25, left = 25, right = 25;
+    int correct = FALSE;
 
     if (response == 'y' || response == 'Y') {
-        printf("Top: ");
-        scanf(" %d", &top);
-        printf("Down: ");
-        scanf(" %d", &down);
-        printf("Left: ");
-        scanf(" %d", &left);
-        printf("Right: ");
-        scanf(" %d", &right);
+
+        while (!correct) {
+            printf("Top: ");
+            scanf(" %d", &top);
+            printf("Down: ");
+            scanf(" %d", &down);
+            printf("Left: ");
+            scanf(" %d", &left);
+            printf("Right: ");
+            scanf(" %d", &right);
+
+            if (top + down + left + right > 100 ) {
+                system("clear");
+                correct = FALSE;
+                printf("The probabilities you have entered exceed 100%%!\nPlease try again\n");
+            } else {
+                correct = TRUE;
+            }
+        }
     }
 
     struct CAR cars[MAX_CARS];
