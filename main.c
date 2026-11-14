@@ -31,6 +31,11 @@
  */
 #define MAX_CARS 1000
 
+/**
+ * Amount of cars generated every second interval
+ */
+#define MAX_GENERATED_CARS 2
+
 
 
 /**
@@ -114,52 +119,22 @@ int main(void) {
     struct CAR cars[MAX_CARS];
 
 
-    struct CAR demo_car;
-    char demo_car_graphic[6];
+
 
 
     for (int i = 0; i < MAX_CARS_ON_START; i++) {
-        int direction_random = rand() % 100;
-
-        if (direction_random < top) {
-            demo_car.direction = DIRECTION_UP;
-        } else if (direction_random < top + down) {
-            demo_car.direction = DIRECTION_DOWN;
-        } else if (direction_random < top + down + left) {
-            demo_car.direction = DIRECTION_LEFT;
-        } else if (direction_random < top + down + left + right) {
-            demo_car.direction = DIRECTION_RIGHT;
-        } else {
-            demo_car.direction = 0;
-        }
-
-        demo_car.lane = rand() % LANES;
-        demo_car.start = time(NULL);
-
-        if ( i < 10) {
-            demo_car_graphic[1] = 'o';
-            demo_car_graphic[2] = (char) ((int) '0' + i);
-            demo_car_graphic[3] = 'o';
-        } else if ( i < 100) {
-            demo_car_graphic[1] = (char) ((int) '0' + (i / 10));
-            demo_car_graphic[2] = '-';
-            demo_car_graphic[3] = (char) ((int) '0' + (i % 10));
-        } else if ( i < 1000) {
-            demo_car_graphic[1] = (char) ((int) '0' + (i / 100));
-            demo_car_graphic[2] = (char) ((int) '0' + ((i / 10)) % 10);
-            demo_car_graphic[3] = (char) ((int) '0' + (i % 10));
-        }
-        demo_car_graphic[0] = '[';
-        demo_car_graphic[4] = ']';
-        strcpy(demo_car.car, demo_car_graphic);
-
-        cars[i] = demo_car;
-        carsCount++;
+        generate_car(cars, &carsCount, top, down, left, right, LANES);
     }
 
     int i = 0;
 
     while (carsCount > 0) {
+
+        if (i == 1) {
+            for (int j = 0; j < MAX_GENERATED_CARS; j++) {
+                generate_car(cars, &carsCount, top, down, left, right, LANES);
+            }
+        }
 
         if (stop == TRUE) {
             printf("\n\nYou have stopped the program, what do you want to do?\n");

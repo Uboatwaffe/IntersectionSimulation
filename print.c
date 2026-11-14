@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "small_print.c"
 
 
@@ -194,7 +195,8 @@ static void print_intersection_horizontal_top(struct CAR cars[], int num_cars, i
     }
 
 
-
+struct CAR demo_car;
+    char demo_car_graphic[6];
     // prints the horizontal curb
     print_horizontal_line_curb(lanes);
 
@@ -534,4 +536,46 @@ static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int 
     print_intersection_vertical(carsDown, indexDOWN, FALSE,lanes);
 }
 
+void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left, int right, int LANES) {
+    struct CAR demo_car;
+    char demo_car_graphic[6];
 
+    int i = *carsCount;
+
+    int direction_random = rand() % 100;
+
+    if (direction_random < top) {
+        demo_car.direction = DIRECTION_UP;
+    } else if (direction_random < top + down) {
+        demo_car.direction = DIRECTION_DOWN;
+    } else if (direction_random < top + down + left) {
+        demo_car.direction = DIRECTION_LEFT;
+    } else if (direction_random < top + down + left + right) {
+        demo_car.direction = DIRECTION_RIGHT;
+    } else {
+        demo_car.direction = 0;
+    }
+
+    demo_car.lane = rand() % LANES;
+    demo_car.start = time(NULL);
+
+    if ( i < 10) {
+        demo_car_graphic[1] = 'o';
+        demo_car_graphic[2] = (char) ((int) '0' + i);
+        demo_car_graphic[3] = 'o';
+    } else if ( i < 100) {
+        demo_car_graphic[1] = (char) ((int) '0' + (i / 10));
+        demo_car_graphic[2] = '-';
+        demo_car_graphic[3] = (char) ((int) '0' + (i % 10));
+    } else if ( i < 1000) {
+        demo_car_graphic[1] = (char) ((int) '0' + (i / 100));
+        demo_car_graphic[2] = (char) ((int) '0' + ((i / 10)) % 10);
+        demo_car_graphic[3] = (char) ((int) '0' + (i % 10));
+    }
+    demo_car_graphic[0] = '[';
+    demo_car_graphic[4] = ']';
+    strcpy(demo_car.car, demo_car_graphic);
+
+    cars[i] = demo_car;
+    (*carsCount)++;
+}

@@ -26,7 +26,7 @@
  */
 float calculate_average_wait_top(const int task, const time_t time) {
     static time_t average = 0;
-    static int counter = 0;
+    static float counter = 0;
 
     if (task == RESET) {
         average = 0;
@@ -53,7 +53,7 @@ float calculate_average_wait_top(const int task, const time_t time) {
  */
 float calculate_average_wait_bottom(const int task, const time_t time) {
     static time_t average = 0;
-    static int counter = 0;
+    static float counter = 0;
 
     if (task == RESET) {
         average = 0;
@@ -80,7 +80,7 @@ float calculate_average_wait_bottom(const int task, const time_t time) {
  */
 float calculate_average_wait_left(const int task, const time_t time) {
     static time_t average = 0;
-    static int counter = 0;
+    static float counter = 0;
 
     if (task == RESET) {
         average = 0;
@@ -107,7 +107,7 @@ float calculate_average_wait_left(const int task, const time_t time) {
  */
 float calculate_average_wait_right(const int task, const time_t time) {
     static time_t average = 0;
-    static int counter = 0;
+    static float counter = 0;
 
     if (task == RESET) {
         average = 0;
@@ -309,22 +309,22 @@ void print_statistics(int manual, int top, int down, int left, int right) {
     printf("\nUP:\n");
     printf("\tAmount of cars that came from UP: %d\n", add_car_top(GET, 0));
     printf("\tBiggest queue: %d\n", max_queue_top(GET, 0));
-    printf("\tAverage wait: %fs\n", calculate_average_wait_top(GET, 0));
+    printf("\tAverage wait: %.2fs\n", calculate_average_wait_top(GET, 0));
     printf("\tProbability: %d%%\n", top);
     printf("\nDOWN:\n");
     printf("\tAmount of cars that came from DOWN: %d\n", add_car_bottom(GET, 0));
     printf("\tBiggest queue: %d\n", max_queue_bottom(GET, 0));
-    printf("\tAverage wait: %fs\n", calculate_average_wait_bottom(GET, 0));
+    printf("\tAverage wait: %.2fs\n", calculate_average_wait_bottom(GET, 0));
     printf("\tProbability: %d%%\n", down);
     printf("\nLEFT:\n");
     printf("\tAmount of cars that came from LEFT: %d\n", add_car_left(GET, 0));
     printf("\tBiggest queue: %d\n", max_queue_left(GET, 0));
-    printf("\tAverage wait: %fs\n", calculate_average_wait_left(GET, 0));
+    printf("\tAverage wait: %.2fs\n", calculate_average_wait_left(GET, 0));
     printf("\tProbability: %d%%\n", left);
     printf("\nRIGHT:\n");
     printf("\tAmount of cars that came from RIGHT: %d\n", add_car_right(GET, 0));
     printf("\tBiggest queue: %d\n", max_queue_right(GET, 0));
-    printf("\tAverage wait: %fs\n", calculate_average_wait_right(GET, 0));
+    printf("\tAverage wait: %.2fs\n", calculate_average_wait_right(GET, 0));
     printf("\tProbability: %d%%\n", right);
 
     printf("\n");
