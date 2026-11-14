@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "small_print.c"
-#include "statistics.c"
 
-/*
+
+/**
  * This function draws the top of the intersection
  * @param cars - array of cars that are placed on the top
  * @param num_cars - number of cars
@@ -89,7 +89,7 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
 }
 
 
-/*
+/**
  * This function draws the bottom of the intersection
  * @param cars - cars that are queuing
  * @param num_cars - amount of cars waiting
@@ -164,7 +164,7 @@ static void intersection_vertical_bottom(struct CAR cars[], int num_cars, int la
 }
 
 
-/*
+/**
  * This function draws the top of the sides of intersection
  * Cars are shown on the right
  * @param cars - queuing cars
@@ -221,7 +221,7 @@ static void print_intersection_horizontal_top(struct CAR cars[], int num_cars, i
 }
 
 
-/*
+/**
  * This function draws the bottom of the sides of the intersection
  * Cars are shown on the left
  * @param cars - queuing cars
@@ -307,7 +307,7 @@ static void print_intersection_horizontal_bottom(struct CAR cars[], int num_cars
 }
 
 
-/*
+/**
  * This function decides whether to paint the top or the bottom of the sides of the intersection
  * @param cars - queuing cars
  * @param num_cars - amount of cars waiting
@@ -320,7 +320,7 @@ void print_intersection_horizontal(struct CAR cars[], int num_cars, int top, int
 }
 
 
-/*
+/**
  * This function decides whether to paint the top or the bottom of the intersection
  * @param cars - queuing cars
  * @param num_cars - amount of cars waiting
@@ -332,24 +332,6 @@ void print_intersection_vertical(struct CAR cars[], int num_cars, int top, int l
     top ? intersection_vertical_top(cars, num_cars, lanes) : intersection_vertical_bottom(cars, num_cars, lanes);
 }
 
-static void display_signal(int signal) {
-    char *direction;
-    switch (signal) {
-        case DIRECTION_UP:
-        case DIRECTION_DOWN:
-            direction = "UP and DOWN";
-            break;
-        case DIRECTION_LEFT:
-        case DIRECTION_RIGHT:
-            direction = "LEFT and RIGHT";
-            break;
-        default:
-            direction = "NONE";
-    }
-
-    print_spacing();
-    printf("Currently going: %s", direction);
-}
 
 
 
@@ -366,7 +348,7 @@ static void display_signal(int signal) {
  *         I       : [o#o] I
  *         I       : [o#o] I
  */
-/*
+/**
  * This function sorts the cars by direction they are coming from and calls the corresponding functions for them
  * @param cars - every car in the intersection
  * @param carsCount - amount fo cars in the intersection
@@ -447,83 +429,17 @@ static void print_intersection(const struct CAR cars[], const int *carsCount, in
     print_intersection_vertical(carsDown, down, FALSE,lanes);
 }
 
-int remove_first_cars(struct CAR cars[], int carsCount, int direction, int lanes) {
-    int *deleted = calloc(lanes, sizeof(int));
-
-    if (deleted == NULL && lanes > 0) {
-        printf("Memory allocation error\n");
-        exit(1);
-    }
-
-    int newCount = 0;
-
-    for (int i = 0; i < carsCount; i++) {
-        int lane = cars[i].lane;
-
-        if (cars[i].direction == direction && lane >= 0 && lane < lanes && !deleted[lane]) {
-            deleted[lane] = 1;
-
-            switch (direction) {
-                case DIRECTION_UP:
-                    calculate_average_wait_top(ADD, time(NULL) - cars[i].start);
-                    break;
-                case DIRECTION_DOWN:
-                    calculate_average_wait_bottom(ADD, time(NULL) - cars[i].start);
-                    break;
-                case DIRECTION_LEFT:
-                    calculate_average_wait_left(ADD, time(NULL) - cars[i].start);
-                    break;
-                case DIRECTION_RIGHT:
-                    calculate_average_wait_right(ADD, time(NULL) - cars[i].start);
-                    break;
-                default:
-                    break;
-            }
 
 
-            } else {
-                cars[newCount++] = cars[i];
-            }
-    }
-
-    free(deleted);
-
-    return newCount;
-}
-
-
-static int calculate_how_many_actual_cars_are_there(const struct CAR cars[], int carsCount) {
-    int total = 0;
-    for (int i = 0; i < carsCount; i++) {
-        cars[i].start > time(NULL) ? total++ : total;
-    }
-    return total;
-}
-
-
-static int update_main_array(struct CAR cars[], int oldCount, int up, int down, int left, int right, struct CAR carsUp[], struct CAR carsDown[], struct CAR carsLeft[], struct CAR carsRight[]) {
-    int total = 0;
-
-    for (int i = 0; i < up; i++)
-        cars[total++] = carsUp[i];
-
-    for (int i = 0; i < down; i++)
-        cars[total++] = carsDown[i];
-
-    for (int i = 0; i < left; i++)
-        cars[total++] = carsLeft[i];
-
-    for (int i = 0; i < right; i++)
-        cars[total++] = carsRight[i];
-
-    for (int i = total; i < oldCount; i++) {
-        cars[i] = (struct CAR){0};
-    }
-
-    return total;
-}
-
-
+/**
+ * This function prints the intersection mid-phase, that is it deletes
+ * the cars and shows them moving through the intersection
+ * @param cars - array of cars at the intersection
+ * @param carsCount - pointer to amount of cars in the array/intersection
+ * @param lanes - how many lanes to draw
+ * @param command - which directions are currently going through the intersection
+ * TODO: display the cars going through the intersection
+ */
 static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int lanes, int command) {
     int up = 0, down = 0, left = 0, right = 0;
 
@@ -618,12 +534,4 @@ static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int 
     print_intersection_vertical(carsDown, indexDOWN, FALSE,lanes);
 }
 
-void print_small_statistics(int carsCount, int interval, int cars_per_interval) {
-    print_spacing();
-    printf("Amount of cars in the intersection: %d\n", carsCount);
-    print_spacing();
-    printf("Current interval: %ds\n", interval);
-    print_spacing();
-    printf("Amount of cars that are coming through the intersection per interval: %d\n", cars_per_interval);
-}
 

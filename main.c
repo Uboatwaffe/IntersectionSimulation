@@ -12,13 +12,26 @@
 #define MAX_CARS_ON_START 25
 #define MAX_CARS 1000
 
-
+/**
+ * This field tells the while-loop whether to continue or not
+ * volatile - tells the compiler to always check the value in here and not optimise access
+ * sig_atomic_t - an integer type that is safe to access even if asynchrous signals occur
+ */
 volatile sig_atomic_t stop = FALSE;
 
+
+/**
+ * This function stops the simulation
+ */
 void stop_simulation() {
     stop = TRUE;
 }
 
+
+/**
+ * This function is the main function
+ * @return 0 if everything went correct, 1 if malloc hadn't given the necessary memory, 2 if there is user error
+ */
 int main(void) {
     signal(SIGINT, stop_simulation);
 
@@ -26,6 +39,7 @@ int main(void) {
     int stop_every_iteration = FALSE;
     char response;
     int carsCount = 0;
+    int manual = FALSE;
 
 
     system("clear");
@@ -134,10 +148,12 @@ int main(void) {
             if (response == 's' || response == 'S') {
                 // saving logic
             } else if (response == 'e' || response == 'E') {
+                manual = TRUE;
                 break;
             } else if (response == 'r' || response == 'R') {
                 stop_every_iteration = FALSE;
                 stop = FALSE;
+                manual = FALSE;
             } else if (response == 'm' || response == 'M') {
                 stop_every_iteration = TRUE;
                 stop = FALSE;
@@ -198,7 +214,7 @@ int main(void) {
     system("clear");
 
 
-    print_statistics(FALSE, top, down, left, right);
+    print_statistics(manual, top, down, left, right);
 
     return 0;
 }

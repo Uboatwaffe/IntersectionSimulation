@@ -1,5 +1,7 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <time.h>
+#include "statistics.c"
 
 #define TRUE 1
 #define FALSE 0
@@ -20,28 +22,60 @@
 
 #define INTERSECTION_SIZE ((CARS_STRING_SIZE * 2) + 3)
 
+/**
+ * Struct that has the data of specific car
+ */
 struct CAR {
+    /**
+     * This field represents the direction this car is going
+     */
     int direction;
+
+    /**
+     * This field represents the lane this car is in
+     */
     int lane;
+
+    /**
+     * This field stores the time when this car was created
+     * It is used to calculate how long each car waited
+     */
     time_t start;
+
+    /**
+     * This field stores the ASCII drawing of this car:
+     * [o1o] - id from range 0-9
+     * [1-1] - id from range 10-99
+     * [111] - id from range 100-999
+     */
     char car[6];
 };
 
+
+/**
+ * This function prints an empty space that is as long as ASCII representation of the car
+ */
 static void print_empty_car(void) {
     for (int i = 0; i < CARS_STRING_SIZE; i++) {
         printf("%c", ' ');
     }
 }
 
-
+/**
+ * This function prints the spacing from the left side of the screen
+ * Its length is equal to length of left/right direction
+ */
 static void print_spacing(void) {
-    // prints the spacing from the left side of the screen
     for (int j = 0; j < CARS_SHOWN; j++) {
         print_empty_car();
     }
 }
 
 
+/**
+ * This function prints the horizontal curb, its used to distinguish where each direction starts/ends
+ * Its length is equal to length of left/right direction
+ */
 static void print_horizontal_curb(void) {
     for (int i = 0; i < CARS_SHOWN * CARS_STRING_SIZE; i++) {
         printf("%c", HORIZONTAL_CURB);
@@ -49,6 +83,10 @@ static void print_horizontal_curb(void) {
 }
 
 
+/**
+ * This function prints the horizontal separator, its used to separate the lanes of direction
+ * Its length is equal to length of left/right direction
+ */
 static void print_horizontal_separator(void) {
     for (int i = 0; i < CARS_SHOWN * CARS_STRING_SIZE; i++) {
         printf("%c", HORIZONTAL_SEPARATOR);
@@ -56,6 +94,10 @@ static void print_horizontal_separator(void) {
 }
 
 
+/**
+ * This function prints empty space long as (cars width + 2 spaces) times amount of lanes
+ * @param lanes amount of lanes in the current simulation
+ */
 static void print_intersection_empty(int lanes) {
     for (int i = 0; i < INTERSECTION_SIZE * lanes; i++) {
         printf("%c", ' ');
@@ -63,6 +105,10 @@ static void print_intersection_empty(int lanes) {
 }
 
 
+/**
+ * This function prints wraps few function, it prints a whole line of curbs interrupted by empty space
+ * @param lanes amount of lanes in the current simulation
+ */
 static void print_horizontal_line_curb(int lanes) {
     print_horizontal_curb();
     print_intersection_empty(lanes);
@@ -70,6 +116,11 @@ static void print_horizontal_line_curb(int lanes) {
     printf("%c", '\n');
 }
 
+
+/**
+ * This function prints wraps few function, it prints a whole line of separators interrupted by empty space
+ * @param lanes amount of lanes in the current simulation
+ */
 static void print_horizontal_line_separator(int lanes) {
     print_horizontal_separator();
     print_intersection_empty(lanes);
@@ -77,3 +128,131 @@ static void print_horizontal_line_separator(int lanes) {
     printf("%c", '\n');
 }
 
+/**
+ * This function prints out which direction are now permitted to cross the intersection
+ * @param signal represents the direction from which the traffic will flow
+ */
+static void display_signal(int signal) {
+    char *direction;
+    switch (signal) {
+        case DIRECTION_UP:
+        case DIRECTION_DOWN:
+            direction = "UP and DOWN";
+            break;
+        case DIRECTION_LEFT:
+        case DIRECTION_RIGHT:
+            direction = "LEFT and RIGHT";
+            break;
+        default:
+            direction = "NONE";
+    }
+
+    print_spacing();
+    printf("Currently going: %s", direction);
+}
+
+
+/**
+ * This function removes every first car in each lane
+ * Its used to delete cars that have left the queue
+ * @param cars array of every car travelling in one direction
+ * @param carsCount amount of cars in this queue
+ * @param direction (redundant) direction which will be modified
+ * @param lanes amount of lanes in the simulation
+ * @return new size of cars array
+ */
+int remove_first_cars(struct CAR cars[], int carsCount, int direction, int lanes) {
+    int *deleted = calloc(lanes, sizeof(int));
+
+    if (deleted == NULL && lanes > 0) {
+        printf("Memory allocation error\n");
+        exit(1);
+    }
+
+    int newCount = 0;
+
+    for (int i = 0; i < carsCount; i++) {
+        int lane = cars[i].lane;
+
+        if (cars[i].direction == direction && lane >= 0 && lane < lanes && !deleted[lane]) {
+            deleted[lane] = 1;
+
+            switch (direction) {
+                case DIRECTION_UP:
+                    calculate_average_wait_top(ADD, time(NULL) - cars[i].start);
+                    break;
+                case DIRECTION_DOWN:
+                    calculate_average_wait_bottom(ADD, time(NULL) - cars[i].start);
+                    break;
+                case DIRECTION_LEFT:
+                    calculate_average_wait_left(ADD, time(NULL) - cars[i].start);
+                    break;
+                case DIRECTION_RIGHT:
+                    calculate_average_wait_right(ADD, time(NULL) - cars[i].start);
+                    break;
+                default:
+                    break;
+            }
+
+
+        } else {
+            cars[newCount++] = cars[i];
+        }
+    }
+
+
+    return newCount;
+}
+
+
+/**
+ * This function updates the main array
+ * @param cars main array of every car
+ * @param oldCount original size of main array
+ * @param up size of array of cars that are on the top
+ * @param down size of array of cars that are on the bottom
+ * @param left size of array of cars thet are on the left
+ * @param right size of array of cars that are on the right
+ * @param carsUp array of cars that are on the top
+ * @param carsDown array of cars that are on the bottom
+ * @param carsLeft array of cars that are on the left
+ * @param carsRight array of cars that are on the right
+ * @return new size of the main array
+ */
+static int update_main_array(struct CAR cars[], int oldCount, int up, int down, int left, int right, struct CAR carsUp[], struct CAR carsDown[], struct CAR carsLeft[], struct CAR carsRight[]) {
+    int total = 0;
+
+    for (int i = 0; i < up; i++)
+        cars[total++] = carsUp[i];
+
+    for (int i = 0; i < down; i++)
+        cars[total++] = carsDown[i];
+
+    for (int i = 0; i < left; i++)
+        cars[total++] = carsLeft[i];
+
+    for (int i = 0; i < right; i++)
+        cars[total++] = carsRight[i];
+
+    for (int i = total; i < oldCount; i++) {
+        cars[i] = (struct CAR){0};
+    }
+
+    return total;
+}
+
+
+/**
+ * This function prints small info during the simulation
+ * @param carsCount amount of the cars in the simulation
+ * @param interval current delay between showing new drawing
+ * @param cars_per_interval amount of cars that are permitted to cross the intersection during each direction change
+ */
+void print_small_statistics(int carsCount, int interval, int cars_per_interval) {
+    print_spacing();
+    printf("Amount of cars in the intersection: %d\n", carsCount);
+    print_spacing();
+    printf("Current interval: %ds\n", interval);
+    print_spacing();
+    printf("Amount of cars that are coming through the intersection per interval: %d\n", cars_per_interval);
+}
