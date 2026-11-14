@@ -1,10 +1,22 @@
 #include <stdio.h>
 #include <time.h>
 
-
+/**
+ * Code for ADD action
+ */
 #define ADD 0
+
+/**
+ * Code for RESET action
+ */
 #define RESET 1
+
+/**
+ * Code for GET action
+ */
 #define GET 2
+
+
 
 /**
  * This function keeps track of average wait time for the cars that are on the top

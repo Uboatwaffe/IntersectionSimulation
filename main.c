@@ -6,11 +6,32 @@
 #include <time.h>
 #include "print.c"
 
+/**
+ * Amount of lanes that the program shall paint
+ */
 #define LANES 2
+
+/**
+ * The amount of delay in s between every new paint
+ */
 #define INTERVAL 2
-#define CARS_PER_INTERVAL 6
+
+/**
+ * Amount of cars that are permitted to cross the intersection during a direction change
+ */
+#define CARS_PER_INTERVAL 2
+
+/**
+ * Amount of cars that are generated on the beginning of the simulation
+ */
 #define MAX_CARS_ON_START 25
+
+/**
+ * Maximal amount of cars that are permitted to exist in the simulation at a single time
+ */
 #define MAX_CARS 1000
+
+
 
 /**
  * This field tells the while-loop whether to continue or not
