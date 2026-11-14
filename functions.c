@@ -145,10 +145,17 @@ static void print_horizontal_separator(void) {
  * This function prints empty space long as (cars width + 2 spaces) times amount of lanes
  * @param lanes amount of lanes in the current simulation
  */
-static void print_intersection_empty(int lanes, int line) {
-    for (int i = 0; i < INTERSECTION_SIZE * lanes; i++) {
-        if (line) printf("%c", VERTICAL_LINE);
-        else printf("%c", ' ');
+static void print_intersection_empty(int lanes, int line, int command) {
+    if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
+        for (int i = 0; i < INTERSECTION_SIZE * lanes; i++) {
+            if (line) printf("%c", VERTICAL_LINE);
+            else printf("%c", ' ');
+        }
+    } else {
+        for (int i = 0; i < INTERSECTION_SIZE * lanes; i++) {
+            if (i % 8 == 3 || i % 8 == 5) printf("%c", VERTICAL_LINE);
+            else printf("%c", ' ');
+        }
     }
 }
 
@@ -157,9 +164,9 @@ static void print_intersection_empty(int lanes, int line) {
  * This function prints wraps few function, it prints a whole line of curbs interrupted by empty space
  * @param lanes amount of lanes in the current simulation
  */
-static void print_horizontal_line_curb(int lanes) {
+static void print_horizontal_line_curb(int lanes, int command) {
     print_horizontal_curb();
-    print_intersection_empty(lanes);
+    print_intersection_empty(lanes, FALSE, command);
     print_horizontal_curb();
     printf("%c", '\n');
 }
@@ -169,9 +176,9 @@ static void print_horizontal_line_curb(int lanes) {
  * This function prints wraps few function, it prints a whole line of separators interrupted by empty space
  * @param lanes amount of lanes in the current simulation
  */
-static void print_horizontal_line_separator(int lanes) {
+static void print_horizontal_line_separator(int lanes, int command) {
     print_horizontal_separator();
-    print_intersection_empty(lanes, FALSE);
+    print_intersection_empty(lanes, FALSE, command);
     print_horizontal_separator();
     printf("%c", '\n');
 }
