@@ -536,6 +536,17 @@ static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int 
     print_intersection_vertical(carsDown, indexDOWN, FALSE,lanes);
 }
 
+
+/**
+ * This function generates a car inside specified bounds
+ * @param cars an array to which the car will be added
+ * @param carsCount amount of cars in the array
+ * @param top probability of the car spawning on the top
+ * @param down probability of the car spawning on the bottom
+ * @param left probability of the car spawning on the left
+ * @param right probability of the car spawning on the right
+ * @param LANES amount of lanes that this simulation has (car can have a lane [0,LANES-1])
+ */
 void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left, int right, int LANES) {
     struct CAR demo_car;
     char demo_car_graphic[6];
@@ -581,6 +592,15 @@ void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left
 }
 
 
+/**
+ * This function sets the game parameters based on the user inputs
+ * @param stop_every_iteration flag that stops the simulation every change of signal
+ * @param seed seed for the random number generator
+ * @param top probability of a car spawning on the top
+ * @param down probability of the car spawning on the bottom
+ * @param left probability of the car spawning on the left
+ * @param right probability of the car spawning on the right
+ */
 void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *down, int *left, int *right) {
     char response;
 
@@ -631,7 +651,13 @@ void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *dow
     }
 }
 
-
+/**
+ * This function lets the user decide what to do (its called when he stops the simulation)
+ * @param manual flag that indicates whether the program was exited by a human or not
+ * @param stop_every_iteration flag that stops the simulation every change of signal
+ * @param stop flag that stops the program momentarily
+ * @return FALSE if the user decides to exit the program, if not then TRUE
+ */
 int stop_options(int *manual, int *stop_every_iteration, int *stop) {
     char response;
 
@@ -657,6 +683,13 @@ int stop_options(int *manual, int *stop_every_iteration, int *stop) {
     return TRUE;
 }
 
+
+/**
+ * This function lets the user decide what to do when the requested stop happens
+ * @param stop_every_iteration flag that stops the simulation every change of signal
+ * @param manual flag that indicates whether the program was exited by a human or not
+ * @return FALSE if the user decides to exit the simulation, if not then TRUE
+ */
 int short_stop_options(int *stop_every_iteration, int *manual) {
     char response;
 
@@ -680,6 +713,16 @@ int short_stop_options(int *stop_every_iteration, int *manual) {
 }
 
 
+/**
+ * This function prints the whole screen, its a wrapper of a few functions
+ * @param cars an array of every car
+ * @param carsCount pointer to amount of cars in this simulation
+ * @param LANES amount of lanes in this simulation
+ * @param INTERVAL delay in seconds between new paining
+ * @param CARS_PER_INTERVAL amount of cars that go through the intersection per every signal
+ * @param command UP & DOWN or LEFT & RIGHT (which directions are permitted to go)
+ * @param mid_phase flag that tells the program whether to paint everything as it is or do the animation
+ */
 void print_whole_screen(struct CAR cars[], int *carsCount, int LANES, int INTERVAL, int CARS_PER_INTERVAL, int command, int mid_phase) {
     system("clear");
 

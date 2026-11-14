@@ -100,15 +100,10 @@ int main(void) {
             };
         }
 
-
         if (i == 0) command = DIRECTION_UP;
         else command = DIRECTION_LEFT;
 
-
-
         print_whole_screen(cars, &carsCount, LANES, INTERVAL, CARS_PER_INTERVAL, command, FALSE);
-
-
         sleep(INTERVAL);
 
         for (int j = 0; j < CARS_PER_INTERVAL && !stop; j++) {
@@ -122,8 +117,6 @@ int main(void) {
     }
 
     system("clear");
-
-
     print_statistics(manual, top, down, left, right);
 
     return 0;
