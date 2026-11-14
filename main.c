@@ -41,7 +41,7 @@
 /**
  * This field tells the while-loop whether to continue or not
  * volatile - tells the compiler to always check the value in here and not optimise access
- * sig_atomic_t - an integer type that is safe to access even if asynchrous signals occur
+ * sig_atomic_t - an integer type that is safe to access even if asynchronous signals occur
  */
 volatile sig_atomic_t stop = FALSE;
 
@@ -49,7 +49,7 @@ volatile sig_atomic_t stop = FALSE;
 /**
  * This function stops the simulation
  */
-void stop_simulation() {
+static void stop_simulation() {
     stop = TRUE;
 }
 
@@ -59,74 +59,26 @@ void stop_simulation() {
  * @return 0 if everything went correct, 1 if malloc hadn't given the necessary memory, 2 if there is user error
  */
 int main(void) {
-    signal(SIGINT, stop_simulation);
-
     int command = DIRECTION_UP;
     int stop_every_iteration = FALSE;
     char response;
     int carsCount = 0;
     int manual = FALSE;
-
-
-    system("clear");
-    printf("Do you want to run the program manually? [y/n] ");
-    scanf(" %c", &response);
-
-    if (response == 'y' || response == 'Y') {
-        stop_every_iteration = TRUE;
-    }
-
-    printf("Do you want to input your own random seed? [y/n] ");
-    scanf(" %c", &response);
-
-    if (response == 'y' || response == 'Y') {
-        int seed;
-        printf("Input your seed number: ");
-        scanf(" %d", &seed);
-        srand(seed);
-    } else {
-        srand(time(NULL));
-    }
-
-    printf("Do you want to input your own direction probability? [y/n] ");
-    scanf(" %c", &response);
-
+    int seed;
     int top = 25, down = 25, left = 25, right = 25;
-    int correct = FALSE;
-
-    if (response == 'y' || response == 'Y') {
-
-        while (!correct) {
-            printf("Top: ");
-            scanf(" %d", &top);
-            printf("Down: ");
-            scanf(" %d", &down);
-            printf("Left: ");
-            scanf(" %d", &left);
-            printf("Right: ");
-            scanf(" %d", &right);
-
-            if (top + down + left + right > 100 ) {
-                system("clear");
-                correct = FALSE;
-                printf("The probabilities you have entered exceed 100%%!\nPlease try again\n");
-            } else {
-                correct = TRUE;
-            }
-        }
-    }
-
+    int i = 0;
     struct CAR cars[MAX_CARS];
 
 
+    signal(SIGINT, stop_simulation);
 
+    get_user_decisions(&stop_every_iteration, &seed, &top, &down, &left, &right);
 
 
     for (int i = 0; i < MAX_CARS_ON_START; i++) {
         generate_car(cars, &carsCount, top, down, left, right, LANES);
     }
 
-    int i = 0;
 
     while (carsCount > 0) {
 
@@ -137,68 +89,30 @@ int main(void) {
         }
 
         if (stop == TRUE) {
-            printf("\n\nYou have stopped the program, what do you want to do?\n");
-            printf("\ts - save the simulation\n\te - exit the program\n\tr - resume\n\tm - control the program manually\n");
-
-            scanf(" %c", &response);
-            if (response == 's' || response == 'S') {
-                // saving logic
-            } else if (response == 'e' || response == 'E') {
-                manual = TRUE;
+            if (stop_options(&manual, &stop_every_iteration, &stop) == FALSE) {
                 break;
-            } else if (response == 'r' || response == 'R') {
-                stop_every_iteration = FALSE;
-                stop = FALSE;
-                manual = FALSE;
-            } else if (response == 'm' || response == 'M') {
-                stop_every_iteration = TRUE;
-                stop = FALSE;
-            } else {
-                exit(2);
-            }
-
+            };
         }
 
         if (stop_every_iteration == TRUE) {
-            printf("\n");
-            printf("Do you want to continue? [y/n] ");
-            scanf(" %c", &response);
-            printf("\n");
-
-            if (response == 'n' || response == 'N') {
+            if (short_stop_options(&stop_every_iteration, &manual) == FALSE) {
                 break;
-            }
+            };
         }
 
-        switch (i) {
-            case 0:
-                command = DIRECTION_UP;
-                break;
-            case 1:
-                command = DIRECTION_LEFT;
-                break;
-        }
 
-        system("clear");
+        if (i == 0) command = DIRECTION_UP;
+        else command = DIRECTION_LEFT;
 
-        print_intersection(cars, &carsCount, LANES);
-        printf("\n");
-        display_signal(command);
-        printf("\n");
-        print_small_statistics(carsCount, INTERVAL, CARS_PER_INTERVAL);
+
+
+        print_whole_screen(cars, &carsCount, LANES, INTERVAL, CARS_PER_INTERVAL, command, FALSE);
 
 
         sleep(INTERVAL);
 
         for (int j = 0; j < CARS_PER_INTERVAL && !stop; j++) {
-            system("clear");
-
-            print_intersection_mid_phase(cars, &carsCount, LANES, command);
-            printf("\n");
-            display_signal(command);
-            printf("\n");
-            print_small_statistics(carsCount, INTERVAL, CARS_PER_INTERVAL);
-
+            print_whole_screen(cars, &carsCount, LANES, INTERVAL, CARS_PER_INTERVAL, command, TRUE);
 
             sleep(INTERVAL);
         }

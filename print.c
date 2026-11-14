@@ -579,3 +579,117 @@ void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left
     cars[i] = demo_car;
     (*carsCount)++;
 }
+
+
+void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *down, int *left, int *right) {
+    char response;
+
+    system("clear");
+    printf("Do you want to run the program manually? [y/n] ");
+    scanf(" %c", &response);
+
+    if (response == 'y' || response == 'Y') {
+        *stop_every_iteration = TRUE;
+    }
+
+    printf("Do you want to input your own random seed? [y/n] ");
+    scanf(" %c", &response);
+
+    if (response == 'y' || response == 'Y') {
+        printf("Input your seed number: ");
+        scanf(" %d", seed);
+        srand(*seed);
+    } else {
+        srand(time(NULL));
+    }
+
+    printf("Do you want to input your own direction probability? [y/n] ");
+    scanf(" %c", &response);
+
+    int correct = FALSE;
+
+    if (response == 'y' || response == 'Y') {
+
+        while (!correct) {
+            printf("Top: ");
+            scanf(" %d", top);
+            printf("Down: ");
+            scanf(" %d", down);
+            printf("Left: ");
+            scanf(" %d", left);
+            printf("Right: ");
+            scanf(" %d", right);
+
+            if (*top + *down + *left + *right > 100 ) {
+                system("clear");
+                correct = FALSE;
+                printf("The probabilities you have entered exceed 100%%!\nPlease try again\n");
+            } else {
+                correct = TRUE;
+            }
+        }
+    }
+}
+
+
+int stop_options(int *manual, int *stop_every_iteration, int *stop) {
+    char response;
+
+    printf("\n\nYou have stopped the program, what do you want to do?\n");
+    printf("\ts - save the simulation\n\te - exit the program\n\tr - resume\n\tm - control the program manually\n");
+
+    scanf(" %c", &response);
+    if (response == 's' || response == 'S') {
+        // saving logic
+    } else if (response == 'e' || response == 'E') {
+        *manual = TRUE;
+        return FALSE;
+    } else if (response == 'r' || response == 'R') {
+        *stop_every_iteration = FALSE;
+        *stop = FALSE;
+        *manual = FALSE;
+    } else if (response == 'm' || response == 'M') {
+        *stop_every_iteration = TRUE;
+        *stop = FALSE;
+    } else {
+        exit(2);
+    }
+    return TRUE;
+}
+
+int short_stop_options(int *stop_every_iteration, int *manual) {
+    char response;
+
+    printf("\n");
+    printf("Do you want to continue manually? [y/n] ");
+    scanf(" %c", &response);
+    printf("\n");
+
+    if (response == 'n' || response == 'N') {
+        printf("\nDo you want to switch to automatic simulation? [y/n] ");
+        scanf(" %c", &response);
+
+        if (response == 'n' || response == 'N') {
+            return FALSE;
+        } else {
+            *stop_every_iteration = FALSE;
+            *manual = FALSE;
+        }
+    }
+    return TRUE;
+}
+
+
+void print_whole_screen(struct CAR cars[], int *carsCount, int LANES, int INTERVAL, int CARS_PER_INTERVAL, int command, int mid_phase) {
+    system("clear");
+
+    if (mid_phase == TRUE) {
+        print_intersection_mid_phase(cars, carsCount, LANES, command);
+    } else {
+        print_intersection(cars, carsCount, LANES);
+    }
+    printf("\n");
+    display_signal(command);
+    printf("\n");
+    print_small_statistics(*carsCount, INTERVAL, CARS_PER_INTERVAL);
+}
