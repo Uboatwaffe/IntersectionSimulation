@@ -302,3 +302,149 @@ void print_small_statistics(int carsCount, int interval, int cars_per_interval) 
     print_spacing();
     printf("Amount of cars that are coming through the intersection per interval: %d\n", cars_per_interval);
 }
+
+/**
+ * This function generates a car inside specified bounds
+ * @param cars an array to which the car will be added
+ * @param carsCount amount of cars in the array
+ * @param top probability of the car spawning on the top
+ * @param down probability of the car spawning on the bottom
+ * @param left probability of the car spawning on the left
+ * @param right probability of the car spawning on the right
+ * @param LANES amount of lanes that this simulation has (car can have a lane [0,LANES-1])
+ */
+void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left, int right, int LANES) {
+    struct CAR demo_car;
+    char demo_car_graphic[6];
+
+    int i = *carsCount;
+
+    int direction_random = rand() % 100;
+
+    if (direction_random < top) {
+        demo_car.direction = DIRECTION_UP;
+    } else if (direction_random < top + down) {
+        demo_car.direction = DIRECTION_DOWN;
+    } else if (direction_random < top + down + left) {
+        demo_car.direction = DIRECTION_LEFT;
+    } else if (direction_random < top + down + left + right) {
+        demo_car.direction = DIRECTION_RIGHT;
+    } else {
+        demo_car.direction = 0;
+    }
+
+    demo_car.lane = rand() % LANES;
+    demo_car.start = time(NULL);
+
+    if ( i < 10) {
+        demo_car_graphic[1] = 'o';
+        demo_car_graphic[2] = (char) ((int) '0' + i);
+        demo_car_graphic[3] = 'o';
+    } else if ( i < 100) {
+        demo_car_graphic[1] = (char) ((int) '0' + (i / 10));
+        demo_car_graphic[2] = '-';
+        demo_car_graphic[3] = (char) ((int) '0' + (i % 10));
+    } else if ( i < 1000) {
+        demo_car_graphic[1] = (char) ((int) '0' + (i / 100));
+        demo_car_graphic[2] = (char) ((int) '0' + ((i / 10)) % 10);
+        demo_car_graphic[3] = (char) ((int) '0' + (i % 10));
+    }
+    demo_car_graphic[0] = '[';
+    demo_car_graphic[4] = ']';
+    strcpy(demo_car.car, demo_car_graphic);
+
+    cars[i] = demo_car;
+    (*carsCount)++;
+}
+
+
+/**
+ * This function sets the game parameters based on the user inputs
+ * @param stop_every_iteration flag that stops the simulation every change of signal
+ * @param seed seed for the random number generator
+ * @param top probability of a car spawning on the top
+ * @param down probability of the car spawning on the bottom
+ * @param left probability of the car spawning on the left
+ * @param right probability of the car spawning on the right
+ */
+void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *down, int *left, int *right) {
+    char response;
+
+    system("clear");
+    printf("Do you want to run the program manually? [y/n] ");
+    scanf(" %c", &response);
+
+    if (response == 'y' || response == 'Y') {
+        *stop_every_iteration = TRUE;
+    }
+
+    printf("Do you want to input your own random seed? [y/n] ");
+    scanf(" %c", &response);
+
+    if (response == 'y' || response == 'Y') {
+        printf("Input your seed number: ");
+        scanf(" %d", seed);
+        srand(*seed);
+    } else {
+        srand(time(NULL));
+    }
+
+    printf("Do you want to input your own direction probability? [y/n] ");
+    scanf(" %c", &response);
+
+    int correct = FALSE;
+
+    if (response == 'y' || response == 'Y') {
+
+        while (!correct) {
+            printf("Top: ");
+            scanf(" %d", top);
+            printf("Down: ");
+            scanf(" %d", down);
+            printf("Left: ");
+            scanf(" %d", left);
+            printf("Right: ");
+            scanf(" %d", right);
+
+            if (*top + *down + *left + *right > 100 ) {
+                system("clear");
+                correct = FALSE;
+                printf("The probabilities you have entered exceed 100%%!\nPlease try again\n");
+            } else {
+                correct = TRUE;
+            }
+        }
+    }
+}
+
+/**
+ * This function lets the user decide what to do (its called when he stops the simulation)
+ * @param manual flag that indicates whether the program was exited by a human or not
+ * @param stop_every_iteration flag that stops the simulation every change of signal
+ * @param stop flag that stops the program momentarily
+ * @return FALSE if the user decides to exit the program, if not then TRUE
+ */
+int stop_options(int *manual, int *stop_every_iteration, int *stop) {
+    char response;
+
+    printf("\n\nYou have stopped the program, what do you want to do?\n");
+    printf("\ts - save the simulation\n\te - exit the program\n\tr - resume\n\tm - control the program manually\n");
+
+    scanf(" %c", &response);
+    if (response == 's' || response == 'S') {
+        // saving logic
+    } else if (response == 'e' || response == 'E') {
+        *manual = TRUE;
+        return FALSE;
+    } else if (response == 'r' || response == 'R') {
+        *stop_every_iteration = FALSE;
+        *stop = FALSE;
+        *manual = FALSE;
+    } else if (response == 'm' || response == 'M') {
+        *stop_every_iteration = TRUE;
+        *stop = FALSE;
+    } else {
+        exit(2);
+    }
+    return TRUE;
+}

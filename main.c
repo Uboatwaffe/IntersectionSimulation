@@ -4,12 +4,12 @@
 #include <string.h>
 #include <unistd.h>
 #include <time.h>
-#include "print.c"
+#include "wrappers.c"
 
 /**
  * Amount of lanes that the program shall paint
  */
-#define LANES 2
+#define LANES 4
 
 /**
  * The amount of delay in s between every new paint
@@ -24,7 +24,7 @@
 /**
  * Amount of cars that are generated on the beginning of the simulation
  */
-#define MAX_CARS_ON_START 25
+#define MAX_CARS_ON_START 50
 
 /**
  * Maximal amount of cars that are permitted to exist in the simulation at a single time
