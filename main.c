@@ -9,7 +9,7 @@
 /**
  * Amount of lanes that the program shall paint
  */
-#define LANES 4
+#define LANES 2
 
 /**
  * The amount of delay in s between every new paint
@@ -19,7 +19,7 @@
 /**
  * Amount of cars that are permitted to cross the intersection during a direction change
  */
-#define CARS_PER_INTERVAL 2
+#define CARS_PER_INTERVAL 1
 
 /**
  * Amount of cars that are generated on the beginning of the simulation

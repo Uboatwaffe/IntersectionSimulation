@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <string.h>
 #include "statistics.c"
 
 // BOOLEAN VARIABLES
@@ -250,6 +251,41 @@ int remove_first_cars(struct CAR cars[], int carsCount, int direction, int lanes
     return newCount;
 }
 
+int get_first_cars(const struct CAR cars[], struct CAR first_cars[], int carsCount, int direction, int lanes) {
+    struct CAR* taken_lanes = calloc(lanes, sizeof(struct CAR));
+
+    if (taken_lanes == NULL && lanes > 0) {
+        printf("Memory allocation error\n");
+        exit(1);
+    }
+
+    int newCount = 0;
+    int found = FALSE;
+    time_t youngest = time(NULL);
+
+    for (int lane = 0; lane < lanes; lane++) {
+        youngest = time(NULL);
+
+        for (int i = 0; i < carsCount; i++) {
+            if (cars[i].lane == lane && cars[i].start < youngest) {
+                found = TRUE;
+                youngest = cars[i].start;
+                first_cars[lane] = cars[i];
+            }
+        }
+
+        if (found == TRUE) {
+            newCount++;
+            found = FALSE;
+        }else {
+            print_empty_car();
+        }
+    }
+
+
+    return lanes;
+}
+
 
 /**
  * This function updates the main array
@@ -351,6 +387,7 @@ void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left
     }
     demo_car_graphic[0] = '[';
     demo_car_graphic[4] = ']';
+    demo_car_graphic[5] = '\0';
     strcpy(demo_car.car, demo_car_graphic);
 
     cars[i] = demo_car;
