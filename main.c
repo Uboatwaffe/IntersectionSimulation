@@ -8,30 +8,11 @@
 
 #define LANES 2
 #define INTERVAL 2
-#define CARS_PER_INTERVAL 1
+#define CARS_PER_INTERVAL 6
+#define MAX_CARS_ON_START 25
+#define MAX_CARS 1000
 
 
-
-
-/*
- * IDEA:
- * 1a pokazuje skrzyżowanie
- *
- * pętla {
- *      2a zmiana syganłu
- *
- *      pętla {
- *          3a pokazuje środek skrzyżowania dla jednej lini samochodów
- *             boki skrzyżownia zaktualizowane bo bez pierwszych samochodów
- *          3b powtarzam tak długo jak w ustawieniach
- *      }
- *
- *      2b powtarzam aż do przerwania
- * }
- *
- * 1b wyświetlam statystyki
- *  KONIEC
- */
 volatile sig_atomic_t stop = FALSE;
 
 void stop_simulation() {
@@ -41,74 +22,11 @@ void stop_simulation() {
 int main(void) {
     signal(SIGINT, stop_simulation);
 
-
-    // TODO: generate the cars position randomly
-    struct CAR car1;
-    struct CAR car2;
-    struct CAR car3;
-    struct CAR car4;
-    struct CAR car5;
-    struct CAR car6;
-    struct CAR car7;
-    struct CAR car8;
-    struct CAR car9;
-
-    car1.direction = DIRECTION_DOWN;
-    car1.lane = 0;
-    car1.start = time(NULL);
-    strcpy(car1.car, "[o1o]");
-
-    car2.direction = DIRECTION_DOWN;
-    car2.lane = 0;
-    car2.start = time(NULL);
-    strcpy(car2.car, "[o2o]");
-
-    car3.direction = DIRECTION_UP;
-    car3.lane = 1;
-    car3.start = time(NULL);
-    strcpy(car3.car, "[o3o]");
-
-    car4.direction = DIRECTION_UP;
-    car4.lane = 0;
-    car4.start = time(NULL);
-    strcpy(car4.car, "[o4o]");
-
-    car5.direction = DIRECTION_UP;
-    car5.lane = 1;
-    car5.start = time(NULL);
-    strcpy(car5.car, "[o5o]");
-
-    car6.direction = DIRECTION_RIGHT;
-    car6.lane = 0;
-    car6.start = time(NULL);
-    strcpy(car6.car, "[o6o]");
-
-    car7.direction = DIRECTION_RIGHT;
-    car7.lane = 0;
-    car7.start = time(NULL);
-    strcpy(car7.car, "[o7o]");
-
-    car8.direction = DIRECTION_LEFT;
-    car8.lane = 0;
-    car8.start = time(NULL);
-    strcpy(car8.car, "[o8o]");
-
-    car9.direction = DIRECTION_DOWN;
-    car9.lane = 0;
-    car9.start = time(NULL);
-    strcpy(car9.car, "[o9o]");
-
-
-    struct CAR cars[9] = {car1, car2, car3, car4, car5, car6, car7, car8, car9};
-
-    int carsCount = sizeof(cars) / sizeof(cars[0]);
-    int i = 0;
     int command = DIRECTION_UP;
     int stop_every_iteration = FALSE;
-
-
-
     char response;
+    int carsCount = 0;
+
 
     system("clear");
     printf("Do you want to run the program manually? [y/n] ");
@@ -118,6 +36,81 @@ int main(void) {
         stop_every_iteration = TRUE;
     }
 
+    printf("Do you want to input your own random seed? [y/n] ");
+    scanf(" %c", &response);
+
+    if (response == 'y' || response == 'Y') {
+        int seed;
+        printf("Input your seed number: ");
+        scanf(" %d", &seed);
+        srand(seed);
+    } else {
+        srand(time(NULL));
+    }
+
+    printf("Do you want to input your own direction probability? [y/n] ");
+    scanf(" %c", &response);
+
+    int top = 25, down = 25, left = 25, right = 25;
+
+    if (response == 'y' || response == 'Y') {
+        printf("Top: ");
+        scanf(" %d", &top);
+        printf("Down: ");
+        scanf(" %d", &down);
+        printf("Left: ");
+        scanf(" %d", &left);
+        printf("Right: ");
+        scanf(" %d", &right);
+    }
+
+    struct CAR cars[MAX_CARS];
+
+
+    struct CAR demo_car;
+    char demo_car_graphic[6];
+
+
+    for (int i = 0; i < MAX_CARS_ON_START; i++) {
+        int direction_random = rand() % 100;
+
+        if (direction_random < top) {
+            demo_car.direction = DIRECTION_UP;
+        } else if (direction_random < top + down) {
+            demo_car.direction = DIRECTION_DOWN;
+        } else if (direction_random < top + down + left) {
+            demo_car.direction = DIRECTION_LEFT;
+        } else if (direction_random < top + down + left + right) {
+            demo_car.direction = DIRECTION_RIGHT;
+        } else {
+            demo_car.direction = 0;
+        }
+
+        demo_car.lane = rand() % LANES;
+        demo_car.start = time(NULL);
+
+        if ( i < 10) {
+            demo_car_graphic[1] = 'o';
+            demo_car_graphic[2] = (char) ((int) '0' + i);
+            demo_car_graphic[3] = 'o';
+        } else if ( i < 100) {
+            demo_car_graphic[1] = (char) ((int) '0' + (i / 10));
+            demo_car_graphic[2] = '-';
+            demo_car_graphic[3] = (char) ((int) '0' + (i % 10));
+        } else if ( i < 1000) {
+            demo_car_graphic[1] = (char) ((int) '0' + (i / 100));
+            demo_car_graphic[2] = (char) ((int) '0' + ((i / 10)) % 10);
+            demo_car_graphic[3] = (char) ((int) '0' + (i % 10));
+        }
+        demo_car_graphic[0] = '[';
+        demo_car_graphic[4] = ']';
+        strcpy(demo_car.car, demo_car_graphic);
+
+        cars[i] = demo_car;
+        carsCount++;
+    }
+
+    int i = 0;
 
     while (carsCount > 0) {
 
@@ -173,7 +166,7 @@ int main(void) {
 
         sleep(INTERVAL);
 
-        for (int j = 0; j < CARS_PER_INTERVAL; j++) {
+        for (int j = 0; j < CARS_PER_INTERVAL && !stop; j++) {
             system("clear");
 
             print_intersection_mid_phase(cars, &carsCount, LANES, command);
@@ -193,7 +186,7 @@ int main(void) {
     system("clear");
 
 
-    print_statistics(FALSE);
+    print_statistics(FALSE, top, down, left, right);
 
     return 0;
 }

@@ -492,6 +492,15 @@ int remove_first_cars(struct CAR cars[], int carsCount, int direction, int lanes
 }
 
 
+static int calculate_how_many_actual_cars_are_there(const struct CAR cars[], int carsCount) {
+    int total = 0;
+    for (int i = 0; i < carsCount; i++) {
+        cars[i].start > time(NULL) ? total++ : total;
+    }
+    return total;
+}
+
+
 static int update_main_array(struct CAR cars[], int oldCount, int up, int down, int left, int right, struct CAR carsUp[], struct CAR carsDown[], struct CAR carsLeft[], struct CAR carsRight[]) {
     int total = 0;
 
