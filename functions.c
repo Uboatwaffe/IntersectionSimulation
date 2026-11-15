@@ -3,69 +3,7 @@
 #include <time.h>
 #include <string.h>
 #include "statistics.c"
-
-// BOOLEAN VARIABLES
-/**
- * Boolean true
- */
-#define TRUE 1
-
-/**
- * Boolean false
- */
-#define FALSE 0
-
-// DIRECTION DEFINITIONS
-/**
- * Code for signalling that the car is coming from the left
- */
-#define DIRECTION_LEFT (-1)
-/**
- * Code for signalling that the car is coming from the right
- */
-#define DIRECTION_RIGHT (-2)
-/**
- * Code for signalling that the car is coming from the top
- */
-#define DIRECTION_UP (-3)
-/**
- * Code for signalling that the car is coming from the bottom
- */
-#define DIRECTION_DOWN (-4)
-
-
-// SIZE DEFINITIONS
-/**
- * Amount of cars that will be shown in each lane in each direction at a single time
- */
-#define CARS_SHOWN 5
-/**
- * Amount of chars it takes to represent a car
- */
-#define CARS_STRING_SIZE 7
-/**
- * Amount of chars it takes to represent the whole intersection
- */
-#define INTERSECTION_SIZE ((CARS_STRING_SIZE * 2) + 2)
-
-
-// INTERSECTION ASCII ELEMENTS
-/**
- * Char that represents the begging and ending of a direction, it also separates the oncoming traffic
- */
-#define VERTICAL_CURB 'I'
-/**
- * Char that represents spacing between the vertical lanes
- */
-#define VERTICAL_LINE ':'
-/**
- * Char that represents the begging and ending of a direction, it also separates the oncoming traffic
- */
-#define HORIZONTAL_CURB '~'
-/**
- * Char that represents spacing between the horizontal lanes
- */
-#define HORIZONTAL_SEPARATOR '-'
+#include "defines.c"
 
 
 

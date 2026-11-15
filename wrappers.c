@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "functions.c"
+#include "functions.h"
+#include "statistics.h"
+#include "defines.c"
 
 
 /**
