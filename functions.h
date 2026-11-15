@@ -7,6 +7,7 @@
 
 
 #include <time.h>
+#include <signal.h>
 
 
 
@@ -43,54 +44,54 @@ struct CAR {
 /**
  * This function prints an empty space that is as long as ASCII representation of the car
  */
-static void print_empty_car(void);
+void print_empty_car(void);
 
 /**
  * This function prints the spacing from the left side of the screen
  * Its length is equal to length of left/right direction
  */
-static void print_spacing(void);
+void print_spacing(void);
 
 
 /**
  * This function prints the horizontal curb, its used to distinguish where each direction starts/ends
  * Its length is equal to length of left/right direction
  */
-static void print_horizontal_curb(void);
+void print_horizontal_curb(void);
 
 
 /**
  * This function prints the horizontal separator, its used to separate the lanes of direction
  * Its length is equal to length of left/right direction
  */
-static void print_horizontal_separator(void);
+void print_horizontal_separator(void);
 
 /**
  * This function prints empty space long as (cars width + 2 spaces) times amount of lanes
  * @param lanes amount of lanes in the current simulation
  */
-static void print_intersection_empty(int lanes, int line, int command);
+void print_intersection_empty(int lanes, int line, int command);
 
 
 /**
  * This function prints wraps few function, it prints a whole line of curbs interrupted by empty space
  * @param lanes amount of lanes in the current simulation
  */
-static void print_horizontal_line_curb(int lanes, int command);
+void print_horizontal_line_curb(int lanes, int command);
 
 
 /**
  * This function prints wraps few function, it prints a whole line of separators interrupted by empty space
  * @param lanes amount of lanes in the current simulation
  */
-static void print_horizontal_line_separator(int lanes, int command);
+void print_horizontal_line_separator(int lanes, int command);
 
 
 /**
  * This function prints out which direction are now permitted to cross the intersection
  * @param signal represents the direction from which the traffic will flow
  */
-static void display_signal(int signal);
+void display_signal(int signal);
 
 
 /**
@@ -131,7 +132,7 @@ int get_first_cars(const struct CAR cars[], struct CAR first_cars[], int carsCou
  * @param carsRight array of cars that are on the right
  * @return new size of the main array
  */
-static int update_main_array(struct CAR cars[], int oldCount, int up, int down, int left, int right, struct CAR carsUp[], struct CAR carsDown[], struct CAR carsLeft[], struct CAR carsRight[]);
+int update_main_array(struct CAR cars[], int oldCount, int up, int down, int left, int right, struct CAR carsUp[], struct CAR carsDown[], struct CAR carsLeft[], struct CAR carsRight[]);
 
 
 /**
@@ -151,9 +152,8 @@ void print_small_statistics(int carsCount, int interval, int cars_per_interval);
  * @param down probability of the car spawning on the bottom
  * @param left probability of the car spawning on the left
  * @param right probability of the car spawning on the right
- * @param LANES amount of lanes that this simulation has (car can have a lane [0,LANES-1])
  */
-void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left, int right, int LANES);
+void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left, int right);
 
 
 /**
@@ -175,7 +175,7 @@ void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *dow
  * @param stop flag that stops the program momentarily
  * @return FALSE if the user decides to exit the program, if not then TRUE
  */
-int stop_options(int *manual, int *stop_every_iteration, int *stop);
+int stop_options(int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop);
 
 
 #endif //SYMULACJASKRZYZOWANIA_FUNCTIONS_H

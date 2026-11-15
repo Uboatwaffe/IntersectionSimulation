@@ -24,7 +24,7 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
  * @param cars - cars that are queuing
  * @param num_cars - amount of cars waiting
  * @param lanes - amount of lanes to be generated
- * @param oncomingCars - array of cars that come from opossite direction
+ * @param oncomingCars - array of cars that come from opposite direction
  */
 static void intersection_vertical_bottom(struct CAR cars[], int num_cars, int lanes, struct CAR oncomingCars[]);
 
@@ -126,12 +126,9 @@ int short_stop_options(int *stop_every_iteration, int *manual);
  * This function prints the whole screen, its a wrapper of a few functions
  * @param cars an array of every car
  * @param carsCount pointer to amount of cars in this simulation
- * @param LANES amount of lanes in this simulation
- * @param INTERVAL delay in seconds between new paining
- * @param CARS_PER_INTERVAL amount of cars that go through the intersection per every signal
  * @param command UP & DOWN or LEFT & RIGHT (which directions are permitted to go)
  * @param mid_phase flag that tells the program whether to paint everything as it is or do the animation
  */
-void print_whole_screen(struct CAR cars[], int *carsCount, int LANES, int INTERVAL, int CARS_PER_INTERVAL, int command, int mid_phase);
+void print_whole_screen(struct CAR cars[], int *carsCount, int command, int mid_phase);
 
 #endif //SYMULACJASKRZYZOWANIA_WRAPPERS_H

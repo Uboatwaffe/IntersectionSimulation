@@ -11,7 +11,7 @@
  * @param time time of wait of a car
  * @return ADD => amount of cars counted ; RESET => 0 ; GET => average wait time | -1 if none cars passed
  */
-float calculate_average_wait_top(const int task, const time_t time);
+float calculate_average_wait_top(int task, time_t time);
 
 
 /**
@@ -20,7 +20,7 @@ float calculate_average_wait_top(const int task, const time_t time);
  * @param time time of wait of a car
  * @return ADD => amount of cars counted ; RESET => 0 ; GET => average wait time | -1 if none cars passed
  */
-float calculate_average_wait_bottom(const int task, const time_t time);
+float calculate_average_wait_bottom(int task, time_t time);
 
 /**
  * This function keeps track of average wait time for the cars that are on the left
@@ -28,7 +28,7 @@ float calculate_average_wait_bottom(const int task, const time_t time);
  * @param time time of wait of a car
  * @return ADD => amount of cars counted ; RESET => 0 ; GET => average wait time | -1 if none cars passed
  */
-float calculate_average_wait_left(const int task, const time_t time);
+float calculate_average_wait_left(int task, time_t time);
 
 
 /**
@@ -37,7 +37,7 @@ float calculate_average_wait_left(const int task, const time_t time);
  * @param time time of wait of a car
  * @return ADD => amount of cars counted ; RESET => 0 ; GET => average wait time | -1 if none cars passed
  */
-float calculate_average_wait_right(const int task, const time_t time);
+float calculate_average_wait_right(int task, time_t time);
 
 /**
  * This function keeps track how many cars passed through the top
@@ -45,7 +45,7 @@ float calculate_average_wait_right(const int task, const time_t time);
  * @param amount amount of cars that have passed
  * @return ADD | GET => amount of cars that have passed ; RESET => 0
  */
-int add_car_top(const int task, int amount);
+int add_car_top(int task, int amount);
 
 
 /**
@@ -54,7 +54,7 @@ int add_car_top(const int task, int amount);
  * @param amount amount of cars that have passed
  * @return ADD | GET => amount of cars that have passed ; RESET => 0
  */
-int add_car_bottom(const int task, int amount);
+int add_car_bottom(int task, int amount);
 
 
 /**
@@ -63,7 +63,7 @@ int add_car_bottom(const int task, int amount);
  * @param amount amount of cars that have passed
  * @return ADD | GET => amount of cars that have passed ; RESET => 0
  */
-int add_car_left(const int task, int amount);
+int add_car_left(int task, int amount);
 
 
 /**
@@ -72,7 +72,7 @@ int add_car_left(const int task, int amount);
  * @param amount amount of cars that have passed
  * @return ADD | GET => amount of cars that have passed ; RESET => 0
  */
-int add_car_right(const int task, int amount);
+int add_car_right(int task, int amount);
 
 
 /**

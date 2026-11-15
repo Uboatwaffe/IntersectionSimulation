@@ -45,7 +45,7 @@ int main(void) {
 
     // TODO: make cars not repeat ids
     for (int j = 0; j < MAX_CARS_ON_START; j++) {
-        generate_car(cars, &carsCount, top, down, left, right, LANES);
+        generate_car(cars, &carsCount, top, down, left, right);
     }
 
 
@@ -53,7 +53,7 @@ int main(void) {
 
         if (i == 1) {
             for (int j = 0; j < MAX_GENERATED_CARS; j++) {
-                generate_car(cars, &carsCount, top, down, left, right, LANES);
+                generate_car(cars, &carsCount, top, down, left, right);
             }
         }
 
@@ -72,11 +72,11 @@ int main(void) {
         if (i == 0) command = DIRECTION_UP;
         else command = DIRECTION_LEFT;
 
-        print_whole_screen(cars, &carsCount, LANES, INTERVAL, CARS_PER_INTERVAL, command, FALSE);
+        print_whole_screen(cars, &carsCount, command, FALSE);
         sleep(INTERVAL);
 
         for (int j = 0; j < CARS_PER_INTERVAL && !stop; j++) {
-            print_whole_screen(cars, &carsCount, LANES, INTERVAL, CARS_PER_INTERVAL, command, TRUE);
+            print_whole_screen(cars, &carsCount, command, TRUE);
 
             sleep(INTERVAL);
         }
