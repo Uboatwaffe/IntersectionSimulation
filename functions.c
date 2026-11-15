@@ -46,7 +46,7 @@
 /**
  * Amount of chars it takes to represent the whole intersection
  */
-#define INTERSECTION_SIZE ((CARS_STRING_SIZE * 2) + 3)
+#define INTERSECTION_SIZE ((CARS_STRING_SIZE * 2) + 2)
 
 
 // INTERSECTION ASCII ELEMENTS
@@ -147,12 +147,12 @@ static void print_horizontal_separator(void) {
  */
 static void print_intersection_empty(int lanes, int line, int command) {
     if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
-        for (int i = 0; i < INTERSECTION_SIZE * lanes; i++) {
+        for (int i = 0; i < INTERSECTION_SIZE * lanes + 1; i++) {
             if (line) printf("%c", VERTICAL_LINE);
             else printf("%c", ' ');
         }
     } else {
-        for (int i = 0; i < INTERSECTION_SIZE * lanes; i++) {
+        for (int i = 0; i < INTERSECTION_SIZE * lanes + 1; i++) {
             if (i % 8 == 3 || i % 8 == 5) printf("%c", VERTICAL_LINE);
             else printf("%c", ' ');
         }
