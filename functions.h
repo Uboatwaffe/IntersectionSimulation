@@ -153,7 +153,7 @@ void print_small_statistics(int carsCount, int interval, int cars_per_interval);
  * @param left probability of the car spawning on the left
  * @param right probability of the car spawning on the right
  */
-void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left, int right);
+void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left, int right, int max);
 
 
 /**

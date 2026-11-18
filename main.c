@@ -39,6 +39,7 @@ int main(void) {
     int top = 25, down = 25, left = 25, right = 25;
     int i = 0;
     int from_file = FALSE;
+    int max = 0;
     struct CAR cars[MAX_CARS];
 
 
@@ -54,9 +55,10 @@ int main(void) {
 
     int k = 0;
 
-    // TODO: make cars not repeat ids
+
     for (int j = 0; j < carsCount; j++) {
-        generate_car(cars, &k, top, down, left, right);
+        generate_car(cars, &k, top, down, left, right, max);
+        max++;
     }
 
 
@@ -65,9 +67,11 @@ int main(void) {
         // TODO: make car not have repetitive indexes
         if (i == 1) {
             for (int j = 0; j < MAX_GENERATED_CARS; j++) {
-                generate_car(cars, &carsCount, top, down, left, right);
+                generate_car(cars, &carsCount, top, down, left, right, max);
+                max++;
             }
         }
+
 
         if (stop == TRUE) {
             if (stop_options(&manual, &stop_every_iteration, &stop, carsCount, seed, top, down, left, right) == FALSE) {
