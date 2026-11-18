@@ -34,7 +34,7 @@ int main(void) {
     int stop_every_iteration = FALSE;
     int carsCount = 0;
     int manual = FALSE;
-    int seed;
+    int seed = 0;
     int top = 25, down = 25, left = 25, right = 25;
     int i = 0;
     struct CAR cars[MAX_CARS];
@@ -59,7 +59,7 @@ int main(void) {
         }
 
         if (stop == TRUE) {
-            if (stop_options(&manual, &stop_every_iteration, &stop) == FALSE) {
+            if (stop_options(&manual, &stop_every_iteration, &stop, carsCount, seed, top, down, left, right) == FALSE) {
                 break;
             };
         }

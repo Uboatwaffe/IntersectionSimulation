@@ -80,7 +80,7 @@
 /**
  * Amount of lanes that the program shall paint
  */
-#define LANES 5
+#define LANES 3
 
 /**
  * The amount of delay in s between every new paint

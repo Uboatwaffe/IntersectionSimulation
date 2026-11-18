@@ -8,35 +8,6 @@
 #include "file.h"
 
 
-/**
- * Struct that has the data of specific car
- */
-struct CAR {
-    /**
-     * This field represents the direction this car is going
-     */
-    int direction;
-
-    /**
-     * This field represents the lane this car is in
-     */
-    int lane;
-
-    /**
-     * This field stores the time when this car was created
-     * It is used to calculate how long each car waited
-     */
-    time_t start;
-
-    /**
-     * This field stores the ASCII drawing of this car:
-     * [o1o] - id from range 0-9
-     * [1-1] - id from range 10-99
-     * [111] - id from range 100-999
-     */
-    char car[6];
-};
-
 
 /**
  * This function prints an empty space that is as long as ASCII representation of the car

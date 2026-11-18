@@ -5,6 +5,7 @@
 #ifndef SYMULACJASKRZYZOWANIA_FILE_H
 #define SYMULACJASKRZYZOWANIA_FILE_H
 #include "defines.c"
+#include "functions.h"
 
 
 struct GAME {
