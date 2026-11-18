@@ -1,0 +1,1 @@
+gcc -std=c11 -g main.c defines.c functions.c statistics.c wrappers.c file.c -o main

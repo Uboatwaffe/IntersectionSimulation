@@ -5,7 +5,7 @@
 #include <string.h>
 #include "statistics.h"
 #include "defines.c"
-
+#include "file.h"
 
 
 /**
@@ -407,7 +407,7 @@ void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *dow
  * @param stop flag that stops the program momentarily
  * @return FALSE if the user decides to exit the program, if not then TRUE
  */
-int stop_options(int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop) {
+int stop_options(int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop, int num_cars, int seed, int top, int bottom, int left, int right) {
     char response;
 
     printf("\n\nYou have stopped the program, what do you want to do?\n");
@@ -415,7 +415,9 @@ int stop_options(int *manual, int *stop_every_iteration, volatile sig_atomic_t *
 
     scanf(" %c", &response);
     if (response == 's' || response == 'S') {
-        // saving logic
+        printf("%d", save_to_file(create_save_object(num_cars, seed, *manual, top, bottom, left, right)));
+        *stop = FALSE;
+        *stop_every_iteration = FALSE;
     } else if (response == 'e' || response == 'E') {
         *manual = TRUE;
         return FALSE;

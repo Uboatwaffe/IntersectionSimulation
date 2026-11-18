@@ -106,3 +106,5 @@
  * Amount of cars generated every second interval
  */
 #define MAX_GENERATED_CARS 2
+
+#define FILE_PATH "files/file.txt"

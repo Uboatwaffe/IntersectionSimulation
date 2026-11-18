@@ -3,6 +3,7 @@
 #include <unistd.h>
 #include "wrappers.h"
 #include "statistics.h"
+#include "file.h"
 #include "defines.c"
 
 
