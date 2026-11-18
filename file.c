@@ -35,7 +35,7 @@ struct GAME create_save_object(int num_cars, int seed, int manual, int top_prob,
 
 
 
-int save_to_file(int num_cars, int seed, int manual, int top_prob, int bottom_prob, int left_prob, int right_prob) {
+int save_to_file(struct CAR cars[], int num_cars, int seed, int manual, int top_prob, int bottom_prob, int left_prob, int right_prob) {
     FILE *file = fopen(FILE_PATH, "w");
 
     if (file == NULL) {
@@ -49,6 +49,14 @@ int save_to_file(int num_cars, int seed, int manual, int top_prob, int bottom_pr
     fprintf(file, "%d\n", bottom_prob);
     fprintf(file, "%d\n", left_prob);
     fprintf(file, "%d\n", right_prob);
+
+    for (int i = 0; i < num_cars; i++) {
+        fprintf(file, "%s\n", "next_car");
+        fprintf(file, "%d\n", cars[i].direction);
+        fprintf(file, "%d\n", cars[i].lane);
+        fprintf(file, "%ld\n", cars[i].start);
+        fprintf(file, "%s\n", cars[i].car);
+    }
 
     fclose(file);
 
