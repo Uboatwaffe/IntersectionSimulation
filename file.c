@@ -2,6 +2,8 @@
 // Created by freitag on 11/18/26.
 //
 #include <stdio.h>
+#include <stdlib.h>
+
 #include "functions.h"
 #include "defines.c"
 
@@ -51,4 +53,34 @@ int save_to_file(int num_cars, int seed, int manual, int top_prob, int bottom_pr
     fclose(file);
 
     return TRUE;
+}
+
+void load_from_file(int *num_cars, int* seed, int* stop_every_iteration, int* top, int* down, int* left, int* right) {
+    FILE *file = fopen(FILE_PATH, "r");
+
+    if (file == NULL) {
+        exit(2);
+    }
+
+    int stop_local, seed_local, top_local, down_local, left_local, right_local, num_local;
+
+    
+    fscanf(file, "%d", &num_local);
+    fscanf(file, "%d", &seed_local);
+    fscanf(file, "%d", &stop_local);
+    fscanf(file, "%d", &top_local);
+    fscanf(file, "%d", &down_local);
+    fscanf(file, "%d", &left_local);
+    fscanf(file, "%d", &right_local);
+
+    fclose(file);
+
+    *num_cars = num_local;
+    *seed = seed_local;
+    *stop_every_iteration = stop_local;
+    *top = top_local;
+    *down = down_local;
+    *left = left_local;
+    *right = right_local;
+
 }

@@ -411,3 +411,16 @@ int stop_options(int *manual, int *stop_every_iteration, volatile sig_atomic_t *
     }
     return TRUE;
 }
+
+
+void ask_to_load_from_file(int *from_file) {
+    char response;
+    printf("Do you want to load from file? [y/n] ");
+    scanf(" %c", &response);
+
+    if (response == 'y' || response == 'Y') {
+        *from_file = TRUE;
+    } else {
+        *from_file = FALSE;
+    }
+}

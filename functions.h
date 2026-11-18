@@ -178,4 +178,6 @@ void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *dow
 int stop_options(int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop, int num_cars, int seed, int top, int bottom, int left, int right);
 
 
+void ask_to_load_from_file(int *from_file);
+
 #endif //SYMULACJASKRZYZOWANIA_FUNCTIONS_H

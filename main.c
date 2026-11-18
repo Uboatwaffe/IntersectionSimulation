@@ -5,6 +5,7 @@
 #include "statistics.h"
 #include "file.h"
 #include "defines.c"
+#include "functions.h"
 
 
 
@@ -32,21 +33,30 @@ static void stop_simulation() {
 int main(void) {
     int command = DIRECTION_UP;
     int stop_every_iteration = FALSE;
-    int carsCount = 0;
+    int carsCount = MAX_CARS_ON_START;
     int manual = FALSE;
     int seed = 0;
     int top = 25, down = 25, left = 25, right = 25;
     int i = 0;
+    int from_file = FALSE;
     struct CAR cars[MAX_CARS];
 
 
     signal(SIGINT, stop_simulation);
 
-    get_user_decisions(&stop_every_iteration, &seed, &top, &down, &left, &right);
+    ask_to_load_from_file(&from_file);
+
+    if (from_file == TRUE) {
+        load_from_file(&carsCount, &seed, &stop_every_iteration, &top, &down, &left, &right);
+    } else {
+        get_user_decisions(&stop_every_iteration, &seed, &top, &down, &left, &right);
+    }
+
+    int k = 0;
 
     // TODO: make cars not repeat ids
-    for (int j = 0; j < MAX_CARS_ON_START; j++) {
-        generate_car(cars, &carsCount, top, down, left, right);
+    for (int j = 0; j < carsCount; j++) {
+        generate_car(cars, &k, top, down, left, right);
     }
 
 
