@@ -55,6 +55,10 @@ int save_to_file(int num_cars, int seed, int manual, int top_prob, int bottom_pr
     return TRUE;
 }
 
+void inform_about_error_in_file() {
+    printf("There is an error in the file!");
+}
+
 void load_from_file(int *num_cars, int* seed, int* stop_every_iteration, int* top, int* down, int* left, int* right) {
     FILE *file = fopen(FILE_PATH, "r");
 
@@ -64,14 +68,34 @@ void load_from_file(int *num_cars, int* seed, int* stop_every_iteration, int* to
 
     int stop_local, seed_local, top_local, down_local, left_local, right_local, num_local;
 
-    
-    fscanf(file, "%d", &num_local);
-    fscanf(file, "%d", &seed_local);
-    fscanf(file, "%d", &stop_local);
-    fscanf(file, "%d", &top_local);
-    fscanf(file, "%d", &down_local);
-    fscanf(file, "%d", &left_local);
-    fscanf(file, "%d", &right_local);
+    int error = FALSE;
+
+    if (fscanf(file, "%d", &num_local) != 1) {
+        error = TRUE;
+    }
+    if (fscanf(file, "%d", &seed_local) != 1) {
+        error = TRUE;
+    }
+    if (fscanf(file, "%d", &stop_local) != 1) {
+        error = TRUE;
+    }
+    if (fscanf(file, "%d", &top_local) != 1) {
+        error = TRUE;
+    }
+    if (fscanf(file, "%d", &down_local) != 1) {
+        error = TRUE;
+    }
+    if (fscanf(file, "%d", &left_local) != 1) {
+        error = TRUE;
+    }
+    if (fscanf(file, "%d", &right_local) != 1) {
+        error = TRUE;
+    }
+
+    if (error == TRUE) {
+        inform_about_error_in_file();
+        exit(2);
+    }
 
     fclose(file);
 
@@ -84,3 +108,4 @@ void load_from_file(int *num_cars, int* seed, int* stop_every_iteration, int* to
     *right = right_local;
 
 }
+

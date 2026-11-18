@@ -62,6 +62,7 @@ int main(void) {
 
     while (carsCount > 0) {
 
+        // TODO: make car not have repetitive indexes
         if (i == 1) {
             for (int j = 0; j < MAX_GENERATED_CARS; j++) {
                 generate_car(cars, &carsCount, top, down, left, right);
