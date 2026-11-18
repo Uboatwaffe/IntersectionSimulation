@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #include <time.h>
 #include <string.h>
+#include <unistd.h>
+
 #include "statistics.h"
 #include "defines.c"
 #include "file.h"
@@ -386,7 +388,12 @@ int stop_options(int *manual, int *stop_every_iteration, volatile sig_atomic_t *
 
     scanf(" %c", &response);
     if (response == 's' || response == 'S') {
-        printf("%d", save_to_file(create_save_object(num_cars, seed, *manual, top, bottom, left, right)));
+        if (!save_to_file(num_cars, seed, *manual, top, bottom, left, right)) {
+            system("clear");
+            printf("Saving to the file was interrupted!\n");
+            sleep(INTERVAL);
+            exit(2);
+        }
         *stop = FALSE;
         *stop_every_iteration = FALSE;
     } else if (response == 'e' || response == 'E') {
