@@ -19,7 +19,7 @@ volatile static sig_atomic_t stop = FALSE;
 
 
 /**
- * This function stops the simulation
+ * This function stops the simulation and reinstates the listener
  */
 static void stop_simulation() {
     stop = TRUE;
@@ -44,7 +44,7 @@ int main(void) {
     int k = 0;
     struct CAR cars[MAX_CARS];
 
-
+    // This captures Ctrl+C
     signal(SIGINT, stop_simulation);
 
     ask_to_load_from_file(&from_file);
@@ -61,13 +61,9 @@ int main(void) {
     }
 
 
-
-
-
-
-
     while (carsCount > 0) {
 
+        // Generates specified amount of cars every second cycle
         if (i == 1) {
             for (int j = 0; j < MAX_GENERATED_CARS; j++) {
                 generate_car(cars, &carsCount, top, down, left, right, max);
@@ -76,28 +72,29 @@ int main(void) {
             }
         }
 
-
+        // Logic that handles user stoppage
         if (stop == TRUE) {
             if (stop_options(cars, &manual, &stop_every_iteration, &stop, carsCount, seed, top, down, left, right) == FALSE) {
                 break;
             };
-        }
-
-        if (stop_every_iteration == TRUE) {
+        }else if (stop_every_iteration == TRUE) {
             if (short_stop_options(&stop_every_iteration, &manual) == FALSE) {
                 break;
             };
         }
 
+
+        // Simple signal change
         if (i == 0) command = DIRECTION_UP;
         else command = DIRECTION_LEFT;
 
+        // Prints the intersection with nothing happening
         print_whole_screen(cars, &carsCount, command, FALSE);
         sleep(INTERVAL);
 
+        // Prints the intersection with the cars passing through
         for (int j = 0; j < CARS_PER_INTERVAL && !stop; j++) {
             print_whole_screen(cars, &carsCount, command, TRUE);
-
             sleep(INTERVAL);
         }
 

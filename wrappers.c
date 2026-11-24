@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include "functions.h"
 #include "statistics.h"
 #include "defines.c"
@@ -38,20 +37,25 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
         for (int lane = 0; lane < lanes; lane++) {
             int cars_in_current_lane = 0;
 
+            // Counts how many cars are in this lane
             for (int j = 0; j < num_cars; j++) {
                 if (cars[j].lane == lane) {
                     cars_in_current_lane += 1;
                 }
             }
 
+            // If the program wants to show more spaces than there are cars in this lane prints an empty car
             if (cars_in_current_lane < CARS_SHOWN - lines_shown) {
                 print_empty_car();
 
             } else {
                 if (!done) {
                     for (int k = 0; k < cars_in_current_lane - CARS_SHOWN; k++) {
+
+                        // Iterates over the array from the back and prints the first car that matches the lane
                         for (int j = num_cars - 1; j >= 0; j--) {
                             if (cars[j].lane == lane && last_shown[lane] > j) {
+                                // Remembers which index was last shown in this lane as to not display the same car more than once
                                 last_shown[lane] = j;
                                 break;
                             }
@@ -60,7 +64,7 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
                 }
 
                 for (int k = num_cars - 1; k >= 0; k--) {
-                    //printf("%d", last_shown[lane]);
+                    // prints the cars
                     if (cars[k].lane == lane && k < last_shown[lane]) {
                         last_shown[lane] = k;
                         printf("%c%s%c", ' ', cars[k].car, ' ');
@@ -75,16 +79,16 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
         }
         printf("%c", VERTICAL_CURB);
 
+        // Displays empty spaces in the opposite direction (excluding the last/first place)
         if (i != CARS_SHOWN - 1) {
             for (int lane = 0; lane < lanes; lane++) {
                 print_empty_car();
 
                 if (lane < lanes - 1) {
                     printf("%c", VERTICAL_LINE);
-
                 }
             }
-        } else if (oncomingCars != NULL){
+        } else if (oncomingCars != NULL){ // If there are oncoming cars prints them, if not prints an empty car
             for (int lane = 0; lane < lanes; lane++) {
                 if (oncomingCars[lane].start != 0) {
                     printf("%c%s%c", ' ', oncomingCars[lane].car, ' ');
@@ -96,10 +100,9 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
                     printf("%c", VERTICAL_LINE);
                 }
             }
-        } else {
+        } else { // Backup that prints only empty cars in case there is malicious data
             for (int lane = 0; lane < lanes; lane++) {
                 print_empty_car();
-
 
                 if (lane < lanes - 1) {
                     printf("%c", VERTICAL_LINE);
@@ -115,6 +118,7 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
         printf("%c", '\n');
 
     }
+    free(last_shown);
 }
 
 
@@ -138,24 +142,20 @@ static void intersection_vertical_bottom(struct CAR cars[], int num_cars, int la
         last_shown[i] = -1;
     }
 
-
-
     for (int i = 0; i < CARS_SHOWN; i++) {
 
         print_spacing();
         printf("%c", VERTICAL_CURB);
 
-
-        if (i != 0) {
+        if (i != 0) { // Prints empty cars provided this isn't the first line of this component
             for (int lane = 0; lane < lanes; lane++) {
                 print_empty_car();
 
                 if (lane < lanes - 1) {
                     printf("%c", VERTICAL_LINE);
-
                 }
             }
-        } else if (oncomingCars != NULL){
+        } else if (oncomingCars != NULL){ // Prints the oncoming cars in their lanes, if some are missing it prints an empty car
             for (int lane = 0; lane < lanes; lane++) {
                 if (oncomingCars[lane].start != 0) {
                     printf("%c%s%c", ' ', oncomingCars[lane].car, ' ');
@@ -167,7 +167,7 @@ static void intersection_vertical_bottom(struct CAR cars[], int num_cars, int la
                     printf("%c", VERTICAL_LINE);
                 }
             }
-        } else {
+        } else { // Backup that prints only empty cars in case of malicious data
             for (int lane = 0; lane < lanes; lane++) {
                 print_empty_car();
 
@@ -183,15 +183,16 @@ static void intersection_vertical_bottom(struct CAR cars[], int num_cars, int la
         for (int lane = 0; lane < lanes; lane++) {
             int cars_in_current_lane = 0;
 
+            // Counts cars in the current lane
             for (int j = 0; j < num_cars; j++) {
                 if (cars[j].lane == lane) {
                     cars_in_current_lane += 1;
                 }
             }
 
-            if (lines_shown >= cars_in_current_lane) {
+            if (lines_shown >= cars_in_current_lane) { // If the simulation wants to show more lines than there are cars prints an empty car
                 print_empty_car();
-            } else {
+            } else { // Prints the cars occupying current lane
                 for (int k = 0; k < num_cars; k++) {
                     if (cars[k].lane == lane && k > last_shown[lane]) {
                         last_shown[lane] = k;
@@ -213,6 +214,7 @@ static void intersection_vertical_bottom(struct CAR cars[], int num_cars, int la
         printf("%c", '\n');
 
     }
+    free(last_shown);
 }
 
 
@@ -239,6 +241,7 @@ static void print_intersection_horizontal_top(struct CAR cars[], int num_cars, i
         lanes_spacings[i] = 0;
     }
 
+    // Counts how many cars there are in each lane
     for (int i = 0; i < num_cars; i++) {
         for (int j = 0; j < lanes; j++) {
             if (cars[i].lane == j) {
@@ -247,20 +250,17 @@ static void print_intersection_horizontal_top(struct CAR cars[], int num_cars, i
         }
     }
 
-
-    struct CAR demo_car;
-    char demo_car_graphic[6];
-    // prints the horizontal curb
     print_horizontal_line_curb(lanes, command);
-
 
     for (int i = 0; i < lanes; i++) {
         already_shown = 0;
 
+        // Fills up the lane with empty cars so the further prints will align with other elements
         for (int j = 0; j < CARS_SHOWN - 1; j++) {
             print_empty_car();
         }
 
+        // If there is an oncoming car in this lane prints it, if not prints empty car
         if (num_oncoming > 0) {
             if (oncomingCars[i].start == 0) {
                 print_empty_car();
@@ -271,9 +271,9 @@ static void print_intersection_horizontal_top(struct CAR cars[], int num_cars, i
             print_empty_car();
         }
 
-
         print_intersection_empty(lanes, TRUE, command);
 
+        // Iterates through the array and if the car matches the current lane prints it
         for (int j = 0; j < num_cars; j++) {
             if (cars[j].lane == i && already_shown < CARS_SHOWN) {
                 already_shown += 1;
@@ -287,7 +287,7 @@ static void print_intersection_horizontal_top(struct CAR cars[], int num_cars, i
             print_horizontal_line_separator(lanes, command);
         }
     }
-
+    free(lanes_spacings);
 }
 
 
@@ -320,9 +320,10 @@ static void print_intersection_horizontal_bottom(struct CAR cars[], int num_cars
 
     for (int i = 0; i < lanes; i++) {
         lanes_spacings[i] = 0;
-        last_shown[i] = 99999;
+        last_shown[i] = MAX_CARS+1;
     }
 
+    // Counts how many cars there are in each lane
     for (int i = 0; i < num_cars; i++) {
         for (int j = 0; j < lanes; j++) {
             if (cars[i].lane == j) {
@@ -331,39 +332,30 @@ static void print_intersection_horizontal_bottom(struct CAR cars[], int num_cars
         }
     }
 
-
-
     // prints the horizontal curb
     print_horizontal_line_curb(lanes, command);
-
 
     for (int lane = 0; lane < lanes; lane++) {
         already_shown = 0;
 
+        // Prints correct amount of empty cars so further prints align with other elements
         for (int k = 0; k < CARS_SHOWN - lanes_spacings[lane]; k++) {
             print_empty_car();
         }
 
-        int cars_in_current_lane = 0;
+        int cars_in_current_lane = lanes_spacings[lane];
 
-        for (int j = 0; j < num_cars; j++) {
-            if (cars[j].lane == lane) {
-                cars_in_current_lane += 1;
-            }
-        }
-
-        if (!done) {
-            for (int k = 0; k < cars_in_current_lane - CARS_SHOWN; k++) {
-                for (int j = num_cars - 1; j >= 0; j--) {
-                    if (cars[j].lane == lane && last_shown[lane] > j) {
-                        last_shown[lane] = j;
-                        break;
-                    }
+        // Skips over cars that are 'out of bound' (more cars than shown spaces)
+        for (int k = 0; k < cars_in_current_lane - CARS_SHOWN; k++) {
+            for (int j = num_cars - 1; j >= 0; j--) {
+                if (cars[j].lane == lane && last_shown[lane] > j) {
+                    last_shown[lane] = j;
+                    break;
                 }
             }
         }
 
-
+        // Prints the cars in this lane
         for (int j = num_cars - 1; j >= 0; j--) {
             if (cars[j].lane == lane && j < last_shown[lane]) {
                 already_shown += 1;
@@ -373,8 +365,7 @@ static void print_intersection_horizontal_bottom(struct CAR cars[], int num_cars
 
         print_intersection_empty(lanes, TRUE, command);
 
-
-        if (num_oncoming > 0) {
+        if (num_oncoming > 0) { // if there are none oncoming cars in this lane prints empty car, if not prints it
             if (oncomingCars[lane].start == 0) {
                 print_empty_car();
             } else {
@@ -390,6 +381,8 @@ static void print_intersection_horizontal_bottom(struct CAR cars[], int num_cars
             print_horizontal_line_separator(lanes, command);
         }
     }
+    free(last_shown);
+    free(lanes_spacings);
 }
 
 
@@ -446,6 +439,7 @@ void print_intersection_vertical(struct CAR cars[], int num_cars, int top, int l
 static void print_intersection(const struct CAR cars[], const int *carsCount, int lanes, int command) {
     int up = 0, down = 0, left = 0, right = 0;
 
+    // counts how many cars are coming from each direction
     for (int i = 0; i < *carsCount; i++) {
         switch (cars[i].direction) {
             case DIRECTION_UP:
@@ -465,6 +459,7 @@ static void print_intersection(const struct CAR cars[], const int *carsCount, in
         }
     }
 
+    // Updates the statistics
     max_queue_right(ADD, right);
     max_queue_left(ADD, left);
     max_queue_bottom(ADD, down);
@@ -491,6 +486,7 @@ static void print_intersection(const struct CAR cars[], const int *carsCount, in
 
     int upI = 0, downI = 0, leftI = 0, rightI = 0;
 
+    // Populates the arrays with cars
     for (int i = 0; i < *carsCount; i++) {
         switch (cars[i].direction) {
             case DIRECTION_UP:
@@ -510,12 +506,16 @@ static void print_intersection(const struct CAR cars[], const int *carsCount, in
         }
     }
 
-
     print_intersection_vertical(carsUp, up, TRUE, lanes, NULL);
     print_intersection_horizontal(carsRight, right, TRUE, lanes, NULL, 0, command);
     print_intersection_horizontal(carsLeft, left, FALSE, lanes, NULL, 0, command);
     print_horizontal_line_curb(lanes, command);
     print_intersection_vertical(carsDown, down, FALSE,lanes, NULL);
+
+    free(carsUp);
+    free(carsDown);
+    free(carsLeft);
+    free(carsRight);
 }
 
 
@@ -531,6 +531,7 @@ static void print_intersection(const struct CAR cars[], const int *carsCount, in
 static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int lanes, int command) {
     int up = 0, down = 0, left = 0, right = 0;
 
+    // counts how many cars are coming from each direction
     for (int i = 0; i < *carsCount; i++) {
         switch (cars[i].direction) {
             case DIRECTION_UP:
@@ -571,6 +572,7 @@ static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int 
 
     int upI = 0, downI = 0, leftI = 0, rightI = 0;
 
+    // Populates the arrays with cars
     for (int i = 0; i < *carsCount; i++) {
         switch (cars[i].direction) {
             case DIRECTION_UP:
@@ -597,6 +599,7 @@ static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int 
     int indexLEFT = left;
     int indexRIGHT = right;
 
+    // Array containing oncoming cars
     struct CAR* carsFirst = calloc(lanes, sizeof(struct CAR));
     struct CAR* carsSecond = calloc(lanes, sizeof(struct CAR));
 
@@ -611,27 +614,24 @@ static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int 
     if (direction == DIRECTION_UP || direction == DIRECTION_DOWN) {
         num_carsFirst = get_first_cars(carsUp, carsFirst, up, lanes);
         num_carsSecond = get_first_cars(carsDown, carsSecond, down, lanes);
-
-
         indexUP = remove_first_cars(carsUp, up, DIRECTION_UP, lanes);
         indexDOWN = remove_first_cars(carsDown, down, DIRECTION_DOWN, lanes);
     }
 
     else if (direction == DIRECTION_LEFT || direction == DIRECTION_RIGHT) {
-
         num_carsFirst = get_first_cars(carsRight, carsFirst, right, lanes);
         num_carsSecond = get_first_cars(carsLeft, carsSecond, left,  lanes);
-
         indexLEFT = remove_first_cars(carsLeft, left, DIRECTION_LEFT, lanes);
         indexRIGHT = remove_first_cars(carsRight, right, DIRECTION_RIGHT, lanes);
     }
 
-
+    // Updates the statistics
     add_car_top(ADD, up - indexUP);
     add_car_bottom(ADD, down - indexDOWN);
     add_car_left(ADD, left - indexLEFT);
     add_car_right(ADD, right - indexRIGHT);
 
+    // Updates the main array
     *carsCount = update_main_array(cars, *carsCount, indexUP, indexDOWN, indexLEFT, indexRIGHT, carsUp, carsDown, carsLeft, carsRight);
 
     if (direction == DIRECTION_UP || direction == DIRECTION_DOWN) {
@@ -648,6 +648,12 @@ static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int 
         print_intersection_vertical(carsDown, indexDOWN, FALSE, lanes, NULL);
     }
 
+    free(carsFirst);
+    free(carsSecond);
+    free(carsUp);
+    free(carsDown);
+    free(carsLeft);
+    free(carsRight);
 }
 
 

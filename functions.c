@@ -60,6 +60,8 @@ void print_horizontal_separator(void) {
  * @param command variables that tells the program which directions are permitted to go
  */
 void print_intersection_empty(int lanes, int line, int command) {
+
+    // depending on the current directions that are going displays visual aid
     if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
         for (int i = 0; i < INTERSECTION_SIZE * lanes + 1; i++) {
             if (line) printf("%c", VERTICAL_LINE);
@@ -170,7 +172,7 @@ int remove_first_cars(struct CAR cars[], int carsCount, int direction, int lanes
             cars[newCount++] = cars[i];
         }
     }
-
+    free(deleted);
 
     return newCount;
 }
@@ -215,7 +217,7 @@ int get_first_cars(const struct CAR cars[], struct CAR first_cars[], int carsCou
         }
     }
 
-
+    free(taken_lanes);
     return lanes;
 }
 
