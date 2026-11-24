@@ -8,7 +8,18 @@
 #include "defines.c"
 
 
-
+/**
+ * This function saves info about the simulation to the file
+ * @param cars an array of every car
+ * @param num_cars amount of cars in the array
+ * @param seed current seed
+ * @param manual flag whether the simulation was run in manual mode
+ * @param top_prob probability of a car spawning from the top
+ * @param bottom_prob probability of a car spawning from the bottom
+ * @param left_prob probability of a car spawning from the left
+ * @param right_prob probability of a car spawning from the right
+ * @return TRUE if successful, if not then FALSE
+ */
 int save_to_file(struct CAR cars[], int num_cars, int seed, int manual, int top_prob, int bottom_prob, int left_prob, int right_prob) {
     FILE *file = fopen(FILE_PATH, "w");
 
@@ -36,10 +47,25 @@ int save_to_file(struct CAR cars[], int num_cars, int seed, int manual, int top_
     return TRUE;
 }
 
+/**
+ * Local function that informs the user the data in the file is corrupted
+ */
 void inform_about_error_in_file() {
     printf("There is an error in the file!");
 }
 
+
+/**
+ * This function loads the saved data from specified file
+ * @param cars an array of cars in this simulation
+ * @param num_cars amount of cars that are in this simulation
+ * @param seed chosen seed (0 if random)
+ * @param stop_every_iteration flag that tells the program to stop every interval
+ * @param top probability of a car spawning on the top
+ * @param down probability of a car spawning on the bottom
+ * @param left probability of a car spawning on the left
+ * @param right probability of a car spawning on the right
+ */
 void load_from_file(struct CAR cars[], int *num_cars, int* seed, int* stop_every_iteration, int* top, int* down, int* left, int* right) {
     FILE *file = fopen(FILE_PATH, "r");
 
@@ -76,7 +102,13 @@ void load_from_file(struct CAR cars[], int *num_cars, int* seed, int* stop_every
 
 
     *num_cars = num_local;
-    *seed = seed_local;
+
+    if (seed_local == 0) {
+        *seed = time(NULL);
+    } else {
+        *seed = seed_local;
+    }
+
     *stop_every_iteration = stop_local;
     *top = top_local;
     *down = down_local;
@@ -107,7 +139,7 @@ void load_from_file(struct CAR cars[], int *num_cars, int* seed, int* stop_every
 
         cars[i] = carTemplate;
     }
-    
+
 
     if (error == TRUE) {
         inform_about_error_in_file();

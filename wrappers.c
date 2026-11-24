@@ -609,8 +609,8 @@ static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int 
 
 
     if (direction == DIRECTION_UP || direction == DIRECTION_DOWN) {
-        num_carsFirst = get_first_cars(carsUp, carsFirst, up, DIRECTION_UP, lanes);
-        num_carsSecond = get_first_cars(carsDown, carsSecond, down, DIRECTION_DOWN, lanes);
+        num_carsFirst = get_first_cars(carsUp, carsFirst, up, lanes);
+        num_carsSecond = get_first_cars(carsDown, carsSecond, down, lanes);
 
 
         indexUP = remove_first_cars(carsUp, up, DIRECTION_UP, lanes);
@@ -619,8 +619,8 @@ static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int 
 
     else if (direction == DIRECTION_LEFT || direction == DIRECTION_RIGHT) {
 
-        num_carsFirst = get_first_cars(carsRight, carsFirst, right, DIRECTION_RIGHT, lanes);
-        num_carsSecond = get_first_cars(carsLeft, carsSecond, left, DIRECTION_LEFT, lanes);
+        num_carsFirst = get_first_cars(carsRight, carsFirst, right, lanes);
+        num_carsSecond = get_first_cars(carsLeft, carsSecond, left,  lanes);
 
         indexLEFT = remove_first_cars(carsLeft, left, DIRECTION_LEFT, lanes);
         indexRIGHT = remove_first_cars(carsRight, right, DIRECTION_RIGHT, lanes);

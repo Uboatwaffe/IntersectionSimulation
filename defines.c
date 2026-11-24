@@ -9,6 +9,7 @@
  */
 #define FALSE 0
 
+
 // DIRECTION DEFINITIONS
 /**
  * Code for signalling that the car is coming from the left
@@ -61,6 +62,8 @@
  */
 #define HORIZONTAL_SEPARATOR '-'
 
+
+// Codes for actions
 /**
  * Code for ADD action
  */
@@ -77,6 +80,7 @@
 #define GET 2
 
 
+// Environmental variables
 /**
  * Amount of lanes that the program shall paint
  */
@@ -107,4 +111,7 @@
  */
 #define MAX_GENERATED_CARS 0
 
+/**
+ * Relative path to the saving location
+ */
 #define FILE_PATH "files/file.txt"

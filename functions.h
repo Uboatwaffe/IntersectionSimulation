@@ -69,12 +69,15 @@ void print_horizontal_separator(void);
 /**
  * This function prints empty space long as (cars width + 2 spaces) times amount of lanes
  * @param lanes amount of lanes in the current simulation
+ * @param line flag that tells the function whether to paint the visual help or not
+ * @param command variables that tells the program which directions are permitted to go
  */
 void print_intersection_empty(int lanes, int line, int command);
 
 
 /**
  * This function prints wraps few function, it prints a whole line of curbs interrupted by empty space
+ * @param command variables that tells the program which directions are permitted to go
  * @param lanes amount of lanes in the current simulation
  */
 void print_horizontal_line_curb(int lanes, int command);
@@ -83,6 +86,7 @@ void print_horizontal_line_curb(int lanes, int command);
 /**
  * This function prints wraps few function, it prints a whole line of separators interrupted by empty space
  * @param lanes amount of lanes in the current simulation
+ * @param command variables that tells the program which directions are permitted to go
  */
 void print_horizontal_line_separator(int lanes, int command);
 
@@ -107,15 +111,14 @@ int remove_first_cars(struct CAR cars[], int carsCount, int direction, int lanes
 
 
 /**
- * This function gets every first car from every lane
- * @param cars array of cars coming from one direction
- * @param first_cars array in which the extracted cars will be
- * @param carsCount amount of cars coming in original array
- * @param direction (redundant) code to tell the program at which cars to look at
+ * This function gets every first car from every lane from specified direction
+ * @param cars an array of cars waiting in the queue
+ * @param first_cars an array of first cars from each lane
+ * @param carsCount amount of cars in the original array
  * @param lanes amount of lanes in the simulation
- * @return amount of initialized cars in the first_cars array
+ * @return
  */
-int get_first_cars(const struct CAR cars[], struct CAR first_cars[], int carsCount, int direction, int lanes);
+int get_first_cars(const struct CAR cars[], struct CAR first_cars[], int carsCount, int lanes);
 
 
 /**
@@ -132,7 +135,7 @@ int get_first_cars(const struct CAR cars[], struct CAR first_cars[], int carsCou
  * @param carsRight array of cars that are on the right
  * @return new size of the main array
  */
-int update_main_array(struct CAR cars[], int oldCount, int up, int down, int left, int right, struct CAR carsUp[], struct CAR carsDown[], struct CAR carsLeft[], struct CAR carsRight[]);
+int update_main_array(struct CAR cars[], int oldCount, int up, int down, int left, int right, const struct CAR carsUp[], const struct CAR carsDown[], const struct CAR carsLeft[], const struct CAR carsRight[]);
 
 
 /**
@@ -152,6 +155,7 @@ void print_small_statistics(int carsCount, int interval, int cars_per_interval);
  * @param down probability of the car spawning on the bottom
  * @param left probability of the car spawning on the left
  * @param right probability of the car spawning on the right
+ * @param max id of the car to be created
  */
 void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left, int right, int max);
 
@@ -173,11 +177,21 @@ void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *dow
  * @param manual flag that indicates whether the program was exited by a human or not
  * @param stop_every_iteration flag that stops the simulation every change of signal
  * @param stop flag that stops the program momentarily
+ * @param num_cars amount of cars in the simulation
+ * @param seed chosen seed
+ * @param top probability of a car spawning from the top
+ * @param bottom probability of a car spawning from the bottom
+ * @param left probability of a car spawning from the left
+ * @param right probability of a car spawning from the right
  * @return FALSE if the user decides to exit the program, if not then TRUE
  */
 int stop_options(struct CAR cars[], int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop, int num_cars, int seed, int top, int bottom, int left, int right);
 
 
+/**
+ * This function asks the user whether he wants to load the data from file, handles response
+ * @param from_file flag that is passed back to the caller to inform about the user decision
+ */
 void ask_to_load_from_file(int *from_file);
 
 #endif //SYMULACJASKRZYZOWANIA_FUNCTIONS_H
