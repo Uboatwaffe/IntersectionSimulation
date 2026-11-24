@@ -7,6 +7,10 @@
 #include "defines.c"
 #include "functions.h"
 
+/**
+ * This program in its 14/14pt version has been finished on 24/11/2026
+ * @author Maciej Piątek
+ */
 
 
 
