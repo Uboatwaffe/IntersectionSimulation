@@ -48,7 +48,7 @@ int main(void) {
     ask_to_load_from_file(&from_file);
 
     if (from_file == TRUE) {
-        load_from_file(&carsCount, &seed, &stop_every_iteration, &top, &down, &left, &right);
+        load_from_file(cars, &carsCount, &seed, &stop_every_iteration, &top, &down, &left, &right);
     } else {
         get_user_decisions(&stop_every_iteration, &seed, &top, &down, &left, &right);
     }
@@ -74,7 +74,7 @@ int main(void) {
 
 
         if (stop == TRUE) {
-            if (stop_options(&manual, &stop_every_iteration, &stop, carsCount, seed, top, down, left, right) == FALSE) {
+            if (stop_options(cars, &manual, &stop_every_iteration, &stop, carsCount, seed, top, down, left, right) == FALSE) {
                 break;
             };
         }

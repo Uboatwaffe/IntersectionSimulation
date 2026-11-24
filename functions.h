@@ -175,7 +175,7 @@ void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *dow
  * @param stop flag that stops the program momentarily
  * @return FALSE if the user decides to exit the program, if not then TRUE
  */
-int stop_options(int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop, int num_cars, int seed, int top, int bottom, int left, int right);
+int stop_options(struct CAR cars[], int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop, int num_cars, int seed, int top, int bottom, int left, int right);
 
 
 void ask_to_load_from_file(int *from_file);

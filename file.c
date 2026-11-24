@@ -7,32 +7,6 @@
 #include "functions.h"
 #include "defines.c"
 
-struct GAME {
-    struct CAR cars[MAX_CARS];
-    int num_cars;
-    int seed;
-    int manual;
-    int top_prob;
-    int bottom_prob;
-    int left_prob;
-    int right_prob;
-};
-
-struct GAME create_save_object(int num_cars, int seed, int manual, int top_prob, int bottom_prob, int left_prob,
-                                int right_prob) {
-    struct GAME object;
-
-    object.num_cars = num_cars;
-    object.seed = seed;
-    object.manual = manual;
-    object.top_prob = top_prob;
-    object.bottom_prob = bottom_prob;
-    object.left_prob = left_prob;
-    object.right_prob = right_prob;
-
-    return object;
-}
-
 
 
 int save_to_file(struct CAR cars[], int num_cars, int seed, int manual, int top_prob, int bottom_prob, int left_prob, int right_prob) {
@@ -51,10 +25,9 @@ int save_to_file(struct CAR cars[], int num_cars, int seed, int manual, int top_
     fprintf(file, "%d\n", right_prob);
 
     for (int i = 0; i < num_cars; i++) {
-        fprintf(file, "%s\n", "next_car");
         fprintf(file, "%d\n", cars[i].direction);
         fprintf(file, "%d\n", cars[i].lane);
-        fprintf(file, "%ld\n", cars[i].start);
+        fprintf(file, "%ld\n", time(NULL) - cars[i].start);
         fprintf(file, "%s\n", cars[i].car);
     }
 
@@ -67,7 +40,7 @@ void inform_about_error_in_file() {
     printf("There is an error in the file!");
 }
 
-void load_from_file(int *num_cars, int* seed, int* stop_every_iteration, int* top, int* down, int* left, int* right) {
+void load_from_file(struct CAR cars[], int *num_cars, int* seed, int* stop_every_iteration, int* top, int* down, int* left, int* right) {
     FILE *file = fopen(FILE_PATH, "r");
 
     if (file == NULL) {

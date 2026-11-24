@@ -380,7 +380,7 @@ void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *dow
  * @param stop flag that stops the program momentarily
  * @return FALSE if the user decides to exit the program, if not then TRUE
  */
-int stop_options(int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop, int num_cars, int seed, int top, int bottom, int left, int right) {
+int stop_options(struct CAR cars[], int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop, int num_cars, int seed, int top, int bottom, int left, int right) {
     char response;
 
     printf("\n\nYou have stopped the program, what do you want to do?\n");
@@ -388,7 +388,7 @@ int stop_options(int *manual, int *stop_every_iteration, volatile sig_atomic_t *
 
     scanf(" %c", &response);
     if (response == 's' || response == 'S') {
-        if (!save_to_file(num_cars, seed, *manual, top, bottom, left, right)) {
+        if (!save_to_file(cars, num_cars, seed, *manual, top, bottom, left, right)) {
             system("clear");
             printf("Saving to the file was interrupted!\n");
             sleep(INTERVAL);
