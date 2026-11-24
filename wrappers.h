@@ -128,7 +128,8 @@ int short_stop_options(int *stop_every_iteration, int *manual);
  * @param carsCount pointer to amount of cars in this simulation
  * @param command UP & DOWN or LEFT & RIGHT (which directions are permitted to go)
  * @param mid_phase flag that tells the program whether to paint everything as it is or do the animation
+ * @param current_interval information about how many intervals there have been
  */
-void print_whole_screen(struct CAR cars[], int *carsCount, int command, int mid_phase);
+void print_whole_screen(struct CAR cars[], int *carsCount, int command, int mid_phase, int current_interval);
 
 #endif //SYMULACJASKRZYZOWANIA_WRAPPERS_H

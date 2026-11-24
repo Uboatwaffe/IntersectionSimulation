@@ -143,8 +143,9 @@ int update_main_array(struct CAR cars[], int oldCount, int up, int down, int lef
  * @param carsCount amount of the cars in the simulation
  * @param interval current delay between showing new drawing
  * @param cars_per_interval amount of cars that are permitted to cross the intersection during each direction change
+ * @param current_interval number of the current interval
  */
-void print_small_statistics(int carsCount, int interval, int cars_per_interval);
+void print_small_statistics(int carsCount, int interval, int cars_per_interval, int current_interval);
 
 
 /**
@@ -174,6 +175,7 @@ void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *dow
 
 /**
  * This function lets the user decide what to do (its called when he stops the simulation)
+ * @param cars array that contains every car in the simulation
  * @param manual flag that indicates whether the program was exited by a human or not
  * @param stop_every_iteration flag that stops the simulation every change of signal
  * @param stop flag that stops the program momentarily

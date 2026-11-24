@@ -12,7 +12,7 @@
  * @param lanes - how many lanes there are
  * @param oncomingCars - array of cars that come from the opposite direction
  */
-static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes, struct CAR oncomingCars[]) {
+static void intersection_vertical_top(const struct CAR cars[], const int num_cars, const int lanes, struct CAR oncomingCars[]) {
     int lines_shown = 0;
     int* last_shown = malloc(sizeof(int) * lanes);
     int done = FALSE;
@@ -129,7 +129,7 @@ static void intersection_vertical_top(struct CAR cars[], int num_cars, int lanes
  * @param lanes - amount of lanes to be generated
  * @param oncomingCars - array of cars that come from opposite direction
  */
-static void intersection_vertical_bottom(struct CAR cars[], int num_cars, int lanes, struct CAR oncomingCars[]) {
+static void intersection_vertical_bottom(const struct CAR cars[], const int num_cars, const int lanes, struct CAR oncomingCars[]) {
     int lines_shown = 0;
     int* last_shown = malloc(sizeof(int) * lanes);
 
@@ -228,7 +228,7 @@ static void intersection_vertical_bottom(struct CAR cars[], int num_cars, int la
  * @param num_oncoming - amount of cars coming from opposite direction
  * @param command - signal that determines which directions are permitted to cross
  */
-static void print_intersection_horizontal_top(struct CAR cars[], int num_cars, int lanes, struct CAR oncomingCars[], int num_oncoming, int command) {
+static void print_intersection_horizontal_top(const struct CAR cars[], const int num_cars, const int lanes, struct CAR oncomingCars[], const int num_oncoming, const int command) {
     int* lanes_spacings = malloc(sizeof(int) * lanes);
     int already_shown = 0;
 
@@ -301,11 +301,10 @@ static void print_intersection_horizontal_top(struct CAR cars[], int num_cars, i
  * @param num_oncoming - amount of cars coming from opposite direction
  * @param command - signal that determines which directions are permitted to cross
  */
-static void print_intersection_horizontal_bottom(struct CAR cars[], int num_cars, int lanes, struct CAR oncomingCars[], int num_oncoming, int command) {
+static void print_intersection_horizontal_bottom(const struct CAR cars[], const int num_cars, const int lanes, struct CAR oncomingCars[], const int num_oncoming, const int command) {
     int* lanes_spacings = malloc(sizeof(int) * lanes);
     int* last_shown = malloc(sizeof(int) * lanes);
     int already_shown = 0;
-    int done = FALSE;
 
     if (lanes > 0 && lanes_spacings == NULL) {
         printf("Not enough memory for determining which lanes are occupied (print.c) -> print_intersection_horizontal()\n");
@@ -343,7 +342,7 @@ static void print_intersection_horizontal_bottom(struct CAR cars[], int num_cars
             print_empty_car();
         }
 
-        int cars_in_current_lane = lanes_spacings[lane];
+        const int cars_in_current_lane = lanes_spacings[lane];
 
         // Skips over cars that are 'out of bound' (more cars than shown spaces)
         for (int k = 0; k < cars_in_current_lane - CARS_SHOWN; k++) {
@@ -396,7 +395,7 @@ static void print_intersection_horizontal_bottom(struct CAR cars[], int num_cars
  * @param num_oncoming - amount of cars coming from opposite direction
  * @param command - signal that determines which directions are permitted to cross
  */
-void print_intersection_horizontal(struct CAR cars[], int num_cars, int top, int lanes, struct CAR carsOncoming[], int num_oncoming, int command) {
+void print_intersection_horizontal(const struct CAR cars[], const int num_cars, const int top, const int lanes, struct CAR carsOncoming[], const int num_oncoming, const int command) {
     top ? print_intersection_horizontal_top(cars, num_cars, lanes, carsOncoming, num_oncoming, command) : print_intersection_horizontal_bottom(cars, num_cars, lanes, carsOncoming, num_oncoming, command);
 }
 
@@ -409,7 +408,7 @@ void print_intersection_horizontal(struct CAR cars[], int num_cars, int top, int
  * @param lanes - amount of lanes to be generated
  * @param oncomingCars - array of cars coming from opposite direction
  */
-void print_intersection_vertical(struct CAR cars[], int num_cars, int top, int lanes, struct CAR oncomingCars[]) {
+void print_intersection_vertical(const struct CAR cars[], const int num_cars, const int top, const int lanes, struct CAR oncomingCars[]) {
     top ? intersection_vertical_top(cars, num_cars, lanes, oncomingCars) : intersection_vertical_bottom(cars, num_cars, lanes, oncomingCars);
 }
 
@@ -436,7 +435,7 @@ void print_intersection_vertical(struct CAR cars[], int num_cars, int top, int l
  * @param lanes - amount of lanes to be generated
  * @param command - signal that tells the simulation which directions are allowed to cross
  */
-static void print_intersection(const struct CAR cars[], const int *carsCount, int lanes, int command) {
+static void print_intersection(const struct CAR cars[], const int *carsCount, const int lanes, const int command) {
     int up = 0, down = 0, left = 0, right = 0;
 
     // counts how many cars are coming from each direction
@@ -473,13 +472,16 @@ static void print_intersection(const struct CAR cars[], const int *carsCount, in
     if (carsUp == NULL && up > 0) {
         printf("Dont have memory for top cars (main.c) -> print_intersection()\n");
         exit(1);
-    } else if (left > 0 && carsLeft == NULL ) {
+    }
+    if (left > 0 && carsLeft == NULL ) {
         printf("Dont have memory for left cars (main.c) -> print_intersection()\n");
         exit(1);
-    } else if (right > 0 && carsRight == NULL) {
+    }
+    if (right > 0 && carsRight == NULL) {
         printf("Dont have memory for right cars (main.c) -> print_intersection()\n");
         exit(1);
-    } else if (down > 0 && carsDown == NULL) {
+    }
+    if (down > 0 && carsDown == NULL) {
         printf("Dont have memory for down cars (main.c) -> print_intersection()\n");
         exit(1);
     }
@@ -528,7 +530,7 @@ static void print_intersection(const struct CAR cars[], const int *carsCount, in
  * @param lanes - how many lanes to draw
  * @param command - which directions are currently going through the intersection
  */
-static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int lanes, int command) {
+static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, const int lanes, const int command) {
     int up = 0, down = 0, left = 0, right = 0;
 
     // counts how many cars are coming from each direction
@@ -559,13 +561,16 @@ static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int 
     if (carsUp == NULL && up > 0) {
         printf("Dont have memory for top cars (main.c) -> print_intersection()\n");
         exit(1);
-    } else if (left > 0 && carsLeft == NULL ) {
+    }
+    if (left > 0 && carsLeft == NULL ) {
         printf("Dont have memory for left cars (main.c) -> print_intersection()\n");
         exit(1);
-    } else if (right > 0 && carsRight == NULL) {
+    }
+    if (right > 0 && carsRight == NULL) {
         printf("Dont have memory for right cars (main.c) -> print_intersection()\n");
         exit(1);
-    } else if (down > 0 && carsDown == NULL) {
+    }
+    if (down > 0 && carsDown == NULL) {
         printf("Dont have memory for down cars (main.c) -> print_intersection()\n");
         exit(1);
     }
@@ -592,7 +597,7 @@ static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int 
         }
     }
 
-    int direction = command;
+    const int direction = command;
 
     int indexUP = up;
     int indexDOWN = down;
@@ -679,10 +684,9 @@ int short_stop_options(int *stop_every_iteration, int *manual) {
 
         if (response == 'n' || response == 'N') {
             return FALSE;
-        } else {
-            *stop_every_iteration = FALSE;
-            *manual = FALSE;
         }
+        *stop_every_iteration = FALSE;
+        *manual = FALSE;
     }
     return TRUE;
 }
@@ -695,7 +699,7 @@ int short_stop_options(int *stop_every_iteration, int *manual) {
  * @param command UP & DOWN or LEFT & RIGHT (which directions are permitted to go)
  * @param mid_phase flag that tells the program whether to paint everything as it is or do the animation
  */
-void print_whole_screen(struct CAR cars[], int *carsCount, int command, int mid_phase) {
+void print_whole_screen(struct CAR cars[], int *carsCount, const int command, const int mid_phase, const int current_interval) {
     system("clear");
 
     if (mid_phase == TRUE) {
@@ -706,5 +710,5 @@ void print_whole_screen(struct CAR cars[], int *carsCount, int command, int mid_
     printf("\n");
     display_signal(command);
     printf("\n");
-    print_small_statistics(*carsCount, INTERVAL, CARS_PER_INTERVAL);
+    print_small_statistics(*carsCount, INTERVAL, CARS_PER_INTERVAL, current_interval);
 }

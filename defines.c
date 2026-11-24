@@ -84,22 +84,22 @@
 /**
  * Amount of lanes that the program shall paint
  */
-#define LANES 3
+#define LANES 7
 
 /**
  * The amount of delay in s between every new paint
  */
-#define INTERVAL 2
+#define INTERVAL 3
 
 /**
  * Amount of cars that are permitted to cross the intersection during a direction change
  */
-#define CARS_PER_INTERVAL 2
+#define CARS_PER_INTERVAL 5
 
 /**
  * Amount of cars that are generated on the beginning of the simulation
  */
-#define MAX_CARS_ON_START 50
+#define MAX_CARS_ON_START 150
 
 /**
  * Maximal amount of cars that are permitted to exist in the simulation at a single time
@@ -109,7 +109,7 @@
 /**
  * Amount of cars generated every second interval
  */
-#define MAX_GENERATED_CARS 0
+#define MAX_GENERATED_CARS 10
 
 /**
  * Relative path to the saving location

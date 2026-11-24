@@ -20,7 +20,7 @@
  * @param right_prob probability of a car spawning from the right
  * @return TRUE if successful, if not then FALSE
  */
-int save_to_file(struct CAR cars[], int num_cars, int seed, int manual, int top_prob, int bottom_prob, int left_prob, int right_prob) {
+int save_to_file(struct CAR cars[], const int num_cars, const int seed, const int manual, const int top_prob, const int bottom_prob, const int left_prob, const int right_prob) {
     FILE *file = fopen(FILE_PATH, "w");
 
     if (file == NULL) {

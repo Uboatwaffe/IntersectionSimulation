@@ -59,7 +59,7 @@ void print_horizontal_separator(void) {
  * @param line flag that tells the function whether to paint the visual help or not
  * @param command variables that tells the program which directions are permitted to go
  */
-void print_intersection_empty(int lanes, int line, int command) {
+void print_intersection_empty(const int lanes, const int line, const int command) {
 
     // depending on the current directions that are going displays visual aid
     if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
@@ -81,7 +81,7 @@ void print_intersection_empty(int lanes, int line, int command) {
  * @param command variables that tells the program which directions are permitted to go
  * @param lanes amount of lanes in the current simulation
  */
-void print_horizontal_line_curb(int lanes, int command) {
+void print_horizontal_line_curb(const int lanes, const int command) {
     print_horizontal_curb();
     print_intersection_empty(lanes, FALSE, command);
     print_horizontal_curb();
@@ -94,7 +94,7 @@ void print_horizontal_line_curb(int lanes, int command) {
  * @param lanes amount of lanes in the current simulation
  * @param command variables that tells the program which directions are permitted to go
  */
-void print_horizontal_line_separator(int lanes, int command) {
+void print_horizontal_line_separator(const int lanes, const int command) {
     print_horizontal_separator();
     print_intersection_empty(lanes, FALSE, command);
     print_horizontal_separator();
@@ -105,7 +105,7 @@ void print_horizontal_line_separator(int lanes, int command) {
  * This function prints out which direction are now permitted to cross the intersection
  * @param signal represents the direction from which the traffic will flow
  */
-void display_signal(int signal) {
+void display_signal(const int signal) {
     char *direction;
     switch (signal) {
         case DIRECTION_UP:
@@ -134,7 +134,7 @@ void display_signal(int signal) {
  * @param lanes amount of lanes in the simulation
  * @return new size of cars array
  */
-int remove_first_cars(struct CAR cars[], int carsCount, int direction, int lanes) {
+int remove_first_cars(struct CAR cars[], const int carsCount, const int direction, const int lanes) {
     int *deleted = calloc(lanes, sizeof(int));
 
     if (deleted == NULL && lanes > 0) {
@@ -145,7 +145,7 @@ int remove_first_cars(struct CAR cars[], int carsCount, int direction, int lanes
     int newCount = 0;
 
     for (int i = 0; i < carsCount; i++) {
-        int lane = cars[i].lane;
+        const int lane = cars[i].lane;
 
         if (cars[i].direction == direction && lane >= 0 && lane < lanes && !deleted[lane]) {
             deleted[lane] = 1;
@@ -186,7 +186,7 @@ int remove_first_cars(struct CAR cars[], int carsCount, int direction, int lanes
  * @param lanes amount of lanes in the simulation
  * @return
  */
-int get_first_cars(const struct CAR cars[], struct CAR first_cars[], int carsCount, int lanes) {
+int get_first_cars(const struct CAR cars[], struct CAR first_cars[], const int carsCount, const int lanes) {
     struct CAR* taken_lanes = calloc(lanes, sizeof(struct CAR));
 
     if (taken_lanes == NULL && lanes > 0) {
@@ -236,7 +236,7 @@ int get_first_cars(const struct CAR cars[], struct CAR first_cars[], int carsCou
  * @param carsRight array of cars that are on the right
  * @return new size of the main array
  */
-int update_main_array(struct CAR cars[], int oldCount, int up, int down, int left, int right, const struct CAR carsUp[], const struct CAR carsDown[], const struct CAR carsLeft[], const struct CAR carsRight[]) {
+int update_main_array(struct CAR cars[], const int oldCount, const int up, const int down, const int left, const int right, const struct CAR carsUp[], const struct CAR carsDown[], const struct CAR carsLeft[], const struct CAR carsRight[]) {
     int total = 0;
 
     for (int i = 0; i < up; i++)
@@ -264,14 +264,20 @@ int update_main_array(struct CAR cars[], int oldCount, int up, int down, int lef
  * @param carsCount amount of the cars in the simulation
  * @param interval current delay between showing new drawing
  * @param cars_per_interval amount of cars that are permitted to cross the intersection during each direction change
+ * @param current_interval number of the current interval
  */
-void print_small_statistics(int carsCount, int interval, int cars_per_interval) {
+void print_small_statistics(const int carsCount, const int interval, const int cars_per_interval, const int current_interval) {
     print_spacing();
     printf("Amount of cars in the intersection: %d\n", carsCount);
     print_spacing();
     printf("Current interval: %ds\n", interval);
     print_spacing();
     printf("Amount of cars that are coming through the intersection per interval: %d\n", cars_per_interval);
+
+    if (current_interval != 0) {
+        print_spacing();
+        printf("Current phase is %d out of %d\n", current_interval, CARS_PER_INTERVAL);
+    }
 }
 
 /**
@@ -284,13 +290,13 @@ void print_small_statistics(int carsCount, int interval, int cars_per_interval) 
  * @param right probability of the car spawning on the right
  * @param max id of the car to be created
  */
-void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left, int right, int max) {
+void generate_car(struct CAR cars[], int *carsCount, const int top, const int down, const int left, const int right, const int max) {
     struct CAR demo_car;
     char demo_car_graphic[6];
 
-    int i = max;
+    const int i = max;
 
-    int direction_random = rand() % 100;
+    const int direction_random = rand() % 100;
 
     if (direction_random < top) {
         demo_car.direction = DIRECTION_UP;
@@ -312,13 +318,13 @@ void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left
         demo_car_graphic[2] = (char) ((int) '0' + i);
         demo_car_graphic[3] = 'o';
     } else if ( i < 100) {
-        demo_car_graphic[1] = (char) ((int) '0' + (i / 10));
+        demo_car_graphic[1] = (char) ((int) '0' + i / 10);
         demo_car_graphic[2] = '-';
-        demo_car_graphic[3] = (char) ((int) '0' + (i % 10));
+        demo_car_graphic[3] = (char) ((int) '0' + i % 10);
     } else if ( i < 1000) {
-        demo_car_graphic[1] = (char) ((int) '0' + (i / 100));
-        demo_car_graphic[2] = (char) ((int) '0' + ((i / 10)) % 10);
-        demo_car_graphic[3] = (char) ((int) '0' + (i % 10));
+        demo_car_graphic[1] = (char) ((int) '0' + i / 100);
+        demo_car_graphic[2] = (char) ((int) '0' + i / 10 % 10);
+        demo_car_graphic[3] = (char) ((int) '0' + i % 10);
     }
     demo_car_graphic[0] = '[';
     demo_car_graphic[4] = ']';
@@ -364,9 +370,8 @@ void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *dow
     printf("Do you want to input your own direction probability? [y/n] ");
     scanf(" %c", &response);
 
-    int correct = FALSE;
-
     if (response == 'y' || response == 'Y') {
+        int correct = FALSE;
 
         while (!correct) {
             printf("Top: ");
@@ -391,6 +396,7 @@ void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *dow
 
 /**
  * This function lets the user decide what to do (its called when he stops the simulation)
+ * @param cars array that contains every car in the simulation
  * @param manual flag that indicates whether the program was exited by a human or not
  * @param stop_every_iteration flag that stops the simulation every change of signal
  * @param stop flag that stops the program momentarily
@@ -402,7 +408,7 @@ void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *dow
  * @param right probability of a car spawning from the right
  * @return FALSE if the user decides to exit the program, if not then TRUE
  */
-int stop_options(struct CAR cars[], int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop, int num_cars, int seed, int top, int bottom, int left, int right) {
+int stop_options(struct CAR cars[], int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop, const int num_cars, const int seed, const int top, const int bottom, const int left, const int right) {
     char response;
 
     printf("\n\nYou have stopped the program, what do you want to do?\n");

@@ -31,17 +31,17 @@ float calculate_average_wait_top(const int task, const time_t time) {
     if (task == RESET) {
         average = 0;
         return average;
-    } else if (task == GET) {
+    }
+    if (task == GET) {
         if (counter == 0) {
             return -1;
         }
 
         return average / counter;
-    } else {
-        average += time;
-        counter++;
-        return counter;
     }
+    average += time;
+    counter++;
+    return counter;
 }
 
 
@@ -58,17 +58,17 @@ float calculate_average_wait_bottom(const int task, const time_t time) {
     if (task == RESET) {
         average = 0;
         return average;
-    } else if (task == GET) {
+    }
+    if (task == GET) {
         if (counter == 0) {
             return -1;
         }
 
         return average / counter;
-    } else {
-        average += time;
-        counter++;
-        return counter;
     }
+    average += time;
+    counter++;
+    return counter;
 }
 
 
@@ -85,17 +85,17 @@ float calculate_average_wait_left(const int task, const time_t time) {
     if (task == RESET) {
         average = 0;
         return average;
-    } else if (task == GET) {
+    }
+    if (task == GET) {
         if (counter == 0) {
             return -1;
         }
 
         return average / counter;
-    } else {
-        average += time;
-        counter++;
-        return counter;
     }
+    average += time;
+    counter++;
+    return counter;
 }
 
 
@@ -112,17 +112,17 @@ float calculate_average_wait_right(const int task, const time_t time) {
     if (task == RESET) {
         average = 0;
         return average;
-    } else if (task == GET) {
+    }
+    if (task == GET) {
         if (counter == 0) {
             return -1;
         }
 
         return average / counter;
-    } else {
-        average += time;
-        counter++;
-        return counter;
     }
+    average += time;
+    counter++;
+    return counter;
 }
 
 /**
@@ -131,18 +131,18 @@ float calculate_average_wait_right(const int task, const time_t time) {
  * @param amount amount of cars that have passed
  * @return ADD | GET => amount of cars that have passed ; RESET => 0
  */
-int add_car_top(const int task, int amount) {
+int add_car_top(const int task, const int amount) {
     static int counter = 0;
 
     if (task == RESET) {
         counter = 0;
         return counter;
-    } else if (task == GET) {
-        return counter;
-    } else {
-        counter += amount;
+    }
+    if (task == GET) {
         return counter;
     }
+    counter += amount;
+    return counter;
 }
 
 
@@ -152,18 +152,18 @@ int add_car_top(const int task, int amount) {
  * @param amount amount of cars that have passed
  * @return ADD | GET => amount of cars that have passed ; RESET => 0
  */
-int add_car_bottom(const int task, int amount) {
+int add_car_bottom(const int task, const int amount) {
     static int counter = 0;
 
     if (task == RESET) {
         counter = 0;
         return counter;
-    } else if (task == GET) {
-        return counter;
-    } else {
-        counter += amount;
+    }
+    if (task == GET) {
         return counter;
     }
+    counter += amount;
+    return counter;
 }
 
 
@@ -173,18 +173,18 @@ int add_car_bottom(const int task, int amount) {
  * @param amount amount of cars that have passed
  * @return ADD | GET => amount of cars that have passed ; RESET => 0
  */
-int add_car_left(const int task, int amount) {
+int add_car_left(const int task, int const amount) {
     static int counter = 0;
 
     if (task == RESET) {
         counter = 0;
         return counter;
-    } else if (task == GET) {
-        return counter;
-    } else {
-        counter += amount;
+    }
+    if (task == GET) {
         return counter;
     }
+    counter += amount;
+    return counter;
 }
 
 
@@ -194,18 +194,18 @@ int add_car_left(const int task, int amount) {
  * @param amount amount of cars that have passed
  * @return ADD | GET => amount of cars that have passed ; RESET => 0
  */
-int add_car_right(const int task, int amount) {
+int add_car_right(const int task, int const amount) {
     static int counter = 0;
 
     if (task == RESET) {
         counter = 0;
         return counter;
-    } else if (task == GET) {
-        return counter;
-    } else {
-        counter += amount;
+    }
+    if (task == GET) {
         return counter;
     }
+    counter += amount;
+    return counter;
 }
 
 
@@ -215,19 +215,19 @@ int add_car_right(const int task, int amount) {
  * @param amount new queue length
  * @return ADD | GET => largest queue ; RESET => 0
  */
-int max_queue_top(int task, int amount) {
+int max_queue_top(const int task, int const amount) {
     static int counter = 0;
     if (task == RESET) {
         counter = 0;
         return counter;
-    } else if (task == GET) {
-        return counter;
-    } else {
-        if (amount > counter) {
-            counter = amount;
-        }
+    }
+    if (task == GET) {
         return counter;
     }
+    if (amount > counter) {
+        counter = amount;
+    }
+    return counter;
 }
 
 
@@ -237,19 +237,19 @@ int max_queue_top(int task, int amount) {
  * @param amount new queue length
  * @return ADD | GET => largest queue ; RESET => 0
  */
-int max_queue_bottom(int task, int amount) {
+int max_queue_bottom(const int task, const int amount) {
     static int counter = 0;
     if (task == RESET) {
         counter = 0;
         return counter;
-    } else if (task == GET) {
-        return counter;
-    } else {
-        if (amount > counter) {
-            counter = amount;
-        }
+    }
+    if (task == GET) {
         return counter;
     }
+    if (amount > counter) {
+        counter = amount;
+    }
+    return counter;
 }
 
 
@@ -259,19 +259,19 @@ int max_queue_bottom(int task, int amount) {
  * @param amount new queue length
  * @return ADD | GET => largest queue ; RESET => 0
  */
-int max_queue_left(int task, int amount) {
+int max_queue_left(const int task, const int amount) {
     static int counter = 0;
     if (task == RESET) {
         counter = 0;
         return counter;
-    } else if (task == GET) {
-        return counter;
-    } else {
-        if (amount > counter) {
-            counter = amount;
-        }
+    }
+    if (task == GET) {
         return counter;
     }
+    if (amount > counter) {
+        counter = amount;
+    }
+    return counter;
 }
 
 
@@ -281,19 +281,19 @@ int max_queue_left(int task, int amount) {
  * @param amount new queue length
  * @return ADD | GET => largest queue ; RESET => 0
  */
-int max_queue_right(int task, int amount) {
+int max_queue_right(const int task, const int amount) {
     static int counter = 0;
     if (task == RESET) {
         counter = 0;
         return counter;
-    } else if (task == GET) {
-        return counter;
-    } else {
-        if (amount > counter) {
-            counter = amount;
-        }
+    }
+    if (task == GET) {
         return counter;
     }
+    if (amount > counter) {
+        counter = amount;
+    }
+    return counter;
 }
 
 /**
@@ -304,7 +304,7 @@ int max_queue_right(int task, int amount) {
  * @param left probability of a car spawning on the left
  * @param right probability of a car spawning on the right
  */
-void print_statistics(int manual, int top, int down, int left, int right) {
+void print_statistics(const int manual, const int top, const int down, const int left, const int right) {
     printf("\nSTATISTICS:\n");
     printf("\nUP:\n");
     printf("\tAmount of cars that came from UP: %d\n", add_car_top(GET, 0));

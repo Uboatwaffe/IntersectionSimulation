@@ -76,11 +76,11 @@ int main(void) {
         if (stop == TRUE) {
             if (stop_options(cars, &manual, &stop_every_iteration, &stop, carsCount, seed, top, down, left, right) == FALSE) {
                 break;
-            };
+            }
         }else if (stop_every_iteration == TRUE) {
             if (short_stop_options(&stop_every_iteration, &manual) == FALSE) {
                 break;
-            };
+            }
         }
 
 
@@ -89,12 +89,12 @@ int main(void) {
         else command = DIRECTION_LEFT;
 
         // Prints the intersection with nothing happening
-        print_whole_screen(cars, &carsCount, command, FALSE);
+        print_whole_screen(cars, &carsCount, command, FALSE ,0);
         sleep(INTERVAL);
 
         // Prints the intersection with the cars passing through
         for (int j = 0; j < CARS_PER_INTERVAL && !stop; j++) {
-            print_whole_screen(cars, &carsCount, command, TRUE);
+            print_whole_screen(cars, &carsCount, command, TRUE, j + 1);
             sleep(INTERVAL);
         }
 
