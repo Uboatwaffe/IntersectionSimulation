@@ -73,12 +73,7 @@ void load_from_file(struct CAR cars[], int *num_cars, int* seed, int* stop_every
         error = TRUE;
     }
 
-    if (error == TRUE) {
-        inform_about_error_in_file();
-        exit(2);
-    }
 
-    fclose(file);
 
     *num_cars = num_local;
     *seed = seed_local;
@@ -88,5 +83,36 @@ void load_from_file(struct CAR cars[], int *num_cars, int* seed, int* stop_every
     *left = left_local;
     *right = right_local;
 
-}
+    for (int i = 0; i < num_local; i++) {
+        struct CAR carTemplate = {0};
 
+        if (fscanf(file, " %d", &carTemplate.direction) != 1) {
+            error = TRUE;
+            break;
+        }
+        if (fscanf(file, " %d", &carTemplate.lane) != 1) {
+            error = TRUE;
+            break;
+        }
+        if (fscanf(file, " %ld", &carTemplate.start) != 1) {
+            error = TRUE;
+            break;
+        }
+        if (fscanf(file, " %6s", carTemplate.car) != 1) {
+            error = TRUE;
+            break;
+        }
+
+        carTemplate.start += time(NULL);
+
+        cars[i] = carTemplate;
+    }
+    
+
+    if (error == TRUE) {
+        inform_about_error_in_file();
+        exit(2);
+    }
+
+    fclose(file);
+}

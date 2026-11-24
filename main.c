@@ -40,6 +40,7 @@ int main(void) {
     int i = 0;
     int from_file = FALSE;
     int max = 0;
+    int k = 0;
     struct CAR cars[MAX_CARS];
 
 
@@ -51,15 +52,17 @@ int main(void) {
         load_from_file(cars, &carsCount, &seed, &stop_every_iteration, &top, &down, &left, &right);
     } else {
         get_user_decisions(&stop_every_iteration, &seed, &top, &down, &left, &right);
+
+        for (int j = 0; j < carsCount; j++) {
+            generate_car(cars, &k, top, down, left, right, max);
+            max++;
+        }
     }
 
-    int k = 0;
 
 
-    for (int j = 0; j < carsCount; j++) {
-        generate_car(cars, &k, top, down, left, right, max);
-        max++;
-    }
+
+
 
 
     while (carsCount > 0) {
