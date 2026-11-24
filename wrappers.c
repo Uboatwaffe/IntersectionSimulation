@@ -228,7 +228,7 @@ static void intersection_vertical_bottom(const struct CAR cars[], const int num_
  * @param num_oncoming - amount of cars coming from opposite direction
  * @param command - signal that determines which directions are permitted to cross
  */
-static void print_intersection_horizontal_top(const struct CAR cars[], const int num_cars, const int lanes, struct CAR oncomingCars[], const int num_oncoming, const int command) {
+static void print_intersection_horizontal_top(const struct CAR cars[], const int num_cars, const int lanes, struct CAR oncomingCars[], const int num_oncoming, const int command, const int lines) {
     int* lanes_spacings = malloc(sizeof(int) * lanes);
     int already_shown = 0;
 
@@ -271,7 +271,7 @@ static void print_intersection_horizontal_top(const struct CAR cars[], const int
             print_empty_car();
         }
 
-        print_intersection_empty(lanes, TRUE, command);
+        print_intersection_empty(lanes, lines, command);
 
         // Iterates through the array and if the car matches the current lane prints it
         for (int j = 0; j < num_cars; j++) {
@@ -301,7 +301,7 @@ static void print_intersection_horizontal_top(const struct CAR cars[], const int
  * @param num_oncoming - amount of cars coming from opposite direction
  * @param command - signal that determines which directions are permitted to cross
  */
-static void print_intersection_horizontal_bottom(const struct CAR cars[], const int num_cars, const int lanes, struct CAR oncomingCars[], const int num_oncoming, const int command) {
+static void print_intersection_horizontal_bottom(const struct CAR cars[], const int num_cars, const int lanes, struct CAR oncomingCars[], const int num_oncoming, const int command, const int lines) {
     int* lanes_spacings = malloc(sizeof(int) * lanes);
     int* last_shown = malloc(sizeof(int) * lanes);
     int already_shown = 0;
@@ -362,7 +362,7 @@ static void print_intersection_horizontal_bottom(const struct CAR cars[], const 
             }
         }
 
-        print_intersection_empty(lanes, TRUE, command);
+        print_intersection_empty(lanes, lines, command);
 
         if (num_oncoming > 0) { // if there are none oncoming cars in this lane prints empty car, if not prints it
             if (oncomingCars[lane].start == 0) {
@@ -395,8 +395,8 @@ static void print_intersection_horizontal_bottom(const struct CAR cars[], const 
  * @param num_oncoming - amount of cars coming from opposite direction
  * @param command - signal that determines which directions are permitted to cross
  */
-void print_intersection_horizontal(const struct CAR cars[], const int num_cars, const int top, const int lanes, struct CAR carsOncoming[], const int num_oncoming, const int command) {
-    top ? print_intersection_horizontal_top(cars, num_cars, lanes, carsOncoming, num_oncoming, command) : print_intersection_horizontal_bottom(cars, num_cars, lanes, carsOncoming, num_oncoming, command);
+void print_intersection_horizontal(const struct CAR cars[], const int num_cars, const int top, const int lanes, struct CAR carsOncoming[], const int num_oncoming, const int command, const int lines) {
+    top ? print_intersection_horizontal_top(cars, num_cars, lanes, carsOncoming, num_oncoming, command, lines) : print_intersection_horizontal_bottom(cars, num_cars, lanes, carsOncoming, num_oncoming, command ,lines);
 }
 
 
@@ -509,8 +509,8 @@ static void print_intersection(const struct CAR cars[], const int *carsCount, co
     }
 
     print_intersection_vertical(carsUp, up, TRUE, lanes, NULL);
-    print_intersection_horizontal(carsRight, right, TRUE, lanes, NULL, 0, command);
-    print_intersection_horizontal(carsLeft, left, FALSE, lanes, NULL, 0, command);
+    print_intersection_horizontal(carsRight, right, TRUE, lanes, NULL, 0, command, FALSE);
+    print_intersection_horizontal(carsLeft, left, FALSE, lanes, NULL, 0, command, FALSE);
     print_horizontal_line_curb(lanes, command);
     print_intersection_vertical(carsDown, down, FALSE,lanes, NULL);
 
@@ -641,14 +641,14 @@ static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, cons
 
     if (direction == DIRECTION_UP || direction == DIRECTION_DOWN) {
         print_intersection_vertical(carsUp, indexUP, TRUE, lanes, carsSecond);
-        print_intersection_horizontal(carsRight, indexRIGHT, TRUE, lanes, NULL, 0, command);
-        print_intersection_horizontal(carsLeft, indexLEFT, FALSE, lanes, NULL, 0, command);
+        print_intersection_horizontal(carsRight, indexRIGHT, TRUE, lanes, NULL, 0, command, TRUE);
+        print_intersection_horizontal(carsLeft, indexLEFT, FALSE, lanes, NULL, 0, command, TRUE);
         print_horizontal_line_curb(lanes, command);
         print_intersection_vertical(carsDown, indexDOWN, FALSE, lanes, carsFirst);
     } else {
         print_intersection_vertical(carsUp, indexUP, TRUE, lanes, NULL);
-        print_intersection_horizontal(carsRight, indexRIGHT, TRUE, lanes, carsFirst, num_carsFirst, command);
-        print_intersection_horizontal(carsLeft, indexLEFT, FALSE, lanes, carsSecond, num_carsSecond, command);
+        print_intersection_horizontal(carsRight, indexRIGHT, TRUE, lanes, carsFirst, num_carsFirst, command, TRUE);
+        print_intersection_horizontal(carsLeft, indexLEFT, FALSE, lanes, carsSecond, num_carsSecond, command, TRUE);
         print_horizontal_line_curb(lanes, command);
         print_intersection_vertical(carsDown, indexDOWN, FALSE, lanes, NULL);
     }
