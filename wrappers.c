@@ -699,7 +699,7 @@ int short_stop_options(int *stop_every_iteration, int *manual) {
  * @param command UP & DOWN or LEFT & RIGHT (which directions are permitted to go)
  * @param mid_phase flag that tells the program whether to paint everything as it is or do the animation
  */
-void print_whole_screen(struct CAR cars[], int *carsCount, const int command, const int mid_phase, const int current_interval) {
+void print_whole_screen(struct CAR cars[], int *carsCount, const int command, const int mid_phase, const int current_interval, const int info) {
     system("clear");
 
     if (mid_phase == TRUE) {
@@ -710,5 +710,27 @@ void print_whole_screen(struct CAR cars[], int *carsCount, const int command, co
     printf("\n");
     display_signal(command);
     printf("\n");
-    print_small_statistics(*carsCount, INTERVAL, CARS_PER_INTERVAL, current_interval);
+    if (!info) {
+        print_small_statistics(*carsCount, INTERVAL, CARS_PER_INTERVAL, current_interval);
+    } else {
+        char *direction;
+        switch (command) {
+            case DIRECTION_UP:
+                direction = "UP";
+                break;
+            case DIRECTION_DOWN:
+                direction = "DOWN";
+                break;
+            case DIRECTION_LEFT:
+                direction = "LEFT";
+                break;
+            case DIRECTION_RIGHT:
+                direction = "RIGHT";
+                break;
+            default:
+                direction = "NONE";
+        }
+        print_spacing();
+        printf("There is a privileged car coming from: %s\n", direction);
+    }
 }

@@ -46,6 +46,7 @@ int main(void) {
     int from_file = FALSE;
     int max = 0;
     int k = 0;
+    int info;
     struct CAR cars[MAX_CARS];
 
     // This captures Ctrl+C
@@ -89,16 +90,22 @@ int main(void) {
 
 
         // Simple signal change
-        if (i == 0) command = DIRECTION_UP;
-        else command = DIRECTION_LEFT;
+        command = get_direction(cars, carsCount, i, &info);
 
         // Prints the intersection with nothing happening
-        print_whole_screen(cars, &carsCount, command, FALSE ,0);
+        print_whole_screen(cars, &carsCount, command, FALSE ,0, info);
         sleep(INTERVAL);
+
+        int changed_command = command;
 
         // Prints the intersection with the cars passing through
         for (int j = 0; j < CARS_PER_INTERVAL && !stop; j++) {
-            print_whole_screen(cars, &carsCount, command, TRUE, j + 1);
+            changed_command = get_direction(cars, carsCount, i, &info);
+            if (changed_command != command) {
+                command = changed_command;
+                break;
+            }
+            print_whole_screen(cars, &carsCount, command, TRUE, j + 1, info);
             sleep(INTERVAL);
         }
 

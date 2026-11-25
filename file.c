@@ -39,6 +39,7 @@ int save_to_file(struct CAR cars[], const int num_cars, const int seed, const in
         fprintf(file, "%d\n", cars[i].direction);
         fprintf(file, "%d\n", cars[i].lane);
         fprintf(file, "%ld\n", time(NULL) - cars[i].start);
+        fprintf(file, "%d\n", cars[i].privileged);
         fprintf(file, "%s\n", cars[i].car);
     }
 
@@ -127,6 +128,10 @@ void load_from_file(struct CAR cars[], int *num_cars, int* seed, int* stop_every
             break;
         }
         if (fscanf(file, " %ld", &carTemplate.start) != 1) {
+            error = TRUE;
+            break;
+        }
+        if (fscanf(file, " %d", &carTemplate.privileged) != 1) {
             error = TRUE;
             break;
         }

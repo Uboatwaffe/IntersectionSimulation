@@ -311,24 +311,29 @@ void generate_car(struct CAR cars[], int *carsCount, const int top, const int do
     }
 
     demo_car.lane = rand() % LANES;
+    demo_car.privileged = rand() % 100 == 1 ? TRUE : FALSE;
     demo_car.start = time(NULL);
 
-    if ( i < 10) {
-        demo_car_graphic[1] = 'o';
-        demo_car_graphic[2] = (char) ((int) '0' + i);
-        demo_car_graphic[3] = 'o';
-    } else if ( i < 100) {
-        demo_car_graphic[1] = (char) ((int) '0' + i / 10);
-        demo_car_graphic[2] = '-';
-        demo_car_graphic[3] = (char) ((int) '0' + i % 10);
-    } else if ( i < 1000) {
-        demo_car_graphic[1] = (char) ((int) '0' + i / 100);
-        demo_car_graphic[2] = (char) ((int) '0' + i / 10 % 10);
-        demo_car_graphic[3] = (char) ((int) '0' + i % 10);
+    if (demo_car.privileged == TRUE) {
+        strcpy(demo_car_graphic, "[!!!]");
+    } else {
+        if ( i < 10) {
+            demo_car_graphic[1] = 'o';
+            demo_car_graphic[2] = (char) ((int) '0' + i);
+            demo_car_graphic[3] = 'o';
+        } else if ( i < 100) {
+            demo_car_graphic[1] = (char) ((int) '0' + i / 10);
+            demo_car_graphic[2] = '-';
+            demo_car_graphic[3] = (char) ((int) '0' + i % 10);
+        } else if ( i < 1000) {
+            demo_car_graphic[1] = (char) ((int) '0' + i / 100);
+            demo_car_graphic[2] = (char) ((int) '0' + i / 10 % 10);
+            demo_car_graphic[3] = (char) ((int) '0' + i % 10);
+        }
+        demo_car_graphic[0] = '[';
+        demo_car_graphic[4] = ']';
+        demo_car_graphic[5] = '\0';
     }
-    demo_car_graphic[0] = '[';
-    demo_car_graphic[4] = ']';
-    demo_car_graphic[5] = '\0';
     strcpy(demo_car.car, demo_car_graphic);
 
     cars[*carsCount] = demo_car;
@@ -454,4 +459,25 @@ void ask_to_load_from_file(int *from_file) {
     } else {
         *from_file = FALSE;
     }
+}
+
+/**
+ * This function decides which directions are now permitted to proceed through the intersection
+ * @param cars an array of every car in the simulation
+ * @param numCars amount of cars in 'cars' array
+ * @param phase current phase
+ * @param info info to the system whether there is a privileged car
+ * @return direction signal
+ */
+int get_direction(const CAR cars[], const int numCars, const int phase, int* info) {
+
+    for (int i = 0; i < numCars; i++) {
+        if (cars[i].privileged == TRUE) {
+            *info = TRUE;
+            return cars[i].direction;
+        }
+    }
+
+    *info = FALSE;
+    return phase == 1 ? DIRECTION_LEFT : DIRECTION_UP;
 }

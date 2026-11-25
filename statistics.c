@@ -34,7 +34,7 @@ float calculate_average_wait_top(const int task, const time_t time) {
     }
     if (task == GET) {
         if (counter == 0) {
-            return -1;
+            return 0;
         }
 
         return average / counter;
@@ -61,7 +61,7 @@ float calculate_average_wait_bottom(const int task, const time_t time) {
     }
     if (task == GET) {
         if (counter == 0) {
-            return -1;
+            return 0;
         }
 
         return average / counter;
@@ -88,7 +88,7 @@ float calculate_average_wait_left(const int task, const time_t time) {
     }
     if (task == GET) {
         if (counter == 0) {
-            return -1;
+            return 0;
         }
 
         return average / counter;
@@ -115,7 +115,7 @@ float calculate_average_wait_right(const int task, const time_t time) {
     }
     if (task == GET) {
         if (counter == 0) {
-            return -1;
+            return 0;
         }
 
         return average / counter;

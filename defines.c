@@ -84,12 +84,12 @@
 /**
  * Amount of lanes that the program shall paint
  */
-#define LANES 7
+#define LANES 2
 
 /**
  * The amount of delay in s between every new paint
  */
-#define INTERVAL 3
+#define INTERVAL 1
 
 /**
  * Amount of cars that are permitted to cross the intersection during a direction change

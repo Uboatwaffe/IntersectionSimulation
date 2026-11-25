@@ -32,6 +32,11 @@ struct CAR {
     time_t start;
 
     /**
+     * This field is a flag indicating whether a car enforces change of current direction signal
+     */
+    int privileged;
+
+    /**
      * This field stores the ASCII drawing of this car:
      * [o1o] - id from range 0-9
      * [1-1] - id from range 10-99
@@ -39,6 +44,8 @@ struct CAR {
      */
     char car[6];
 };
+
+typedef struct CAR CAR;
 
 
 /**
@@ -107,7 +114,7 @@ void display_signal(int signal);
  * @param lanes amount of lanes in the simulation
  * @return new size of cars array
  */
-int remove_first_cars(struct CAR cars[], int carsCount, int direction, int lanes);
+int remove_first_cars(CAR cars[], int carsCount, int direction, int lanes);
 
 
 /**
@@ -118,7 +125,7 @@ int remove_first_cars(struct CAR cars[], int carsCount, int direction, int lanes
  * @param lanes amount of lanes in the simulation
  * @return
  */
-int get_first_cars(const struct CAR cars[], struct CAR first_cars[], int carsCount, int lanes);
+int get_first_cars(const CAR cars[], CAR first_cars[], int carsCount, int lanes);
 
 
 /**
@@ -135,7 +142,7 @@ int get_first_cars(const struct CAR cars[], struct CAR first_cars[], int carsCou
  * @param carsRight array of cars that are on the right
  * @return new size of the main array
  */
-int update_main_array(struct CAR cars[], int oldCount, int up, int down, int left, int right, const struct CAR carsUp[], const struct CAR carsDown[], const struct CAR carsLeft[], const struct CAR carsRight[]);
+int update_main_array(CAR cars[], int oldCount, int up, int down, int left, int right, const CAR carsUp[], const CAR carsDown[], const CAR carsLeft[], const CAR carsRight[]);
 
 
 /**
@@ -158,7 +165,7 @@ void print_small_statistics(int carsCount, int interval, int cars_per_interval, 
  * @param right probability of the car spawning on the right
  * @param max id of the car to be created
  */
-void generate_car(struct CAR cars[], int *carsCount, int top, int down, int left, int right, int max);
+void generate_car(CAR cars[], int *carsCount, int top, int down, int left, int right, int max);
 
 
 /**
@@ -187,7 +194,7 @@ void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *dow
  * @param right probability of a car spawning from the right
  * @return FALSE if the user decides to exit the program, if not then TRUE
  */
-int stop_options(struct CAR cars[], int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop, int num_cars, int seed, int top, int bottom, int left, int right);
+int stop_options(CAR cars[], int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop, int num_cars, int seed, int top, int bottom, int left, int right);
 
 
 /**
@@ -195,5 +202,15 @@ int stop_options(struct CAR cars[], int *manual, int *stop_every_iteration, vola
  * @param from_file flag that is passed back to the caller to inform about the user decision
  */
 void ask_to_load_from_file(int *from_file);
+
+
+/**
+ * This function decides which directions are now permitted to proceed through the intersection
+ * @param cars an array of every car in the simulation
+ * @param numCars amount of cars in 'cars' array
+ * @param phase current phase
+ * @return direction signal
+ */
+int get_direction(const CAR cars[], int numCars, int phase, int *info);
 
 #endif //SYMULACJASKRZYZOWANIA_FUNCTIONS_H
