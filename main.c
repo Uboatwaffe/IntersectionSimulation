@@ -33,7 +33,6 @@ static void stop_simulation() {
 
 /**
  * TODO: print cars in the middle of the intersection
- * TODO: check if cars lanes are within the simulation limit
  * This function is the main function
  * @return 0 if everything went correct, 1 if malloc hadn't given the necessary memory, 2 if there is user error
  */
@@ -97,7 +96,7 @@ int main(void) {
         command = get_direction(cars, carsCount, i, &info);
 
         // Prints the intersection with nothing happening
-        print_whole_screen(cars, &carsCount, command, FALSE ,0, info);
+        print_whole_screen(cars, &carsCount, command, FALSE ,0, info, FALSE);
         sleep(INTERVAL);
 
 
@@ -113,7 +112,9 @@ int main(void) {
             }
 
             full_phase++;
-            print_whole_screen(cars, &carsCount, command, TRUE, j + 1, info);
+            print_whole_screen(cars, &carsCount, command, TRUE, j + 1, info, FALSE);
+            sleep(INTERVAL);
+            print_whole_screen(cars, &carsCount, command, FALSE, j + 1, info, TRUE);
             sleep(INTERVAL);
         }
 

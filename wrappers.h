@@ -43,6 +43,16 @@ static void print_intersection_horizontal_top(struct CAR cars[], int num_cars, i
 
 
 /**
+ * This function prints the intersection mid-phase, that is it deletes
+ * the cars and shows them moving through the intersection
+ * @param cars - array of cars at the intersection
+ * @param carsCount - pointer to amount of cars in the array/intersection
+ * @param lanes - how many lanes to draw
+ * @param command - which directions are currently going through the intersection
+ */
+static void print_intersection_mid_phase(CAR cars[], int *carsCount, int lanes, int command);
+
+/**
  * This function draws the bottom of the sides of the intersection
  * Cars are shown on the left
  * @param cars - queuing cars
@@ -109,7 +119,7 @@ static void print_intersection(const struct CAR cars[], const int *carsCount, in
  * @param lanes - how many lanes to draw
  * @param command - which directions are currently going through the intersection
  */
-static void print_intersection_mid_phase(struct CAR cars[], int *carsCount, int lanes, int command);
+static void print_intersection_late_phase(struct CAR cars[], int *carsCount, int lanes, int command);
 
 
 
@@ -131,6 +141,6 @@ int short_stop_options(int *stop_every_iteration, int *manual);
  * @param current_interval information about how many intervals there have been
  * @param phase current phase of simulation
  */
-void print_whole_screen(struct CAR cars[], int *carsCount, int command, int mid_phase, int current_interval, int phase);
+void print_whole_screen(struct CAR cars[], int *carsCount, int command, int mid_phase, int current_interval, int phase, int late_phase);
 
 #endif //SYMULACJASKRZYZOWANIA_WRAPPERS_H
