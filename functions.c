@@ -187,12 +187,6 @@ int remove_first_cars(struct CAR cars[], const int carsCount, const int directio
  * @return
  */
 int get_first_cars(const struct CAR cars[], struct CAR first_cars[], const int carsCount, const int lanes) {
-    struct CAR* taken_lanes = calloc(lanes, sizeof(struct CAR));
-
-    if (taken_lanes == NULL && lanes > 0) {
-        printf("Memory allocation error\n");
-        exit(1);
-    }
 
     int newCount = 0;
     int found = FALSE;
@@ -212,12 +206,8 @@ int get_first_cars(const struct CAR cars[], struct CAR first_cars[], const int c
         if (found == TRUE) {
             newCount++;
             found = FALSE;
-        }else {
-            print_empty_car();
         }
     }
-
-    free(taken_lanes);
     return lanes;
 }
 

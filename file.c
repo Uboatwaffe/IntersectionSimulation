@@ -38,7 +38,7 @@ int save_to_file(struct CAR cars[], const int num_cars, const int seed, const in
     for (int i = 0; i < num_cars; i++) {
         fprintf(file, "%d\n", cars[i].direction);
         fprintf(file, "%d\n", cars[i].lane);
-        fprintf(file, "%ld\n", time(NULL) - cars[i].start);
+        fprintf(file, "%ld\n", cars[i].start);
         fprintf(file, "%d\n", cars[i].privileged);
         fprintf(file, "%s\n", cars[i].car);
     }
@@ -52,7 +52,7 @@ int save_to_file(struct CAR cars[], const int num_cars, const int seed, const in
  * Local function that informs the user the data in the file is corrupted
  */
 void inform_about_error_in_file() {
-    printf("There is an error in the file!");
+    printf("\nThere is an error in the file!");
 }
 
 
@@ -120,18 +120,22 @@ void load_from_file(struct CAR cars[], int *num_cars, int* seed, int* stop_every
         struct CAR carTemplate = {0};
 
         if (fscanf(file, " %d", &carTemplate.direction) != 1) {
+            printf("Direction out of bounds!");
             error = TRUE;
             break;
         }
         if (fscanf(file, " %d", &carTemplate.lane) != 1) {
+            printf("Lane must be an integer!");
             error = TRUE;
             break;
         }
         if (fscanf(file, " %ld", &carTemplate.start) != 1) {
+            printf("Start time must be an integer!");
             error = TRUE;
             break;
         }
         if (fscanf(file, " %d", &carTemplate.privileged) != 1) {
+            printf("Privileged time must be either 0 or a 1!");
             error = TRUE;
             break;
         }
@@ -140,7 +144,11 @@ void load_from_file(struct CAR cars[], int *num_cars, int* seed, int* stop_every
             break;
         }
 
-        carTemplate.start += time(NULL);
+        if (carTemplate.lane >= LANES) {
+            printf("Lane out of bounds!");
+            error = TRUE;
+            break;
+        }
 
         cars[i] = carTemplate;
     }

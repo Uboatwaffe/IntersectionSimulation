@@ -32,6 +32,8 @@ static void stop_simulation() {
 
 
 /**
+ * TODO: print cars in the middle of the intersection
+ * TODO: check if cars lanes are within the simulation limit
  * This function is the main function
  * @return 0 if everything went correct, 1 if malloc hadn't given the necessary memory, 2 if there is user error
  */
@@ -47,6 +49,7 @@ int main(void) {
     int max = 0;
     int k = 0;
     int info;
+    int full_phase = 0;
     struct CAR cars[MAX_CARS];
 
     // This captures Ctrl+C
@@ -67,6 +70,7 @@ int main(void) {
 
 
     while (carsCount > 0) {
+        full_phase = 0;
 
         // Generates specified amount of cars every second cycle
         if (i == 1) {
@@ -96,20 +100,25 @@ int main(void) {
         print_whole_screen(cars, &carsCount, command, FALSE ,0, info);
         sleep(INTERVAL);
 
+
         int changed_command = command;
 
         // Prints the intersection with the cars passing through
-        for (int j = 0; j < CARS_PER_INTERVAL && !stop; j++) {
+        for (int j = 0;(info == TRUE || j < CARS_PER_INTERVAL ) && !stop && changed_command == command; j++) {
             changed_command = get_direction(cars, carsCount, i, &info);
-            if (changed_command != command) {
-                command = changed_command;
+
+            if (command != changed_command) {
+                changed_command = command;
                 break;
             }
+
+            full_phase++;
             print_whole_screen(cars, &carsCount, command, TRUE, j + 1, info);
             sleep(INTERVAL);
         }
 
-        i++;
+        full_phase >= CARS_PER_INTERVAL ? i++ : i;
+
         i %= 2;
     }
 
