@@ -397,9 +397,15 @@ static void print_intersection_horizontal_bottom(const struct CAR cars[], const 
         }
 
         const int cars_in_current_lane = lanes_spacings[lane];
+        int skipping = 0;
+
+        if (skip == TRUE && (command == DIRECTION_RIGHT || command == DIRECTION_LEFT)) {
+            skipping = 1;
+        }
+
 
         // Skips over cars that are 'out of bound' (more cars than shown spaces)
-        for (int k = 0; k < cars_in_current_lane - (CARS_SHOWN + skip); k++) {
+        for (int k = 0; k < cars_in_current_lane - (CARS_SHOWN + skipping); k++) {
             for (int j = num_cars - 1; j >= 0; j--) {
                 if (cars[j].lane == lane && last_shown[lane] > j) {
                     last_shown[lane] = j;

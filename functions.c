@@ -125,7 +125,14 @@ void print_intersection_with_car_left_and_down(int command, CAR cars[], int numC
         for (int i = 0; i < (INTERSECTION_SIZE - 2) / 2 * LANES - LANES + 1; i++) {
             printf("%c", VERTICAL_LINE);
         }
-        printf("%c%s%c", ' ', cars[lane].car, ' ');
+
+        if (cars[lane].start != 0) printf("%c%s%c", ' ', cars[lane].car, ' ');
+        else {
+            for (int i = 0; i < CARS_STRING_SIZE; i++) {
+                printf("%c", VERTICAL_LINE);
+            }
+        }
+        
         for (int i = 0; i < (INTERSECTION_SIZE - 2) / 2 * LANES + LANES + 1; i++) {
             printf("%c", VERTICAL_LINE);
         }
