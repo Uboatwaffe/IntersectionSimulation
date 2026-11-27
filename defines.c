@@ -90,7 +90,7 @@
 /**
  * The amount of delay in s between every new paint
  */
-#define INTERVAL 2
+#define INTERVAL 1
 
 /**
  * Amount of cars that are permitted to cross the intersection during a direction change

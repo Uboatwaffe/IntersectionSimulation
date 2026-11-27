@@ -138,8 +138,9 @@ static void intersection_vertical_top(const CAR cars[], const int num_cars, cons
  * @param lanes - amount of lanes to be generated
  * @param oncomingCars - array of cars that come from opposite direction
  */
-static void intersection_vertical_bottom(const struct CAR cars[], const int num_cars, const int lanes, struct CAR oncomingCars[]) {
+static void intersection_vertical_bottom(const CAR cars[], const int num_cars, const int lanes, CAR oncomingCars[], const int skip) {
     int lines_shown = 0;
+    int done = FALSE;
     int* last_shown = malloc(sizeof(int) * lanes);
 
     if (last_shown == NULL) {
@@ -149,6 +150,12 @@ static void intersection_vertical_bottom(const struct CAR cars[], const int num_
 
     for (int i = 0; i < lanes; i++) {
         last_shown[i] = -1;
+    }
+
+    int skipped = TRUE;
+
+    if (skip == TRUE) {
+        skipped = FALSE;
     }
 
     for (int i = 0; i < CARS_SHOWN; i++) {
@@ -189,7 +196,13 @@ static void intersection_vertical_bottom(const struct CAR cars[], const int num_
 
         printf("%c", VERTICAL_CURB);
 
+
+
         for (int lane = 0; lane < lanes; lane++) {
+            if (skip == TRUE && done == FALSE) {
+                skipped = FALSE;
+            }
+
             int cars_in_current_lane = 0;
 
             // Counts cars in the current lane
@@ -199,14 +212,22 @@ static void intersection_vertical_bottom(const struct CAR cars[], const int num_
                 }
             }
 
+            if (skip == TRUE) {
+                cars_in_current_lane -= 1;
+            }
+
             if (lines_shown >= cars_in_current_lane) { // If the simulation wants to show more lines than there are cars prints an empty car
                 print_empty_car();
             } else { // Prints the cars occupying current lane
                 for (int k = 0; k < num_cars; k++) {
                     if (cars[k].lane == lane && k > last_shown[lane]) {
-                        last_shown[lane] = k;
-                        printf("%c%s%c", ' ', cars[k].car, ' ');
-                        break;
+                        if (skipped == TRUE) {
+                            last_shown[lane] = k;
+                            printf("%c%s%c", ' ', cars[k].car, ' ');
+                            break;
+                        } else {
+                            skipped = TRUE;
+                        }
                     }
                 }
             }
@@ -216,7 +237,7 @@ static void intersection_vertical_bottom(const struct CAR cars[], const int num_
             }
         }
         lines_shown += 1;
-
+        done = TRUE;
 
 
         printf("%c", VERTICAL_CURB);
@@ -451,7 +472,7 @@ void print_intersection_horizontal(const struct CAR cars[], const int num_cars, 
  * @param oncomingCars - array of cars coming from opposite direction
  */
 void print_intersection_vertical(const struct CAR cars[], const int num_cars, const int top, const int lanes, CAR oncomingCars[], const int skip) {
-    top ? intersection_vertical_top(cars, num_cars, lanes, oncomingCars, skip) : intersection_vertical_bottom(cars, num_cars, lanes, oncomingCars);
+    top ? intersection_vertical_top(cars, num_cars, lanes, oncomingCars, skip) : intersection_vertical_bottom(cars, num_cars, lanes, oncomingCars, skip);
 }
 
 
