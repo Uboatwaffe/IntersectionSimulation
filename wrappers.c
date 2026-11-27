@@ -12,7 +12,7 @@
  * @param lanes - how many lanes there are
  * @param oncomingCars - array of cars that come from the opposite direction
  */
-static void intersection_vertical_top(const struct CAR cars[], const int num_cars, const int lanes, struct CAR oncomingCars[]) {
+static void intersection_vertical_top(const CAR cars[], const int num_cars, const int lanes, CAR oncomingCars[], const int skip) {
     int lines_shown = 0;
     int* last_shown = malloc(sizeof(int) * lanes);
     int done = FALSE;
@@ -50,7 +50,7 @@ static void intersection_vertical_top(const struct CAR cars[], const int num_car
 
             } else {
                 if (!done) {
-                    for (int k = 0; k < cars_in_current_lane - CARS_SHOWN; k++) {
+                    for (int k = 0; k < cars_in_current_lane - (CARS_SHOWN + skip); k++) {
 
                         // Iterates over the array from the back and prints the first car that matches the lane
                         for (int j = num_cars - 1; j >= 0; j--) {
@@ -63,12 +63,21 @@ static void intersection_vertical_top(const struct CAR cars[], const int num_car
                     }
                 }
 
-                for (int k = num_cars - 1; k >= 0; k--) {
-                    // prints the cars
-                    if (cars[k].lane == lane && k < last_shown[lane]) {
-                        last_shown[lane] = k;
-                        printf("%c%s%c", ' ', cars[k].car, ' ');
-                        break;
+                int skipping = FALSE;
+
+                if (skip == TRUE && cars_in_current_lane - 1 < CARS_SHOWN - lines_shown) {
+                    print_empty_car();
+                    skipping = TRUE;
+                }
+
+                if (skipping == FALSE) {
+                    for (int k = num_cars - 1; k >= 0; k--) {
+                        // prints the cars
+                        if (cars[k].lane == lane && k < last_shown[lane]) {
+                            last_shown[lane] = k;
+                            printf("%c%s%c", ' ', cars[k].car, ' ');
+                            break;
+                        }
                     }
                 }
             }
@@ -432,8 +441,8 @@ void print_intersection_horizontal(const struct CAR cars[], const int num_cars, 
  * @param lanes - amount of lanes to be generated
  * @param oncomingCars - array of cars coming from opposite direction
  */
-void print_intersection_vertical(const struct CAR cars[], const int num_cars, const int top, const int lanes, struct CAR oncomingCars[]) {
-    top ? intersection_vertical_top(cars, num_cars, lanes, oncomingCars) : intersection_vertical_bottom(cars, num_cars, lanes, oncomingCars);
+void print_intersection_vertical(const struct CAR cars[], const int num_cars, const int top, const int lanes, CAR oncomingCars[], const int skip) {
+    top ? intersection_vertical_top(cars, num_cars, lanes, oncomingCars, skip) : intersection_vertical_bottom(cars, num_cars, lanes, oncomingCars);
 }
 
 
@@ -532,11 +541,11 @@ static void print_intersection(const struct CAR cars[], const int *carsCount, co
         }
     }
 
-    print_intersection_vertical(carsUp, up, TRUE, lanes, NULL);
+    print_intersection_vertical(carsUp, up, TRUE, lanes, NULL, FALSE);
     print_intersection_horizontal(carsRight, right, TRUE, lanes, NULL, 0, command, FALSE, FALSE, FALSE);
     print_intersection_horizontal(carsLeft, left, FALSE, lanes, NULL, 0, command, FALSE, FALSE, FALSE);
     print_horizontal_line_curb(lanes, command);
-    print_intersection_vertical(carsDown, down, FALSE,lanes, NULL);
+    print_intersection_vertical(carsDown, down, FALSE,lanes, NULL, FALSE);
 
     free(carsUp);
     free(carsDown);
@@ -659,17 +668,17 @@ static void print_intersection_mid_phase(CAR cars[], int *carsCount, const int l
     *carsCount = update_main_array(cars, *carsCount, indexUP, indexDOWN, indexLEFT, indexRIGHT, carsUp, carsDown, carsLeft, carsRight);
 
     if (direction == DIRECTION_UP || direction == DIRECTION_DOWN) {
-        print_intersection_vertical(carsUp, indexUP, TRUE, lanes, carsSecond);
+        print_intersection_vertical(carsUp, indexUP, TRUE, lanes, carsSecond, TRUE);
         print_intersection_horizontal(carsRight, indexRIGHT, TRUE, lanes, carsFirst, num_carsFirst, command, TRUE, TRUE, TRUE);
         print_intersection_horizontal(carsLeft, indexLEFT, FALSE, lanes, carsSecond, num_carsSecond, command, TRUE, TRUE, TRUE);
         print_horizontal_line_curb(lanes, command);
-        print_intersection_vertical(carsDown, indexDOWN, FALSE, lanes, carsFirst);
+        print_intersection_vertical(carsDown, indexDOWN, FALSE, lanes, carsFirst, TRUE);
     } else {
-        print_intersection_vertical(carsUp, indexUP, TRUE, lanes, NULL);
+        print_intersection_vertical(carsUp, indexUP, TRUE, lanes, NULL, FALSE);
         print_intersection_horizontal(carsRight, indexRIGHT, TRUE, lanes, carsFirst, num_carsFirst, command, TRUE, TRUE, TRUE);
         print_intersection_horizontal(carsLeft, indexLEFT, FALSE, lanes, carsSecond, num_carsSecond, command, TRUE, TRUE, TRUE);
         print_horizontal_line_curb(lanes, command);
-        print_intersection_vertical(carsDown, indexDOWN, FALSE, lanes, NULL);
+        print_intersection_vertical(carsDown, indexDOWN, FALSE, lanes, NULL, FALSE);
     }
 
     free(carsFirst);
@@ -800,17 +809,17 @@ static void print_intersection_late_phase(CAR cars[], int *carsCount, const int 
     *carsCount = update_main_array(cars, *carsCount, indexUP, indexDOWN, indexLEFT, indexRIGHT, carsUp, carsDown, carsLeft, carsRight);
 
     if (direction == DIRECTION_UP || direction == DIRECTION_DOWN) {
-        print_intersection_vertical(carsUp, indexUP, TRUE, lanes, carsSecond);
+        print_intersection_vertical(carsUp, indexUP, TRUE, lanes, carsSecond, FALSE);
         print_intersection_horizontal(carsRight, indexRIGHT, TRUE, lanes, NULL, 0, command, TRUE, FALSE, FALSE);
         print_intersection_horizontal(carsLeft, indexLEFT, FALSE, lanes, NULL, 0, command, TRUE, FALSE, FALSE);
         print_horizontal_line_curb(lanes, command);
-        print_intersection_vertical(carsDown, indexDOWN, FALSE, lanes, carsFirst);
+        print_intersection_vertical(carsDown, indexDOWN, FALSE, lanes, carsFirst, FALSE);
     } else {
-        print_intersection_vertical(carsUp, indexUP, TRUE, lanes, NULL);
+        print_intersection_vertical(carsUp, indexUP, TRUE, lanes, NULL, FALSE);
         print_intersection_horizontal(carsRight, indexRIGHT, TRUE, lanes, carsFirst, num_carsFirst, command, TRUE, FALSE, FALSE);
         print_intersection_horizontal(carsLeft, indexLEFT, FALSE, lanes, carsSecond, num_carsSecond, command, TRUE, FALSE, FALSE);
         print_horizontal_line_curb(lanes, command);
-        print_intersection_vertical(carsDown, indexDOWN, FALSE, lanes, NULL);
+        print_intersection_vertical(carsDown, indexDOWN, FALSE, lanes, NULL, FALSE);
     }
 
     free(carsFirst);
