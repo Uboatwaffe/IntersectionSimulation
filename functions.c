@@ -129,6 +129,21 @@ void print_intersection_with_car_left_and_down(int command, CAR cars[], int numC
         for (int i = 0; i < (INTERSECTION_SIZE - 2) / 2 * LANES + LANES + 1; i++) {
             printf("%c", VERTICAL_LINE);
         }
+    } else if (command == DIRECTION_UP || command == DIRECTION_DOWN) {
+        printf("%c", ' ');
+
+        for (int i = 1; i < ((INTERSECTION_SIZE - 1) / 2) * LANES + LANES + 1; i++) {
+            if (i % 8 == 3 || i % 8 == 5) printf("%c", VERTICAL_LINE);
+            else printf("%c", ' ');
+        }
+
+        for (int i = 0; i < LANES; i++) {
+            if (cars[i].start != 0 && lane == 0) printf("%c%s%c", ' ', cars[i].car, ' ');
+            else {
+                printf("%s", "  : :  ");
+            }
+            printf("%c", ' ');
+        }
     }
 }
 

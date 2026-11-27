@@ -401,6 +401,8 @@ static void print_intersection_horizontal_bottom(const struct CAR cars[], const 
         } else {
             if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
                 print_intersection_with_car_left_and_down(command, oncomingCars, num_cars, lane, NULL);
+            } else {
+                print_intersection_with_car_left_and_down(command, oncomingCars, num_cars, lane, NULL);
             }
         }
 
@@ -675,7 +677,7 @@ static void print_intersection_mid_phase(CAR cars[], int *carsCount, const int l
     *carsCount = update_main_array(cars, *carsCount, indexUP, indexDOWN, indexLEFT, indexRIGHT, carsUp, carsDown, carsLeft, carsRight);
 
     if (direction == DIRECTION_UP || direction == DIRECTION_DOWN) {
-        print_intersection_vertical(carsUp, indexUP, TRUE, lanes, carsSecond, TRUE);
+        print_intersection_vertical(carsUp, indexUP, TRUE, lanes, NULL, TRUE);
         print_intersection_horizontal(carsRight, indexRIGHT, TRUE, lanes, carsFirst, num_carsFirst, command, TRUE, TRUE, TRUE);
         print_intersection_horizontal(carsLeft, indexLEFT, FALSE, lanes, carsSecond, num_carsSecond, command, TRUE, TRUE, TRUE);
         print_horizontal_line_curb(lanes, command);
