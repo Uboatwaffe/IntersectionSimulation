@@ -286,9 +286,9 @@ static void print_intersection_horizontal_top(const CAR cars[], const int num_ca
             print_intersection_empty(lanes, lines, command);
         } else {
             if (command == DIRECTION_RIGHT || command == DIRECTION_LEFT) {
-                print_intersection_with_car_right_and_down(lines, command, oncomingCars, num_oncoming, i, NULL);
+                print_intersection_with_car_right_and_up(lines, command, oncomingCars, num_oncoming, i, NULL);
             } else {
-                print_intersection_with_car_right_and_down(lines, command, oncomingCars, num_oncoming, i, oncomingCars);
+                print_intersection_with_car_right_and_up(lines, command, oncomingCars, num_oncoming, i, oncomingCars);
 
             }
         }
@@ -334,7 +334,7 @@ static void print_intersection_horizontal_top(const CAR cars[], const int num_ca
  * @param num_oncoming - amount of cars coming from opposite direction
  * @param command - signal that determines which directions are permitted to cross
  */
-static void print_intersection_horizontal_bottom(const struct CAR cars[], const int num_cars, const int lanes, struct CAR oncomingCars[], const int num_oncoming, const int command, const int lines) {
+static void print_intersection_horizontal_bottom(const struct CAR cars[], const int num_cars, const int lanes, CAR oncomingCars[], const int num_oncoming, const int command, const int lines, const int mid, const int skip) {
     int* lanes_spacings = malloc(sizeof(int) * lanes);
     int* last_shown = malloc(sizeof(int) * lanes);
     int already_shown = 0;
@@ -395,9 +395,15 @@ static void print_intersection_horizontal_bottom(const struct CAR cars[], const 
             }
         }
 
-        print_intersection_empty(lanes, lines, command);
+        if (mid == FALSE) {
+            print_intersection_empty(lanes, lines, command);
+        } else {
+            if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
+                print_intersection_with_car_left_and_down(command, oncomingCars, num_cars, lane, NULL);
+            }
+        }
 
-        if (num_oncoming > 0) { // if there are none oncoming cars in this lane prints empty car, if not prints it
+        if (num_oncoming > 0 && mid == FALSE) { // if there are none oncoming cars in this lane prints empty car, if not prints it
             if (oncomingCars[lane].start == 0) {
                 print_empty_car();
             } else {
@@ -429,7 +435,7 @@ static void print_intersection_horizontal_bottom(const struct CAR cars[], const 
  * @param command - signal that determines which directions are permitted to cross
  */
 void print_intersection_horizontal(const struct CAR cars[], const int num_cars, const int top, const int lanes, CAR carsOncoming[], const int num_oncoming, const int command, const int lines, const int mid, const int skip) {
-    top ? print_intersection_horizontal_top(cars, num_cars, lanes, carsOncoming, num_oncoming, command, lines, mid, skip) : print_intersection_horizontal_bottom(cars, num_cars, lanes, carsOncoming, num_oncoming, command ,lines);
+    top ? print_intersection_horizontal_top(cars, num_cars, lanes, carsOncoming, num_oncoming, command, lines, mid, skip) : print_intersection_horizontal_bottom(cars, num_cars, lanes, carsOncoming, num_oncoming, command ,lines, mid, skip);
 }
 
 
