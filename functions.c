@@ -76,10 +76,10 @@ void print_intersection_empty(const int lanes, const int line, const int command
 }
 
 
-void print_intersection_with_car(int line, int command, CAR cars[], int numCars, int lane) {
+void print_intersection_with_car_right_and_down(int line, int command, CAR cars[], int numCars, int lane, CAR downComing[]) {
 
-    // only supports left and right directions
-    if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
+    // only supports right direction
+    if (command == DIRECTION_RIGHT || command == DIRECTION_LEFT) {
         for (int i = 0; i < ((INTERSECTION_SIZE - 1) / 2) * LANES + LANES + 1; i++) {
             printf("%c", VERTICAL_LINE);
         }
@@ -100,6 +100,22 @@ void print_intersection_with_car(int line, int command, CAR cars[], int numCars,
             }
         }
         printf("%c", VERTICAL_LINE);
+    } else if (command == DIRECTION_DOWN || command == DIRECTION_UP) {
+        printf("%c", ' ');
+
+        for (int i = 0; i < LANES; i++) {
+            if (cars[i].start != 0 && lane == LANES - 1) printf("%c%s%c", ' ', cars[i].car, ' ');
+            else {
+                printf("%s", "  : :  ");
+            }
+            printf("%c", ' ');
+        }
+
+        for (int i = 1; i < ((INTERSECTION_SIZE - 1) / 2) * LANES + LANES + 1; i++) {
+            if (i % 8 == 3 || i % 8 == 5) printf("%c", VERTICAL_LINE);
+            else printf("%c", ' ');
+        }
+
     }
 }
 
