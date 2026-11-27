@@ -378,7 +378,7 @@ static void print_intersection_horizontal_bottom(const struct CAR cars[], const 
         const int cars_in_current_lane = lanes_spacings[lane];
 
         // Skips over cars that are 'out of bound' (more cars than shown spaces)
-        for (int k = 0; k < cars_in_current_lane - CARS_SHOWN; k++) {
+        for (int k = 0; k < cars_in_current_lane - (CARS_SHOWN + skip); k++) {
             for (int j = num_cars - 1; j >= 0; j--) {
                 if (cars[j].lane == lane && last_shown[lane] > j) {
                     last_shown[lane] = j;
@@ -387,9 +387,10 @@ static void print_intersection_horizontal_bottom(const struct CAR cars[], const 
             }
         }
 
+
         // Prints the cars in this lane
         for (int j = num_cars - 1; j >= 0; j--) {
-            if (cars[j].lane == lane && j < last_shown[lane]) {
+            if (cars[j].lane == lane && j < last_shown[lane] && already_shown < CARS_SHOWN) {
                 already_shown += 1;
                 printf("%c%s%c", ' ', cars[j].car, ' ');
             }
