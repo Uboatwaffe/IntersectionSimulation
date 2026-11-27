@@ -76,6 +76,35 @@ void print_intersection_empty(const int lanes, const int line, const int command
 }
 
 
+void print_intersection_with_car(int line, int command, CAR cars[], int numCars, int lane) {
+
+    // only supports left and right directions
+    if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
+        for (int i = 0; i < ((INTERSECTION_SIZE - 1) / 2) * LANES + LANES + 1; i++) {
+            printf("%c", VERTICAL_LINE);
+        }
+
+
+        if (cars[lane].start != 0) printf("%c%s%c", ' ', cars[lane].car, ' ');
+        else {
+            for (int i = 0; i < CARS_STRING_SIZE; i++) {
+                printf("%c", VERTICAL_LINE);
+            }
+        }
+
+
+        for (int i = 1; i < LANES; i++) {
+            printf("%c", VERTICAL_LINE);
+            for (int i = 0; i < CARS_STRING_SIZE; i++) {
+                printf("%c", VERTICAL_LINE);
+            }
+        }
+        printf("%c", VERTICAL_LINE);
+    }
+}
+
+
+
 /**
  * This function prints wraps few function, it prints a whole line of curbs interrupted by empty space
  * @param command variables that tells the program which directions are permitted to go

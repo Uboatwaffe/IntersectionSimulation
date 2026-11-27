@@ -204,6 +204,8 @@ int stop_options(CAR cars[], int *manual, int *stop_every_iteration, volatile si
 void ask_to_load_from_file(int *from_file);
 
 
+void print_intersection_with_car(int line, int command, CAR cars[], int numCars, int lane);
+
 /**
  * This function decides which directions are now permitted to proceed through the intersection
  * @param cars an array of every car in the simulation

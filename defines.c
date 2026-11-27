@@ -38,6 +38,7 @@
  * Amount of chars it takes to represent a car
  */
 #define CARS_STRING_SIZE 7
+
 /**
  * Amount of chars it takes to represent the whole intersection
  */
@@ -84,12 +85,12 @@
 /**
  * Amount of lanes that the program shall paint
  */
-#define LANES 2
+#define LANES 4
 
 /**
  * The amount of delay in s between every new paint
  */
-#define INTERVAL 1
+#define INTERVAL 3
 
 /**
  * Amount of cars that are permitted to cross the intersection during a direction change
