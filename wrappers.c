@@ -672,7 +672,7 @@ static void print_intersection_mid_phase(CAR cars[], int *carsCount, const int l
         print_intersection_horizontal(carsRight, indexRIGHT, TRUE, lanes, carsFirst, num_carsFirst, command, TRUE, TRUE, TRUE);
         print_intersection_horizontal(carsLeft, indexLEFT, FALSE, lanes, carsSecond, num_carsSecond, command, TRUE, TRUE, TRUE);
         print_horizontal_line_curb(lanes, command);
-        print_intersection_vertical(carsDown, indexDOWN, FALSE, lanes, carsFirst, TRUE);
+        print_intersection_vertical(carsDown, indexDOWN, FALSE, lanes, NULL, TRUE);
     } else {
         print_intersection_vertical(carsUp, indexUP, TRUE, lanes, NULL, FALSE);
         print_intersection_horizontal(carsRight, indexRIGHT, TRUE, lanes, carsFirst, num_carsFirst, command, TRUE, TRUE, TRUE);
