@@ -8,7 +8,9 @@
 #include "functions.h"
 
 /**
- * This program in its 14/14pt version has been finished on 24/11/2026
+ * This program in its 15/16pt version has been finished on 28/11/2026
+ * I have completed all tasks that required and non-required
+ * From the bonus tasks I have completed privileged cars
  * @author Maciej Piątek
  */
 

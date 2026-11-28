@@ -22,13 +22,11 @@ static void intersection_vertical_top(const CAR cars[], const int num_cars, cons
         printf("Not enough memory for last shown index print.c");
         exit(1);
     }
-
     for (int i = 0; i < lanes; i++) {
         last_shown[i] = num_cars + 1;
     }
 
     printf("\n");
-
 
     for (int i = 0; i < CARS_SHOWN; i++) {
 
@@ -48,11 +46,9 @@ static void intersection_vertical_top(const CAR cars[], const int num_cars, cons
             // If the program wants to show more spaces than there are cars in this lane prints an empty car
             if (cars_in_current_lane < CARS_SHOWN - lines_shown) {
                 print_empty_car();
-
             } else {
                 if (!done) {
                     for (int k = 0; k < cars_in_current_lane - (CARS_SHOWN + skip); k++) {
-
                         // Iterates over the array from the back and prints the first car that matches the lane
                         for (int j = num_cars - 1; j >= 0; j--) {
                             if (cars[j].lane == lane && last_shown[lane] > j) {
@@ -99,7 +95,6 @@ static void intersection_vertical_top(const CAR cars[], const int num_cars, cons
                     printf("%c", VERTICAL_LINE);
                 }
             }
-
         // If there are oncoming cars prints them, if not prints an empty car
         } else if (oncomingCars != NULL){
             for (int lane = 0; lane < lanes; lane++) {
@@ -127,7 +122,6 @@ static void intersection_vertical_top(const CAR cars[], const int num_cars, cons
         done = TRUE;
         printf("%c", VERTICAL_CURB);
         printf("%c", '\n');
-
     }
     free(last_shown);
 }
@@ -150,7 +144,6 @@ static void intersection_vertical_bottom(const CAR cars[], const int num_cars, c
         printf("Not enough memory for last shown index print.c");
         exit(1);
     }
-
     for (int i = 0; i < lanes; i++) {
         last_shown[i] = -1;
     }
@@ -372,12 +365,10 @@ static void print_intersection_horizontal_bottom(const CAR cars[], const int num
     int* last_shown = malloc(sizeof(int) * lanes);
     int already_shown = 0;
 
-
     if ((lanes > 0 && lanes_spacings == NULL) || (last_shown == NULL && lanes > 0)) {
         printf("Not enough memory");
         exit(1);
     }
-
     for (int i = 0; i < lanes; i++) {
         lanes_spacings[i] = 0;
         last_shown[i] = MAX_CARS+1;
@@ -410,7 +401,6 @@ static void print_intersection_horizontal_bottom(const CAR cars[], const int num
         if (skip == TRUE && (command == DIRECTION_RIGHT || command == DIRECTION_LEFT)) {
             skipping = 1;
         }
-
 
         // Skips over cars that are 'out of bound' (more cars than shown spaces)
         for (int k = 0; k < cars_in_current_lane - (CARS_SHOWN + skipping); k++) {
