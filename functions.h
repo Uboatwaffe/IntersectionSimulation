@@ -232,6 +232,14 @@ void print_intersection_with_car_left_and_down(int command, CAR cars[], int lane
 int get_direction(const CAR cars[], int numCars, int phase, int *info);
 
 
+/**
+ * This function return a populated array containing cars from specified direction
+ * @param cars original array of cars
+ * @param carsCount amount of cars in the original array
+ * @param direction direction from which we populate
+ * @param index amount of cars in the new array
+ * @return array of cars from specified direction
+ */
 CAR* populate_array(const CAR cars[], int carsCount, int direction, int* index);
 
 

@@ -563,6 +563,14 @@ int get_direction(const CAR cars[], const int numCars, const int phase, int* inf
 }
 
 
+/**
+ * This function return a populated array containing cars from specified direction
+ * @param cars original array of cars
+ * @param carsCount amount of cars in the original array
+ * @param direction direction from which we populate
+ * @param index amount of cars in the new array
+ * @return array of cars from specified direction
+ */
 CAR* populate_array(const CAR cars[], const int carsCount, const int direction, int* index) {
     int counter = 0;
 

@@ -66,6 +66,7 @@ static void intersection_vertical_top(const CAR cars[], const int num_cars, cons
 
                 int skipping = FALSE;
 
+                // prints a placeholder if this is mid-phase paint
                 if (skip == TRUE && cars_in_current_lane - 1 < CARS_SHOWN - lines_shown) {
                     print_empty_car();
                     skipping = TRUE;
@@ -98,7 +99,9 @@ static void intersection_vertical_top(const CAR cars[], const int num_cars, cons
                     printf("%c", VERTICAL_LINE);
                 }
             }
-        } else if (oncomingCars != NULL){ // If there are oncoming cars prints them, if not prints an empty car
+
+        // If there are oncoming cars prints them, if not prints an empty car
+        } else if (oncomingCars != NULL){
             for (int lane = 0; lane < lanes; lane++) {
                 if (oncomingCars[lane].start != 0) {
                     printf("%c%s%c", ' ', oncomingCars[lane].car, ' ');
@@ -119,8 +122,6 @@ static void intersection_vertical_top(const CAR cars[], const int num_cars, cons
                 }
             }
         }
-
-
 
         lines_shown += 1;
         done = TRUE;
@@ -214,6 +215,7 @@ static void intersection_vertical_bottom(const CAR cars[], const int num_cars, c
                 }
             }
 
+            // tricks the program into thinking there is a car less so the oldest one isn't displayed
             if (skip == TRUE) {
                 cars_in_current_lane -= 1;
             }
@@ -223,6 +225,7 @@ static void intersection_vertical_bottom(const CAR cars[], const int num_cars, c
             } else { // Prints the cars occupying current lane
                 for (int k = 0; k < num_cars; k++) {
                     if (cars[k].lane == lane && k > last_shown[lane]) {
+                        // skips the first car
                         if (skipped == TRUE) {
                             last_shown[lane] = k;
                             printf("%c%s%c", ' ', cars[k].car, ' ');
@@ -240,7 +243,6 @@ static void intersection_vertical_bottom(const CAR cars[], const int num_cars, c
         }
         lines_shown += 1;
         done = TRUE;
-
 
         printf("%c", VERTICAL_CURB);
         printf("%c", '\n');
@@ -311,16 +313,12 @@ static void print_intersection_horizontal_top(const CAR cars[], const int num_ca
         if (mid == FALSE) {
             print_intersection_empty(lanes, lines, command);
         } else {
-            if (command == DIRECTION_RIGHT || command == DIRECTION_LEFT) {
-                print_intersection_with_car_right_and_up(command, oncomingCars, i);
-            } else {
-                print_intersection_with_car_right_and_up(command, oncomingCars, i);
-
-            }
+            print_intersection_with_car_right_and_up(command, oncomingCars, i);
         }
 
+
         if (skip == TRUE && (command == DIRECTION_LEFT || command == DIRECTION_RIGHT)) {
-            // Iterates through the array and if the car matches the current lane prints it
+            // Iterates through the array and if the car matches the current lane prints it, skips the first one!
             for (int j = 0; j < num_cars; j++) {
                 if (cars[j].lane == i && already_shown < CARS_SHOWN) {
                     if (skipped == TRUE) {
@@ -370,16 +368,10 @@ static void print_intersection_horizontal_bottom(const CAR cars[], const int num
 
     // TODO: when there is only one car left it bugs
 
-    if (lanes > 0 && lanes_spacings == NULL) {
-        printf("Not enough memory for determining which lanes are occupied (print.c) -> print_intersection_horizontal()\n");
+    if ((lanes > 0 && lanes_spacings == NULL) || (last_shown == NULL && lanes > 0)) {
+        printf("Not enough memory");
         exit(1);
     }
-
-    if (last_shown == NULL && lanes > 0) {
-        printf("Not enough memory for counting what index was shown last (print.c)");
-        exit(1);
-    }
-
 
     for (int i = 0; i < lanes; i++) {
         lanes_spacings[i] = 0;
@@ -426,8 +418,8 @@ static void print_intersection_horizontal_bottom(const CAR cars[], const int num
         }
 
         // TODO: down sometimes bugs (doesnt display empty car) in middle phase
+        // tricks the program into thinking one of the cars has already been displayed
         if (skip == TRUE && cars_in_current_lane <= CARS_SHOWN - already_shown && (command == DIRECTION_RIGHT || command == DIRECTION_LEFT) && already_shown < CARS_SHOWN - 1) {
-
             already_shown += 1;
             print_empty_car();
         }
@@ -437,7 +429,6 @@ static void print_intersection_horizontal_bottom(const CAR cars[], const int num
             if (cars[j].lane == lane && j < last_shown[lane] && already_shown < CARS_SHOWN) {
                 printf("%c%s%c", ' ', cars[j].car, ' ');
                 already_shown += 1;
-                //printf("%d", already_shown);
             }
         }
 
@@ -445,14 +436,11 @@ static void print_intersection_horizontal_bottom(const CAR cars[], const int num
         if (mid == FALSE) {
             print_intersection_empty(lanes, lines, command);
         } else {
-            if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
-                print_intersection_with_car_left_and_down(command, oncomingCars, lane);
-            } else {
-                print_intersection_with_car_left_and_down(command, oncomingCars, lane);
-            }
+            print_intersection_with_car_left_and_down(command, oncomingCars, lane);
         }
 
-        if (num_oncoming > 0 && mid == FALSE) { // if there are none oncoming cars in this lane prints empty car, if not prints it
+        // if there are none oncoming cars in this lane prints empty car, if not prints it
+        if (num_oncoming > 0 && mid == FALSE) {
             if (oncomingCars[lane].start == 0) {
                 print_empty_car();
             } else {
