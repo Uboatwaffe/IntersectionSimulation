@@ -199,13 +199,12 @@ static void intersection_vertical_bottom(const CAR cars[], const int num_cars, c
 
         printf("%c", VERTICAL_CURB);
 
-
-
         for (int lane = 0; lane < lanes; lane++) {
             if (skip == TRUE && done == FALSE) {
                 skipped = FALSE;
             }
 
+            int printed = FALSE;
             int cars_in_current_lane = 0;
 
             // Counts cars in the current lane
@@ -216,12 +215,13 @@ static void intersection_vertical_bottom(const CAR cars[], const int num_cars, c
             }
 
             // tricks the program into thinking there is a car less so the oldest one isn't displayed
-            if (skip == TRUE) {
+            if (skipped == FALSE) {
                 cars_in_current_lane -= 1;
             }
 
             if (lines_shown >= cars_in_current_lane) { // If the simulation wants to show more lines than there are cars prints an empty car
                 print_empty_car();
+                printed = TRUE;
             } else { // Prints the cars occupying current lane
                 for (int k = 0; k < num_cars; k++) {
                     if (cars[k].lane == lane && k > last_shown[lane]) {
@@ -229,11 +229,18 @@ static void intersection_vertical_bottom(const CAR cars[], const int num_cars, c
                         if (skipped == TRUE) {
                             last_shown[lane] = k;
                             printf("%c%s%c", ' ', cars[k].car, ' ');
+                            printed = TRUE;
                             break;
+                        } else {
+                            last_shown[lane] = k;
+                            skipped = TRUE;
                         }
-                        skipped = TRUE;
                     }
                 }
+            }
+
+            if (printed == FALSE) {
+                print_empty_car();
             }
 
             if (lane < lanes - 1) {
@@ -365,7 +372,6 @@ static void print_intersection_horizontal_bottom(const CAR cars[], const int num
     int* last_shown = malloc(sizeof(int) * lanes);
     int already_shown = 0;
 
-    // TODO: when there is only one car left it bugs
 
     if ((lanes > 0 && lanes_spacings == NULL) || (last_shown == NULL && lanes > 0)) {
         printf("Not enough memory");
@@ -416,7 +422,6 @@ static void print_intersection_horizontal_bottom(const CAR cars[], const int num
             }
         }
 
-        // TODO: down sometimes bugs (doesnt display empty car) in middle phase
         // tricks the program into thinking one of the cars has already been displayed
         if (skip == TRUE && cars_in_current_lane <= CARS_SHOWN - already_shown && (command == DIRECTION_RIGHT || command == DIRECTION_LEFT) && already_shown < CARS_SHOWN) {
             already_shown += 1;

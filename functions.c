@@ -132,8 +132,13 @@ void print_intersection_with_car_right_and_up(int const command, CAR cars[],cons
  */
 void print_intersection_with_car_left_and_down(int const command, CAR cars[], int const lane) {
     if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
-        for (int i = 0; i < (INTERSECTION_SIZE - 2) / 2 * LANES - LANES + 1; i++) {
+        printf("%c", VERTICAL_LINE);
+
+        for (int i = 1; i < LANES; i++) {
             printf("%c", VERTICAL_LINE);
+            for (int j = 0; j < CARS_STRING_SIZE; j++) {
+                printf("%c", VERTICAL_LINE);
+            }
         }
 
         if (cars[lane].start != 0) printf("%c%s%c", ' ', cars[lane].car, ' ');
