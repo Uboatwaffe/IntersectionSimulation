@@ -204,10 +204,22 @@ int stop_options(CAR cars[], int *manual, int *stop_every_iteration, volatile si
 void ask_to_load_from_file(int *from_file);
 
 
-void print_intersection_with_car_right_and_up(int line, int command, CAR cars[], int numCars, int lane, CAR downComing[]);
+/**
+ * This function prints the upper half of the intersection populated with cars
+ * @param command current permitted directions
+ * @param cars an array of cars
+ * @param lane current lane
+ */
+void print_intersection_with_car_right_and_up(int command, CAR cars[], int lane);
 
 
-void print_intersection_with_car_left_and_down(int command, CAR cars[], int numCars, int lane, CAR downComing[]);
+/**
+ * This function prints the lower half of the intersection populated with cars
+ * @param command current permitted directions
+ * @param cars an array of cars
+ * @param lane current lane
+ */
+void print_intersection_with_car_left_and_down(int command, CAR cars[], int lane);
 
 /**
  * This function decides which directions are now permitted to proceed through the intersection

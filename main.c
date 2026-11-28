@@ -32,7 +32,6 @@ static void stop_simulation() {
 
 
 /**
- * TODO: print cars in the middle of the intersection
  * This function is the main function
  * @return 0 if everything went correct, 1 if malloc hadn't given the necessary memory, 2 if there is user error
  */

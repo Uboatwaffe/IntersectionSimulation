@@ -75,8 +75,13 @@ void print_intersection_empty(const int lanes, const int line, const int command
     }
 }
 
-
-void print_intersection_with_car_right_and_up(int line, int command, CAR cars[], int numCars, int lane, CAR downComing[]) {
+/**
+ * This function prints the upper half of the intersection populated with cars
+ * @param command current permitted directions
+ * @param cars an array of cars
+ * @param lane current lane
+ */
+void print_intersection_with_car_right_and_up(int command, CAR cars[], int lane) {
 
     // only supports right direction
     if (command == DIRECTION_RIGHT || command == DIRECTION_LEFT) {
@@ -119,8 +124,13 @@ void print_intersection_with_car_right_and_up(int line, int command, CAR cars[],
     }
 }
 
-
-void print_intersection_with_car_left_and_down(int command, CAR cars[], int numCars, int lane, CAR downComing[]) {
+/**
+ * This function prints the lower half of the intersection populated with cars
+ * @param command current permitted directions
+ * @param cars an array of cars
+ * @param lane current lane
+ */
+void print_intersection_with_car_left_and_down(int command, CAR cars[], int lane) {
     if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
         for (int i = 0; i < (INTERSECTION_SIZE - 2) / 2 * LANES - LANES + 1; i++) {
             printf("%c", VERTICAL_LINE);
@@ -306,7 +316,7 @@ int get_first_cars(const struct CAR cars[], struct CAR first_cars[], const int c
  * @param carsRight array of cars that are on the right
  * @return new size of the main array
  */
-int update_main_array(struct CAR cars[], const int oldCount, const int up, const int down, const int left, const int right, const struct CAR carsUp[], const struct CAR carsDown[], const struct CAR carsLeft[], const struct CAR carsRight[]) {
+int update_main_array(struct CAR cars[], const int oldCount, const int up, const int down, const int left, const int right, const CAR carsUp[], const CAR carsDown[], const CAR carsLeft[], const CAR carsRight[]) {
     int total = 0;
 
     for (int i = 0; i < up; i++)
@@ -360,8 +370,8 @@ void print_small_statistics(const int carsCount, const int interval, const int c
  * @param right probability of the car spawning on the right
  * @param max id of the car to be created
  */
-void generate_car(struct CAR cars[], int *carsCount, const int top, const int down, const int left, const int right, const int max) {
-    struct CAR demo_car;
+void generate_car(CAR cars[], int *carsCount, const int top, const int down, const int left, const int right, const int max) {
+    CAR demo_car;
     char demo_car_graphic[6];
 
     const int i = max;
