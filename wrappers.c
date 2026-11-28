@@ -394,6 +394,7 @@ static void print_intersection_horizontal_bottom(const struct CAR cars[], const 
         // Prints correct amount of empty cars so further prints align with other elements
         for (int k = 0; k < CARS_SHOWN - lanes_spacings[lane]; k++) {
             print_empty_car();
+            already_shown += 1;
         }
 
         const int cars_in_current_lane = lanes_spacings[lane];
@@ -414,14 +415,22 @@ static void print_intersection_horizontal_bottom(const struct CAR cars[], const 
             }
         }
 
+        // TODO: down sometimes bugs (doesnt display empty car) in middle phase
+        if (skip == TRUE && cars_in_current_lane <= CARS_SHOWN - already_shown && (command == DIRECTION_RIGHT || command == DIRECTION_LEFT) && already_shown < CARS_SHOWN - 1) {
+
+            already_shown += 1;
+            print_empty_car();
+        }
 
         // Prints the cars in this lane
         for (int j = num_cars - 1; j >= 0; j--) {
             if (cars[j].lane == lane && j < last_shown[lane] && already_shown < CARS_SHOWN) {
-                already_shown += 1;
                 printf("%c%s%c", ' ', cars[j].car, ' ');
+                already_shown += 1;
+                //printf("%d", already_shown);
             }
         }
+
 
         if (mid == FALSE) {
             print_intersection_empty(lanes, lines, command);
