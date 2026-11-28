@@ -368,6 +368,8 @@ static void print_intersection_horizontal_bottom(const CAR cars[], const int num
     int* last_shown = malloc(sizeof(int) * lanes);
     int already_shown = 0;
 
+    // TODO: when there is only one car left it bugs
+
     if (lanes > 0 && lanes_spacings == NULL) {
         printf("Not enough memory for determining which lanes are occupied (print.c) -> print_intersection_horizontal()\n");
         exit(1);
@@ -526,77 +528,14 @@ void print_intersection_vertical(const CAR cars[], const int num_cars, const int
  * @param command - signal that tells the simulation which directions are allowed to cross
  */
 static void print_intersection(const CAR cars[], const int *carsCount, const int lanes, const int command) {
-    int up = 0, down = 0, left = 0, right = 0;
+    int indexUP, indexDOWN, indexLEFT, indexRIGHT;
 
-    // counts how many cars are coming from each direction
-    for (int i = 0; i < *carsCount; i++) {
-        switch (cars[i].direction) {
-            case DIRECTION_UP:
-                up += 1;
-                break;
-            case DIRECTION_DOWN:
-                down += 1;
-                break;
-            case DIRECTION_LEFT:
-                left += 1;
-                break;
-            case DIRECTION_RIGHT:
-                right += 1;
-                break;
-            default:
-                break;
-        }
-    }
+    CAR* carsUp = populate_array(cars, *carsCount, DIRECTION_UP, &indexUP);
+    CAR* carsDown = populate_array(cars, *carsCount, DIRECTION_DOWN, &indexDOWN);
+    CAR* carsLeft = populate_array(cars, *carsCount, DIRECTION_LEFT, &indexLEFT);
+    CAR* carsRight = populate_array(cars, *carsCount, DIRECTION_RIGHT, &indexRIGHT);
 
-    // Updates the statistics
-    max_queue_right(ADD, right);
-    max_queue_left(ADD, left);
-    max_queue_bottom(ADD, down);
-    max_queue_top(ADD, up);
-
-    CAR* carsUp = malloc( up * sizeof(CAR) );
-    CAR* carsDown = malloc( down * sizeof(CAR) );
-    CAR* carsLeft = malloc( left * sizeof(CAR) );
-    CAR* carsRight = malloc( right * sizeof(CAR) );
-
-    if (carsUp == NULL && up > 0) {
-        printf("Dont have memory for top cars (main.c) -> print_intersection()\n");
-        exit(1);
-    }
-    if (left > 0 && carsLeft == NULL ) {
-        printf("Dont have memory for left cars (main.c) -> print_intersection()\n");
-        exit(1);
-    }
-    if (right > 0 && carsRight == NULL) {
-        printf("Dont have memory for right cars (main.c) -> print_intersection()\n");
-        exit(1);
-    }
-    if (down > 0 && carsDown == NULL) {
-        printf("Dont have memory for down cars (main.c) -> print_intersection()\n");
-        exit(1);
-    }
-
-    int upI = 0, downI = 0, leftI = 0, rightI = 0;
-
-    // Populates the arrays with cars
-    for (int i = 0; i < *carsCount; i++) {
-        switch (cars[i].direction) {
-            case DIRECTION_UP:
-                carsUp[upI++] = cars[i];
-                break;
-            case DIRECTION_DOWN:
-                carsDown[downI++] = cars[i];
-                break;
-            case DIRECTION_LEFT:
-                carsLeft[leftI++] = cars[i];
-                break;
-            case DIRECTION_RIGHT:
-                carsRight[rightI++] = cars[i];
-                break;
-            default:
-                break;
-        }
-    }
+    const int up = indexUP, down = indexDOWN, left = indexLEFT, right = indexRIGHT;
 
     print_intersection_vertical(carsUp, up, TRUE, lanes, NULL, FALSE);
     print_intersection_horizontal(carsRight, right, TRUE, lanes, NULL, 0, command, FALSE, FALSE, FALSE);
@@ -620,79 +559,16 @@ static void print_intersection(const CAR cars[], const int *carsCount, const int
  * @param command - which directions are currently going through the intersection
  */
 static void print_intersection_mid_phase(CAR cars[], int *carsCount, const int lanes, const int command) {
-    int up = 0, down = 0, left = 0, right = 0;
+    int indexUP, indexDOWN, indexLEFT, indexRIGHT;
 
-    // counts how many cars are coming from each direction
-    for (int i = 0; i < *carsCount; i++) {
-        switch (cars[i].direction) {
-            case DIRECTION_UP:
-                up += 1;
-                break;
-            case DIRECTION_DOWN:
-                down += 1;
-                break;
-            case DIRECTION_LEFT:
-                left += 1;
-                break;
-            case DIRECTION_RIGHT:
-                right += 1;
-                break;
-            default:
-                break;
-        }
-    }
+    CAR* carsUp = populate_array(cars, *carsCount, DIRECTION_UP, &indexUP);
+    CAR* carsDown = populate_array(cars, *carsCount, DIRECTION_DOWN, &indexDOWN);
+    CAR* carsLeft = populate_array(cars, *carsCount, DIRECTION_LEFT, &indexLEFT);
+    CAR* carsRight = populate_array(cars, *carsCount, DIRECTION_RIGHT, &indexRIGHT);
 
-    // TODO: extract this into function
-    CAR* carsUp = malloc( up * sizeof(CAR) );
-    CAR* carsDown = malloc( down * sizeof(CAR) );
-    CAR* carsLeft = malloc( left * sizeof(CAR) );
-    CAR* carsRight = malloc( right * sizeof(CAR) );
-
-    if (carsUp == NULL && up > 0) {
-        printf("Dont have memory for top cars (main.c) -> print_intersection()\n");
-        exit(1);
-    }
-    if (left > 0 && carsLeft == NULL ) {
-        printf("Dont have memory for left cars (main.c) -> print_intersection()\n");
-        exit(1);
-    }
-    if (right > 0 && carsRight == NULL) {
-        printf("Dont have memory for right cars (main.c) -> print_intersection()\n");
-        exit(1);
-    }
-    if (down > 0 && carsDown == NULL) {
-        printf("Dont have memory for down cars (main.c) -> print_intersection()\n");
-        exit(1);
-    }
-
-    int upI = 0, downI = 0, leftI = 0, rightI = 0;
-
-    // Populates the arrays with cars
-    for (int i = 0; i < *carsCount; i++) {
-        switch (cars[i].direction) {
-            case DIRECTION_UP:
-                carsUp[upI++] = cars[i];
-                break;
-            case DIRECTION_DOWN:
-                carsDown[downI++] = cars[i];
-                break;
-            case DIRECTION_LEFT:
-                carsLeft[leftI++] = cars[i];
-                break;
-            case DIRECTION_RIGHT:
-                carsRight[rightI++] = cars[i];
-                break;
-            default:
-                break;
-        }
-    }
+    const int up = indexUP, down = indexDOWN, left = indexLEFT, right = indexRIGHT;
 
     const int direction = command;
-
-    int indexUP = up;
-    int indexDOWN = down;
-    int indexLEFT = left;
-    int indexRIGHT = right;
 
     // Array containing oncoming cars
     CAR* carsFirst = calloc(lanes, sizeof(CAR));
@@ -759,78 +635,16 @@ static void print_intersection_mid_phase(CAR cars[], int *carsCount, const int l
  * @param command - which directions are currently going through the intersection
  */
 static void print_intersection_late_phase(CAR cars[], int *carsCount, const int lanes, const int command) {
-    int up = 0, down = 0, left = 0, right = 0;
+    int indexUP, indexDOWN, indexLEFT, indexRIGHT;
 
-    // counts how many cars are coming from each direction
-    for (int i = 0; i < *carsCount; i++) {
-        switch (cars[i].direction) {
-            case DIRECTION_UP:
-                up += 1;
-                break;
-            case DIRECTION_DOWN:
-                down += 1;
-                break;
-            case DIRECTION_LEFT:
-                left += 1;
-                break;
-            case DIRECTION_RIGHT:
-                right += 1;
-                break;
-            default:
-                break;
-        }
-    }
+    CAR* carsUp = populate_array(cars, *carsCount, DIRECTION_UP, &indexUP);
+    CAR* carsDown = populate_array(cars, *carsCount, DIRECTION_DOWN, &indexDOWN);
+    CAR* carsLeft = populate_array(cars, *carsCount, DIRECTION_LEFT, &indexLEFT);
+    CAR* carsRight = populate_array(cars, *carsCount, DIRECTION_RIGHT, &indexRIGHT);
 
-    CAR* carsUp = malloc( up * sizeof(CAR) );
-    CAR* carsDown = malloc( down * sizeof(CAR) );
-    CAR* carsLeft = malloc( left * sizeof(CAR) );
-    CAR* carsRight = malloc( right * sizeof(CAR) );
-
-    if (carsUp == NULL && up > 0) {
-        printf("Dont have memory for top cars (main.c) -> print_intersection()\n");
-        exit(1);
-    }
-    if (left > 0 && carsLeft == NULL ) {
-        printf("Dont have memory for left cars (main.c) -> print_intersection()\n");
-        exit(1);
-    }
-    if (right > 0 && carsRight == NULL) {
-        printf("Dont have memory for right cars (main.c) -> print_intersection()\n");
-        exit(1);
-    }
-    if (down > 0 && carsDown == NULL) {
-        printf("Dont have memory for down cars (main.c) -> print_intersection()\n");
-        exit(1);
-    }
-
-    int upI = 0, downI = 0, leftI = 0, rightI = 0;
-
-    // Populates the arrays with cars
-    for (int i = 0; i < *carsCount; i++) {
-        switch (cars[i].direction) {
-            case DIRECTION_UP:
-                carsUp[upI++] = cars[i];
-                break;
-            case DIRECTION_DOWN:
-                carsDown[downI++] = cars[i];
-                break;
-            case DIRECTION_LEFT:
-                carsLeft[leftI++] = cars[i];
-                break;
-            case DIRECTION_RIGHT:
-                carsRight[rightI++] = cars[i];
-                break;
-            default:
-                break;
-        }
-    }
+    const int up = indexUP, down = indexDOWN, left = indexLEFT, right = indexRIGHT;
 
     const int direction = command;
-
-    int indexUP = up;
-    int indexDOWN = down;
-    int indexLEFT = left;
-    int indexRIGHT = right;
 
     // Array containing oncoming cars
     CAR* carsFirst = calloc(lanes, sizeof(CAR));

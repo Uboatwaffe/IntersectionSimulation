@@ -561,3 +561,34 @@ int get_direction(const CAR cars[], const int numCars, const int phase, int* inf
     *info = FALSE;
     return phase == 1 ? DIRECTION_LEFT : DIRECTION_UP;
 }
+
+
+CAR* populate_array(const CAR cars[], const int carsCount, const int direction, int* index) {
+    int counter = 0;
+
+    // counts how many cars are coming from each direction
+    for (int i = 0; i < carsCount; i++) {
+        if (cars[i].direction == direction) {
+            counter++;
+        }
+    }
+
+    // TODO: extract this into function
+    CAR* carsDirection = malloc( counter * sizeof(CAR) );
+
+    if (carsDirection == NULL && direction > 0) {
+        printf("Dont have memory for cars\n");
+        exit(1);
+    }
+
+    int directionCounter = 0;
+
+    // Populates the arrays with cars
+    for (int i = 0; i < carsCount; i++) {
+        if (cars[i].direction == direction) {
+            carsDirection[directionCounter++] = cars[i];
+        }
+    }
+    *index = directionCounter;
+    return carsDirection;
+}
