@@ -81,11 +81,11 @@ void print_intersection_empty(const int lanes, const int line, const int command
  * @param cars an array of cars
  * @param lane current lane
  */
-void print_intersection_with_car_right_and_up(int command, CAR cars[], int lane) {
+void print_intersection_with_car_right_and_up(int const command, CAR cars[],const int lane) {
 
     // only supports right direction
     if (command == DIRECTION_RIGHT || command == DIRECTION_LEFT) {
-        for (int i = 0; i < ((INTERSECTION_SIZE - 1) / 2) * LANES + LANES + 1; i++) {
+        for (int i = 0; i < (INTERSECTION_SIZE - 1) / 2 * LANES + LANES + 1; i++) {
             printf("%c", VERTICAL_LINE);
         }
 
@@ -100,7 +100,7 @@ void print_intersection_with_car_right_and_up(int command, CAR cars[], int lane)
 
         for (int i = 1; i < LANES; i++) {
             printf("%c", VERTICAL_LINE);
-            for (int i = 0; i < CARS_STRING_SIZE; i++) {
+            for (int j = 0; j < CARS_STRING_SIZE; j++) {
                 printf("%c", VERTICAL_LINE);
             }
         }
@@ -116,7 +116,7 @@ void print_intersection_with_car_right_and_up(int command, CAR cars[], int lane)
             printf("%c", ' ');
         }
 
-        for (int i = 1; i < ((INTERSECTION_SIZE - 1) / 2) * LANES + LANES + 1; i++) {
+        for (int i = 1; i < (INTERSECTION_SIZE - 1) / 2 * LANES + LANES + 1; i++) {
             if (i % 8 == 3 || i % 8 == 5) printf("%c", VERTICAL_LINE);
             else printf("%c", ' ');
         }
@@ -130,7 +130,7 @@ void print_intersection_with_car_right_and_up(int command, CAR cars[], int lane)
  * @param cars an array of cars
  * @param lane current lane
  */
-void print_intersection_with_car_left_and_down(int command, CAR cars[], int lane) {
+void print_intersection_with_car_left_and_down(int const command, CAR cars[], int const lane) {
     if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
         for (int i = 0; i < (INTERSECTION_SIZE - 2) / 2 * LANES - LANES + 1; i++) {
             printf("%c", VERTICAL_LINE);
@@ -149,7 +149,7 @@ void print_intersection_with_car_left_and_down(int command, CAR cars[], int lane
     } else if (command == DIRECTION_UP || command == DIRECTION_DOWN) {
         printf("%c", ' ');
 
-        for (int i = 1; i < ((INTERSECTION_SIZE - 1) / 2) * LANES + LANES + 1; i++) {
+        for (int i = 1; i < (INTERSECTION_SIZE - 1) / 2 * LANES + LANES + 1; i++) {
             if (i % 8 == 3 || i % 8 == 5) printf("%c", VERTICAL_LINE);
             else printf("%c", ' ');
         }
@@ -224,7 +224,7 @@ void display_signal(const int signal) {
  * @param lanes amount of lanes in the simulation
  * @return new size of cars array
  */
-int remove_first_cars(struct CAR cars[], const int carsCount, const int direction, const int lanes) {
+int remove_first_cars(CAR cars[], const int carsCount, const int direction, const int lanes) {
     int *deleted = calloc(lanes, sizeof(int));
 
     if (deleted == NULL && lanes > 0) {
@@ -276,7 +276,7 @@ int remove_first_cars(struct CAR cars[], const int carsCount, const int directio
  * @param lanes amount of lanes in the simulation
  * @return
  */
-int get_first_cars(const struct CAR cars[], struct CAR first_cars[], const int carsCount, const int lanes) {
+int get_first_cars(const CAR cars[], CAR first_cars[], const int carsCount, const int lanes) {
 
     int newCount = 0;
     int found = FALSE;
@@ -316,7 +316,7 @@ int get_first_cars(const struct CAR cars[], struct CAR first_cars[], const int c
  * @param carsRight array of cars that are on the right
  * @return new size of the main array
  */
-int update_main_array(struct CAR cars[], const int oldCount, const int up, const int down, const int left, const int right, const CAR carsUp[], const CAR carsDown[], const CAR carsLeft[], const CAR carsRight[]) {
+int update_main_array(CAR cars[], const int oldCount, const int up, const int down, const int left, const int right, const CAR carsUp[], const CAR carsDown[], const CAR carsLeft[], const CAR carsRight[]) {
     int total = 0;
 
     for (int i = 0; i < up; i++)
@@ -332,7 +332,7 @@ int update_main_array(struct CAR cars[], const int oldCount, const int up, const
         cars[total++] = carsRight[i];
 
     for (int i = total; i < oldCount; i++) {
-        cars[i] = (struct CAR){0};
+        cars[i] = (CAR){0};
     }
 
     return total;
@@ -493,7 +493,7 @@ void get_user_decisions(int *stop_every_iteration, int *seed, int *top, int *dow
  * @param right probability of a car spawning from the right
  * @return FALSE if the user decides to exit the program, if not then TRUE
  */
-int stop_options(struct CAR cars[], int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop, const int num_cars, const int seed, const int top, const int bottom, const int left, const int right) {
+int stop_options(CAR cars[], int *manual, int *stop_every_iteration, volatile sig_atomic_t *stop, const int num_cars, const int seed, const int top, const int bottom, const int left, const int right) {
     char response;
 
     printf("\n\nYou have stopped the program, what do you want to do?\n");

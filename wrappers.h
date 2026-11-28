@@ -142,6 +142,6 @@ int short_stop_options(int *stop_every_iteration, int *manual);
  * @param phase current phase of simulation
  * @param late_phase flag that indicates whether this is a late-phase paint or not
  */
-void print_whole_screen(struct CAR cars[], int *carsCount, int command, int mid_phase, int current_interval, int phase, int late_phase);
+void print_whole_screen(CAR cars[], int *carsCount, int command, int mid_phase, int current_interval, int phase, int late_phase);
 
 #endif //SYMULACJASKRZYZOWANIA_WRAPPERS_H

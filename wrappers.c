@@ -230,9 +230,8 @@ static void intersection_vertical_bottom(const CAR cars[], const int num_cars, c
                             last_shown[lane] = k;
                             printf("%c%s%c", ' ', cars[k].car, ' ');
                             break;
-                        } else {
-                            skipped = TRUE;
                         }
+                        skipped = TRUE;
                     }
                 }
             }
@@ -419,7 +418,7 @@ static void print_intersection_horizontal_bottom(const CAR cars[], const int num
 
         // TODO: down sometimes bugs (doesnt display empty car) in middle phase
         // tricks the program into thinking one of the cars has already been displayed
-        if (skip == TRUE && cars_in_current_lane <= CARS_SHOWN - already_shown && (command == DIRECTION_RIGHT || command == DIRECTION_LEFT) && already_shown < CARS_SHOWN - 1) {
+        if (skip == TRUE && cars_in_current_lane <= CARS_SHOWN - already_shown && (command == DIRECTION_RIGHT || command == DIRECTION_LEFT) && already_shown < CARS_SHOWN) {
             already_shown += 1;
             print_empty_car();
         }
@@ -728,8 +727,11 @@ int short_stop_options(int *stop_every_iteration, int *manual) {
  * @param carsCount pointer to amount of cars in this simulation
  * @param command UP & DOWN or LEFT & RIGHT (which directions are permitted to go)
  * @param mid_phase flag that tells the program whether to paint everything as it is or do the animation
+ * @param current_interval number of current intervals per signal
+ * @param info flag that tells the program whether there is a privileged car coming
+ * @param late_phase flag that tells the program whether this is a late-phase paint or not
  */
-void print_whole_screen(struct CAR cars[], int *carsCount, const int command, const int mid_phase, const int current_interval, const int info, const int late_phase) {
+void print_whole_screen(CAR cars[], int *carsCount, const int command, const int mid_phase, const int current_interval, const int info, const int late_phase) {
     system("clear");
 
     if (mid_phase == TRUE) {

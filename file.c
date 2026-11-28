@@ -20,7 +20,7 @@
  * @param right_prob probability of a car spawning from the right
  * @return TRUE if successful, if not then FALSE
  */
-int save_to_file(struct CAR cars[], const int num_cars, const int seed, const int manual, const int top_prob, const int bottom_prob, const int left_prob, const int right_prob) {
+int save_to_file(CAR cars[], const int num_cars, const int seed, const int manual, const int top_prob, const int bottom_prob, const int left_prob, const int right_prob) {
     FILE *file = fopen(FILE_PATH, "w");
 
     if (file == NULL) {
@@ -67,7 +67,7 @@ void inform_about_error_in_file() {
  * @param left probability of a car spawning on the left
  * @param right probability of a car spawning on the right
  */
-void load_from_file(struct CAR cars[], int *num_cars, int* seed, int* stop_every_iteration, int* top, int* down, int* left, int* right) {
+void load_from_file(CAR cars[], int *num_cars, int* seed, int* stop_every_iteration, int* top, int* down, int* left, int* right) {
     FILE *file = fopen(FILE_PATH, "r");
 
     if (file == NULL) {
@@ -117,7 +117,7 @@ void load_from_file(struct CAR cars[], int *num_cars, int* seed, int* stop_every
     *right = right_local;
 
     for (int i = 0; i < num_local; i++) {
-        struct CAR carTemplate = {0};
+        CAR carTemplate = {0};
 
         if (fscanf(file, " %d", &carTemplate.direction) != 1) {
             printf("Direction out of bounds!");

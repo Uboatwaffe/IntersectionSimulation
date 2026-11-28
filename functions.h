@@ -226,7 +226,7 @@ void print_intersection_with_car_left_and_down(int command, CAR cars[], int lane
  * @param cars an array of every car in the simulation
  * @param numCars amount of cars in 'cars' array
  * @param phase current phase
- * @info parameter that returns info whether this direction is forced
+ * @param info parameter that returns info whether this direction is forced
  * @return direction signal
  */
 int get_direction(const CAR cars[], int numCars, int phase, int *info);

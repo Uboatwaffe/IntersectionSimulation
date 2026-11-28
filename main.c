@@ -48,7 +48,7 @@ int main(void) {
     int k = 0;
     int info;
     int full_phase = 0;
-    struct CAR cars[MAX_CARS];
+    CAR cars[MAX_CARS];
 
     // This captures Ctrl+C
     signal(SIGINT, stop_simulation);
@@ -117,6 +117,7 @@ int main(void) {
             sleep(INTERVAL);
         }
 
+        // prevents locking direction when forced due to privileged car
         full_phase >= CARS_PER_INTERVAL ? i++ : i;
 
         i %= 2;
