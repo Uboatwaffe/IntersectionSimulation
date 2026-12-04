@@ -68,6 +68,7 @@ int main(void) {
         }
     }
 
+    for (int j = 0; j < CARS_SHOWN + 1; j++) show_closed_lanes(cars, &carsCount);
 
     while (carsCount - count_sign_cars(cars, carsCount) > 0) {
         full_phase = 0;
@@ -95,8 +96,6 @@ int main(void) {
 
         // Simple signal change
         command = get_direction(cars, carsCount, i, &info);
-
-        for (int j = 0; j < CARS_SHOWN * 2; j++) show_closed_lanes(cars, &carsCount);
 
         // Prints the intersection with nothing happening
         print_whole_screen(cars, &carsCount, command, FALSE ,0, info, FALSE);

@@ -242,7 +242,7 @@ int remove_first_cars(CAR cars[], const int carsCount, const int direction, cons
     for (int i = 0; i < carsCount; i++) {
         const int lane = cars[i].lane;
 
-        if (cars[i].direction == direction && lane >= 0 && lane < lanes && !deleted[lane]) {
+        if (cars[i].direction == direction && lane >= 0 && lane < lanes && !deleted[lane] && cars[i].sign == FALSE) {
             deleted[lane] = 1;
 
             switch (direction) {
