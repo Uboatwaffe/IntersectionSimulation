@@ -98,7 +98,7 @@ static void intersection_vertical_top(const CAR cars[], const int num_cars, cons
         // If there are oncoming cars prints them, if not prints an empty car
         } else if (oncomingCars != NULL){
             for (int lane = 0; lane < lanes; lane++) {
-                if (oncomingCars[lane].start != 0) {
+                if (oncomingCars[lane].start != 0 && oncomingCars[lane].sign == FALSE) {
                     printf("%c%s%c", ' ', oncomingCars[lane].car, ' ');
                 } else {
                     print_empty_car();
@@ -169,7 +169,7 @@ static void intersection_vertical_bottom(const CAR cars[], const int num_cars, c
             }
         } else if (oncomingCars != NULL){ // Prints the oncoming cars in their lanes, if some are missing it prints an empty car
             for (int lane = 0; lane < lanes; lane++) {
-                if (oncomingCars[lane].start != 0) {
+                if (oncomingCars[lane].start != 0 && oncomingCars[lane].sign == FALSE) {
                     printf("%c%s%c", ' ', oncomingCars[lane].car, ' ');
                 } else {
                     print_empty_car();
@@ -300,7 +300,7 @@ static void print_intersection_horizontal_top(const CAR cars[], const int num_ca
 
         // If there is an oncoming car in this lane prints it, if not prints empty car
         if (num_oncoming > 0 && mid == FALSE) {
-            if (oncomingCars[i].start == 0) {
+            if (oncomingCars[i].start == 0 || oncomingCars[i].sign == TRUE) {
                 print_empty_car();
             } else {
                 printf("%c%s%c", ' ', oncomingCars[i].car, ' ');
@@ -435,7 +435,7 @@ static void print_intersection_horizontal_bottom(const CAR cars[], const int num
 
         // if there are none oncoming cars in this lane prints empty car, if not prints it
         if (num_oncoming > 0 && mid == FALSE) {
-            if (oncomingCars[lane].start == 0) {
+            if (oncomingCars[lane].start == 0 || oncomingCars[lane].sign == TRUE) {
                 print_empty_car();
             } else {
                 printf("%c%s%c", ' ', oncomingCars[lane].car, ' ');
