@@ -618,6 +618,34 @@ static void print_intersection_late_phase(CAR cars[], int *carsCount, const int 
     CAR* carsLeft = populate_array(cars, *carsCount, DIRECTION_LEFT, &indexLEFT);
     CAR* carsRight = populate_array(cars, *carsCount, DIRECTION_RIGHT, &indexRIGHT);
 
+    int ghosts_top = 0, ghosts_bottom = 0, ghosts_left = 0, ghosts_right = 0;
+
+    for (int i = 0; i < *carsCount; i++) {
+        if (cars[i].sign == TRUE) {
+            switch (cars[i].direction) {
+                case DIRECTION_UP:
+                    ghosts_top++;
+                    break;
+                case DIRECTION_DOWN:
+                    ghosts_bottom++;
+                    break;
+                case DIRECTION_LEFT:
+                    ghosts_left++;
+                    break;
+                case DIRECTION_RIGHT:
+                    ghosts_right++;
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    max_queue_top(ADD, indexUP - ghosts_top);
+    max_queue_bottom(ADD, indexDOWN - ghosts_bottom);
+    max_queue_left(ADD, indexLEFT - ghosts_left);
+    max_queue_right(ADD, indexRIGHT - ghosts_right);
+
     const int up = indexUP, down = indexDOWN, left = indexLEFT, right = indexRIGHT;
 
     const int direction = command;
@@ -653,6 +681,7 @@ static void print_intersection_late_phase(CAR cars[], int *carsCount, const int 
     add_car_bottom(ADD, down - indexDOWN);
     add_car_left(ADD, left - indexLEFT);
     add_car_right(ADD, right - indexRIGHT);
+
 
     // Updates the main array
     *carsCount = update_main_array(cars, *carsCount, indexUP, indexDOWN, indexLEFT, indexRIGHT, carsUp, carsDown, carsLeft, carsRight);

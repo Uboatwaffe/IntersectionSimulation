@@ -87,13 +87,13 @@
  */
 #define LANES 4
 
-#define LEFT_LANES (LANES - 2)
+#define LEFT_LANES (LANES - 1)
 
-#define RIGHT_LANES (LANES - 1)
+#define RIGHT_LANES (LANES - 3)
 
-#define TOP_LANES (LANES - 3)
+#define TOP_LANES (LANES - 2)
 
-#define BOTTOM_LANES (LANES - 1)
+#define BOTTOM_LANES (LANES - 0)
 
 /**
  * The amount of delay in s between every new paint
@@ -118,7 +118,7 @@
 /**
  * Amount of cars generated every second interval
  */
-#define MAX_GENERATED_CARS 0
+#define MAX_GENERATED_CARS 3
 
 /**
  * Relative path to the saving location
