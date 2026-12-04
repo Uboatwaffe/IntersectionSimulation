@@ -108,7 +108,7 @@
 /**
  * Amount of cars that are generated on the beginning of the simulation
  */
-#define MAX_CARS_ON_START 150
+#define MAX_CARS_ON_START 10
 
 /**
  * Maximal amount of cars that are permitted to exist in the simulation at a single time
@@ -118,7 +118,7 @@
 /**
  * Amount of cars generated every second interval
  */
-#define MAX_GENERATED_CARS 10
+#define MAX_GENERATED_CARS 0
 
 /**
  * Relative path to the saving location

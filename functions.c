@@ -495,6 +495,44 @@ void show_closed_lanes(CAR cars[], int *carsCount) {
 }
 
 
+int count_sign_cars(CAR cars[],const int carsCount) {
+    int counter = 0;
+    for (int i = 0; i < carsCount; i++) {
+        if (cars[i].sign == TRUE) counter++;
+    }
+    return counter;
+}
+
+int count_ghost_lanes(int direction) {
+    int counter = 0;
+    int lanes = LANES;
+
+    switch (direction) {
+        case DIRECTION_UP:
+            lanes = TOP_LANES;
+            break;
+        case DIRECTION_DOWN:
+            lanes = BOTTOM_LANES;
+            break;
+        case DIRECTION_LEFT:
+            lanes = LEFT_LANES;
+            break;
+        case DIRECTION_RIGHT:
+            lanes = RIGHT_LANES;
+            break;
+        default: break;
+    }
+
+
+    for (int i = 0; i < LANES; i++) {
+        if (i >= lanes) {
+            counter++;
+        }
+    }
+    return counter;
+}
+
+
 /**
  * This function sets the game parameters based on the user inputs
  * @param stop_every_iteration flag that stops the simulation every change of signal

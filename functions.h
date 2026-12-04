@@ -247,4 +247,9 @@ CAR* populate_array(const CAR cars[], int carsCount, int direction, int* index);
 
 void show_closed_lanes(CAR cars[], int *carsCount);
 
+int count_sign_cars(CAR cars[], int carsCount);
+
+int count_ghost_lanes(int direction);
+
+
 #endif //SYMULACJASKRZYZOWANIA_FUNCTIONS_H

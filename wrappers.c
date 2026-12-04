@@ -575,12 +575,6 @@ static void print_intersection_mid_phase(CAR cars[], int *carsCount, const int l
     }
 
 
-    // Updates the statistics
-    add_car_top(ADD, up - indexUP);
-    add_car_bottom(ADD, down - indexDOWN);
-    add_car_left(ADD, left - indexLEFT);
-    add_car_right(ADD, right - indexRIGHT);
-
     // Updates the main array
     *carsCount = update_main_array(cars, *carsCount, indexUP, indexDOWN, indexLEFT, indexRIGHT, carsUp, carsDown, carsLeft, carsRight);
 
@@ -655,10 +649,10 @@ static void print_intersection_late_phase(CAR cars[], int *carsCount, const int 
     }
 
     // Updates the statistics
-    add_car_top(ADD, up - indexUP);
-    add_car_bottom(ADD, down - indexDOWN);
-    add_car_left(ADD, left - indexLEFT);
-    add_car_right(ADD, right - indexRIGHT);
+    add_car_top(ADD, up - indexUP - (LANES - TOP_LANES));
+    add_car_bottom(ADD, down - indexDOWN - (LANES - BOTTOM_LANES));
+    add_car_left(ADD, left - indexLEFT - (LANES - LEFT_LANES));
+    add_car_right(ADD, right - indexRIGHT - (LANES - RIGHT_LANES));
 
     // Updates the main array
     *carsCount = update_main_array(cars, *carsCount, indexUP, indexDOWN, indexLEFT, indexRIGHT, carsUp, carsDown, carsLeft, carsRight);
@@ -741,7 +735,7 @@ void print_whole_screen(CAR cars[], int *carsCount, const int command, const int
     display_signal(command);
     printf("\n");
     if (!info) {
-        print_small_statistics(*carsCount, INTERVAL, CARS_PER_INTERVAL, current_interval);
+        print_small_statistics(*carsCount - count_sign_cars(cars, *carsCount), INTERVAL, CARS_PER_INTERVAL, current_interval);
     } else {
         char *direction;
         switch (command) {

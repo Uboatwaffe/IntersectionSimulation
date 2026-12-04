@@ -69,7 +69,7 @@ int main(void) {
     }
 
 
-    while (carsCount > 0) {
+    while (carsCount - count_sign_cars(cars, carsCount) > 0) {
         full_phase = 0;
 
         // Generates specified amount of cars every second cycle
@@ -96,8 +96,7 @@ int main(void) {
         // Simple signal change
         command = get_direction(cars, carsCount, i, &info);
 
-
-        show_closed_lanes(cars, &carsCount);
+        for (int j = 0; j < CARS_SHOWN * 2; j++) show_closed_lanes(cars, &carsCount);
 
         // Prints the intersection with nothing happening
         print_whole_screen(cars, &carsCount, command, FALSE ,0, info, FALSE);
@@ -116,7 +115,7 @@ int main(void) {
             }
 
             full_phase++;
-            show_closed_lanes(cars, &carsCount);
+
             print_whole_screen(cars, &carsCount, command, TRUE, j + 1, info, FALSE);
             sleep(INTERVAL);
             print_whole_screen(cars, &carsCount, command, FALSE, j + 1, info, TRUE);
