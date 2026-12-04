@@ -90,7 +90,7 @@ void print_intersection_with_car_right_and_up(int const command, CAR cars[],cons
         }
 
 
-        if (cars[lane].start != 0) printf("%c%s%c", ' ', cars[lane].car, ' ');
+        if (cars[lane].start != 0 && cars[lane].sign == FALSE) printf("%c%s%c", ' ', cars[lane].car, ' ');
         else {
             for (int i = 0; i < CARS_STRING_SIZE; i++) {
                 printf("%c", ' ');
@@ -141,7 +141,7 @@ void print_intersection_with_car_left_and_down(int const command, CAR cars[], in
             }
         }
 
-        if (cars[lane].start != 0) printf("%c%s%c", ' ', cars[lane].car, ' ');
+        if (cars[lane].start != 0 && cars[lane].sign == FALSE) printf("%c%s%c", ' ', cars[lane].car, ' ');
         else {
             for (int i = 0; i < CARS_STRING_SIZE; i++) {
                 printf("%c", ' ');
@@ -411,7 +411,6 @@ void generate_car(CAR cars[], int *carsCount, const int top, const int down, con
         default: break;
     }
 
-    //demo_car.lane = rand() % LANES;
     demo_car.privileged = rand() % 100 == 1 ? TRUE : FALSE;
     demo_car.start = time(NULL);
 
@@ -439,6 +438,59 @@ void generate_car(CAR cars[], int *carsCount, const int top, const int down, con
 
     cars[*carsCount] = demo_car;
     (*carsCount)++;
+}
+
+
+void show_closed_lanes(CAR cars[], int *carsCount) {
+    CAR demo_car;
+    char demo_car_graphic[6];
+
+    demo_car.start = time(NULL);
+    demo_car.direction = 0;
+    demo_car.privileged = FALSE;
+    demo_car.sign = TRUE;
+    demo_car_graphic[0] = 'X';
+    demo_car_graphic[1] = 'X';
+    demo_car_graphic[2] = 'X';
+    demo_car_graphic[3] = 'X';
+    demo_car_graphic[4] = 'X';
+    demo_car_graphic[6] = '\0';
+
+    strcpy(demo_car.car, demo_car_graphic);
+
+    for (int i = 0; i < 4; i++) {
+        int dir = 0;
+        int lanes = LANES;
+
+        switch (i) {
+            case 0:
+                dir = DIRECTION_UP;
+                lanes = TOP_LANES;
+                break;
+            case 1:
+                dir = DIRECTION_DOWN;
+                lanes = BOTTOM_LANES;
+                break;
+            case 2:
+                dir = DIRECTION_LEFT;
+                lanes = LEFT_LANES;
+                break;
+            case 3:
+                dir = DIRECTION_RIGHT;
+                lanes = RIGHT_LANES;
+                break;
+            default: break;
+        }
+
+        for (int j = 0; j < LANES; j++) {
+            if (j >= lanes) {
+                demo_car.direction = dir;
+                demo_car.lane = j;
+                cars[*carsCount] = demo_car;
+                (*carsCount)++;
+            }
+        }
+    }
 }
 
 

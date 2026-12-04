@@ -36,6 +36,8 @@ struct CAR {
      */
     int privileged;
 
+    int sign;
+
     /**
      * This field stores the ASCII drawing of this car:
      * [o1o] - id from range 0-9
@@ -242,5 +244,7 @@ int get_direction(const CAR cars[], int numCars, int phase, int *info);
  */
 CAR* populate_array(const CAR cars[], int carsCount, int direction, int* index);
 
+
+void show_closed_lanes(CAR cars[], int *carsCount);
 
 #endif //SYMULACJASKRZYZOWANIA_FUNCTIONS_H

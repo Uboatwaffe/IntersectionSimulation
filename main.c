@@ -96,6 +96,9 @@ int main(void) {
         // Simple signal change
         command = get_direction(cars, carsCount, i, &info);
 
+
+        show_closed_lanes(cars, &carsCount);
+
         // Prints the intersection with nothing happening
         print_whole_screen(cars, &carsCount, command, FALSE ,0, info, FALSE);
         sleep(INTERVAL);
@@ -113,8 +116,10 @@ int main(void) {
             }
 
             full_phase++;
+            show_closed_lanes(cars, &carsCount);
             print_whole_screen(cars, &carsCount, command, TRUE, j + 1, info, FALSE);
             sleep(INTERVAL);
+            show_closed_lanes(cars, &carsCount);
             print_whole_screen(cars, &carsCount, command, FALSE, j + 1, info, TRUE);
             sleep(INTERVAL);
         }
