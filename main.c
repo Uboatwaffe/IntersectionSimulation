@@ -119,7 +119,6 @@ int main(void) {
             show_closed_lanes(cars, &carsCount);
             print_whole_screen(cars, &carsCount, command, TRUE, j + 1, info, FALSE);
             sleep(INTERVAL);
-            show_closed_lanes(cars, &carsCount);
             print_whole_screen(cars, &carsCount, command, FALSE, j + 1, info, TRUE);
             sleep(INTERVAL);
         }
