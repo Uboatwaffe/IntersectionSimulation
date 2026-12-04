@@ -33,7 +33,7 @@
 /**
  * Amount of cars that will be shown in each lane in each direction at a single time
  */
-#define CARS_SHOWN 5
+#define CARS_SHOWN 8
 /**
  * Amount of chars it takes to represent a car
  */
@@ -85,7 +85,15 @@
 /**
  * Amount of lanes that the program shall paint
  */
-#define LANES 6
+#define LANES 4
+
+#define LEFT_LANES (LANES - 2)
+
+#define RIGHT_LANES (LANES - 1)
+
+#define TOP_LANES (LANES - 3)
+
+#define BOTTOM_LANES LANES
 
 /**
  * The amount of delay in s between every new paint

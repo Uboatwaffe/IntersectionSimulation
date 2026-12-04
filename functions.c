@@ -64,12 +64,12 @@ void print_intersection_empty(const int lanes, const int line, const int command
     // depending on the current directions that are going displays visual aid
     if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
         for (int i = 0; i < INTERSECTION_SIZE * lanes + 1; i++) {
-            if (line) printf("%c", VERTICAL_LINE);
+            if (line) printf("%c", ' ');
             else printf("%c", ' ');
         }
     } else {
         for (int i = 0; i < INTERSECTION_SIZE * lanes + 1; i++) {
-            if (i % 8 == 3 || i % 8 == 5) printf("%c", VERTICAL_LINE);
+            if (i % 8 == 3 || i % 8 == 5) printf("%c", ' ');
             else printf("%c", ' ');
         }
     }
@@ -86,38 +86,38 @@ void print_intersection_with_car_right_and_up(int const command, CAR cars[],cons
     // only supports right direction
     if (command == DIRECTION_RIGHT || command == DIRECTION_LEFT) {
         for (int i = 0; i < (INTERSECTION_SIZE - 1) / 2 * LANES + LANES + 1; i++) {
-            printf("%c", VERTICAL_LINE);
+            printf("%c", ' ');
         }
 
 
         if (cars[lane].start != 0) printf("%c%s%c", ' ', cars[lane].car, ' ');
         else {
             for (int i = 0; i < CARS_STRING_SIZE; i++) {
-                printf("%c", VERTICAL_LINE);
+                printf("%c", ' ');
             }
         }
 
 
         for (int i = 1; i < LANES; i++) {
-            printf("%c", VERTICAL_LINE);
+            printf("%c", ' ');
             for (int j = 0; j < CARS_STRING_SIZE; j++) {
-                printf("%c", VERTICAL_LINE);
+                printf("%c", ' ');
             }
         }
-        printf("%c", VERTICAL_LINE);
+        printf("%c", ' ');
     } else if (command == DIRECTION_DOWN || command == DIRECTION_UP) {
         printf("%c", ' ');
 
         for (int i = 0; i < LANES; i++) {
             if (cars[i].start != 0 && lane == LANES - 1) printf("%c%s%c", ' ', cars[i].car, ' ');
             else {
-                printf("%s", "  : :  ");
+                printf("%s", "       ");
             }
             printf("%c", ' ');
         }
 
         for (int i = 1; i < (INTERSECTION_SIZE - 1) / 2 * LANES + LANES + 1; i++) {
-            if (i % 8 == 3 || i % 8 == 5) printf("%c", VERTICAL_LINE);
+            if (i % 8 == 3 || i % 8 == 5) printf("%c", ' ');
             else printf("%c", ' ');
         }
 
@@ -132,37 +132,37 @@ void print_intersection_with_car_right_and_up(int const command, CAR cars[],cons
  */
 void print_intersection_with_car_left_and_down(int const command, CAR cars[], int const lane) {
     if (command == DIRECTION_LEFT || command == DIRECTION_RIGHT) {
-        printf("%c", VERTICAL_LINE);
+        printf("%c", ' ');
 
         for (int i = 1; i < LANES; i++) {
-            printf("%c", VERTICAL_LINE);
+            printf("%c", ' ');
             for (int j = 0; j < CARS_STRING_SIZE; j++) {
-                printf("%c", VERTICAL_LINE);
+                printf("%c", ' ');
             }
         }
 
         if (cars[lane].start != 0) printf("%c%s%c", ' ', cars[lane].car, ' ');
         else {
             for (int i = 0; i < CARS_STRING_SIZE; i++) {
-                printf("%c", VERTICAL_LINE);
+                printf("%c", ' ');
             }
         }
         
         for (int i = 0; i < (INTERSECTION_SIZE - 2) / 2 * LANES + LANES + 1; i++) {
-            printf("%c", VERTICAL_LINE);
+            printf("%c", ' ');
         }
     } else if (command == DIRECTION_UP || command == DIRECTION_DOWN) {
         printf("%c", ' ');
 
         for (int i = 1; i < (INTERSECTION_SIZE - 1) / 2 * LANES + LANES + 1; i++) {
-            if (i % 8 == 3 || i % 8 == 5) printf("%c", VERTICAL_LINE);
+            if (i % 8 == 3 || i % 8 == 5) printf("%c", ' ');
             else printf("%c", ' ');
         }
 
         for (int i = 0; i < LANES; i++) {
             if (cars[i].start != 0 && lane == 0) printf("%c%s%c", ' ', cars[i].car, ' ');
             else {
-                printf("%s", "  : :  ");
+                printf("%s", "       ");
             }
             printf("%c", ' ');
         }
@@ -395,7 +395,23 @@ void generate_car(CAR cars[], int *carsCount, const int top, const int down, con
         demo_car.direction = 0;
     }
 
-    demo_car.lane = rand() % LANES;
+    switch (demo_car.direction) {
+        case DIRECTION_UP:
+            demo_car.lane = rand() % TOP_LANES;
+            break;
+        case DIRECTION_DOWN:
+            demo_car.lane = rand() % BOTTOM_LANES;
+            break;
+        case DIRECTION_LEFT:
+            demo_car.lane = rand() % LEFT_LANES;
+            break;
+        case DIRECTION_RIGHT:
+            demo_car.lane = rand() % RIGHT_LANES;
+            break;
+        default: break;
+    }
+
+    //demo_car.lane = rand() % LANES;
     demo_car.privileged = rand() % 100 == 1 ? TRUE : FALSE;
     demo_car.start = time(NULL);
 
