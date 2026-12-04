@@ -93,7 +93,7 @@
 
 #define TOP_LANES (LANES - 3)
 
-#define BOTTOM_LANES LANES
+#define BOTTOM_LANES (LANES - 1)
 
 /**
  * The amount of delay in s between every new paint

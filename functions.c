@@ -109,7 +109,7 @@ void print_intersection_with_car_right_and_up(int const command, CAR cars[],cons
         printf("%c", ' ');
 
         for (int i = 0; i < LANES; i++) {
-            if (cars[i].start != 0 && lane == LANES - 1) printf("%c%s%c", ' ', cars[i].car, ' ');
+            if (cars[i].start != 0 && lane == LANES - 1 && cars[i].sign == FALSE) printf("%c%s%c", ' ', cars[i].car, ' ');
             else {
                 printf("%s", "       ");
             }
@@ -160,7 +160,7 @@ void print_intersection_with_car_left_and_down(int const command, CAR cars[], in
         }
 
         for (int i = 0; i < LANES; i++) {
-            if (cars[i].start != 0 && lane == 0) printf("%c%s%c", ' ', cars[i].car, ' ');
+            if (cars[i].start != 0 && lane == 0 && cars[i].sign == FALSE) printf("%c%s%c", ' ', cars[i].car, ' ');
             else {
                 printf("%s", "       ");
             }
@@ -413,6 +413,7 @@ void generate_car(CAR cars[], int *carsCount, const int top, const int down, con
 
     demo_car.privileged = rand() % 100 == 1 ? TRUE : FALSE;
     demo_car.start = time(NULL);
+    demo_car.sign = FALSE;
 
     if (demo_car.privileged == TRUE) {
         strcpy(demo_car_graphic, "[!!!]");
