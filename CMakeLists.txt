@@ -1,9 +1,0 @@
-cmake_minimum_required(VERSION 3.20)
-project(SymulacjaSkrzyzowania C)
-
-set(CMAKE_C_STANDARD 11)
-
-
-add_executable(SymulacjaSkrzyzowania main.c defines.c functions.c statistics.c wrappers.c
-        file.c
-        file.h)
