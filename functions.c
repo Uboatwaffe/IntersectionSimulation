@@ -279,7 +279,7 @@ int remove_first_cars(CAR cars[], const int carsCount, const int direction, cons
  * @param first_cars an array of first cars from each lane
  * @param carsCount amount of cars in the original array
  * @param lanes amount of lanes in the simulation
- * @return
+ * @return amount of oncoming cars (not XXXXX)
  */
 int get_first_cars(const CAR cars[], CAR first_cars[], const int carsCount, const int lanes) {
 
@@ -441,7 +441,11 @@ void generate_car(CAR cars[], int *carsCount, const int top, const int down, con
     (*carsCount)++;
 }
 
-
+/**
+ * This function prints puts cars with the graphic XXXXX in the closed lanes
+ * @param cars an array of every car
+ * @param carsCount amount of cars in the simulation
+ */
 void show_closed_lanes(CAR cars[], int *carsCount) {
     CAR demo_car;
     char demo_car_graphic[6];
@@ -494,7 +498,12 @@ void show_closed_lanes(CAR cars[], int *carsCount) {
     }
 }
 
-
+/**
+ * This function counts how many ghosts cars there are
+ * @param cars an array of every car
+ * @param carsCount amount of cars in the simulation
+ * @return amount of XXXXX cars
+ */
 int count_sign_cars(CAR cars[],const int carsCount) {
     int counter = 0;
     for (int i = 0; i < carsCount; i++) {
@@ -503,7 +512,12 @@ int count_sign_cars(CAR cars[],const int carsCount) {
     return counter;
 }
 
-int count_ghost_lanes(int direction) {
+/**
+ * This function how many closed lanes there are from the specified direction
+ * @param direction direction which is to be checked
+ * @return amount of closed lanes
+ */
+int count_ghost_lanes(const int direction) {
     int counter = 0;
     int lanes = LANES;
 
@@ -693,7 +707,6 @@ CAR* populate_array(const CAR cars[], const int carsCount, const int direction, 
         }
     }
 
-    // TODO: extract this into function
     CAR* carsDirection = malloc( counter * sizeof(CAR) );
 
     if (carsDirection == NULL && direction > 0) {

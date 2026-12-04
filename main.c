@@ -68,6 +68,7 @@ int main(void) {
         }
     }
 
+    // Generates XXXXX in closed lanes
     for (int j = 0; j < CARS_SHOWN + 1; j++) show_closed_lanes(cars, &carsCount);
 
     while (carsCount - count_sign_cars(cars, carsCount) > 0) {

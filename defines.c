@@ -87,12 +87,24 @@
  */
 #define LANES 4
 
+/**
+ * Amount of open lanes on the left
+ */
 #define LEFT_LANES (LANES - 0)
 
+/**
+ * Amount of open lanes on the right
+ */
 #define RIGHT_LANES (LANES - 0)
 
+/**
+ * Amount of open lanes on the top
+ */
 #define TOP_LANES (LANES - 0)
 
+/**
+ * Amount of open lanes on the bottom
+ */
 #define BOTTOM_LANES (LANES - 0)
 
 /**

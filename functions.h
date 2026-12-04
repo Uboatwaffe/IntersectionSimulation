@@ -244,12 +244,26 @@ int get_direction(const CAR cars[], int numCars, int phase, int *info);
  */
 CAR* populate_array(const CAR cars[], int carsCount, int direction, int* index);
 
-
+/**
+ * This function prints puts cars with the graphic XXXXX in the closed lanes
+ * @param cars an array of every car
+ * @param carsCount amount of cars in the simulation
+ */
 void show_closed_lanes(CAR cars[], int *carsCount);
 
+/**
+ * This function counts how many ghosts cars there are
+ * @param cars an array of every car
+ * @param carsCount amount of cars in the simulation
+ * @return amount of XXXXX cars
+ */
 int count_sign_cars(CAR cars[], int carsCount);
 
+/**
+ * This function how many closed lanes there are from the specified direction
+ * @param direction direction which is to be checked
+ * @return amount of closed lanes
+ */
 int count_ghost_lanes(int direction);
-
 
 #endif //SYMULACJASKRZYZOWANIA_FUNCTIONS_H
