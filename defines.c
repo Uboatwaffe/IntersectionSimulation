@@ -87,11 +87,11 @@
  */
 #define LANES 4
 
-#define LEFT_LANES (LANES - 1)
+#define LEFT_LANES (LANES - 0)
 
-#define RIGHT_LANES (LANES - 3)
+#define RIGHT_LANES (LANES - 0)
 
-#define TOP_LANES (LANES - 2)
+#define TOP_LANES (LANES - 0)
 
 #define BOTTOM_LANES (LANES - 0)
 

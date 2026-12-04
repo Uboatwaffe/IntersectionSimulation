@@ -40,6 +40,7 @@ int save_to_file(CAR cars[], const int num_cars, const int seed, const int manua
         fprintf(file, "%d\n", cars[i].lane);
         fprintf(file, "%ld\n", cars[i].start);
         fprintf(file, "%d\n", cars[i].privileged);
+        fprintf(file, "%d\n", cars[i].sign);
         fprintf(file, "%s\n", cars[i].car);
     }
 
@@ -135,7 +136,12 @@ void load_from_file(CAR cars[], int *num_cars, int* seed, int* stop_every_iterat
             break;
         }
         if (fscanf(file, " %d", &carTemplate.privileged) != 1) {
-            printf("Privileged time must be either 0 or a 1!");
+            printf("Privileged flag must be either 0 or a 1!");
+            error = TRUE;
+            break;
+        }
+        if (fscanf(file, " %d", &carTemplate.sign) != 1) {
+            printf("Sign flag must be either 0 or a 1!");
             error = TRUE;
             break;
         }
